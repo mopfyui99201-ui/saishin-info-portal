@@ -165,11 +165,11 @@
     starBtns.forEach(function (b) {
       b.addEventListener("click", function () { paintStars(parseInt(b.getAttribute("data-v"), 10)); });
     });
-    mount.getElementById("rvf-submit").addEventListener("click", function () {
-      var msg = mount.getElementById("rvf-msg");
-      var svc = mount.getElementById("rvf-svc").value;
-      var nick = mount.getElementById("rvf-nick").value.trim();
-      var body = mount.getElementById("rvf-body").value.trim();
+    mount.querySelector("#rvf-submit").addEventListener("click", function () {
+      var msg = mount.querySelector("#rvf-msg");
+      var svc = mount.querySelector("#rvf-svc").value;
+      var nick = mount.querySelector("#rvf-nick").value.trim();
+      var body = mount.querySelector("#rvf-body").value.trim();
       if (!picked) { msg.textContent = "星評価を選択してください"; msg.className = "rv-form-msg err"; return; }
       if (!body) { msg.textContent = "口コミ本文を入力してください"; msg.className = "rv-form-msg err"; return; }
       if (URL_RE.test(body) || URL_RE.test(nick)) {
@@ -186,8 +186,9 @@
       mergeLocal();
       state.filter = svc;
       render();
-      msg = mount.getElementById("rvf-msg");
+      msg = mount.querySelector("#rvf-msg");
       msg.textContent = "投稿しました。ありがとうございます。"; msg.className = "rv-form-msg ok";
+      if (window.APEX_SHOW_PANEL) window.APEX_SHOW_PANEL("reviews", false);
       var sec = document.getElementById("reviews");
       if (sec) sec.scrollIntoView({ behavior: "smooth" });
     });
@@ -218,6 +219,7 @@
         ev.preventDefault();
         state.filter = svc;
         render();
+        if (window.APEX_SHOW_PANEL) window.APEX_SHOW_PANEL("reviews", false);
         var sec = document.getElementById("reviews");
         if (sec) sec.scrollIntoView({ behavior: "smooth" });
       });

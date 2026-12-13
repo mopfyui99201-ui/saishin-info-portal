@@ -21,63 +21,12 @@
       size: "300x250",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt="">'
     },
-    fx_dmm_text: {
-      genre: "fx",
-      name: "DMM FX（テキスト）",
-      size: "text",
-      tag: ""
-    },
-    /* ---- 競馬ジャンル ---- */
-    keiba_access_300x250: {
-      genre: "keiba",
-      name: "競馬関連サービス（300×250）",
-      size: "300x250",
-      tag: ""
-    },
-    keiba_text: {
-      genre: "keiba",
-      name: "競馬関連サービス（テキスト）",
-      size: "text",
-      tag: ""
-    },
-    /* ---- サッカー（toto）ジャンル ---- */
-    soccer_access_300x250: {
-      genre: "soccer",
-      name: "スポーツくじ・関連サービス（300×250）",
-      size: "300x250",
-      tag: ""
-    },
-    soccer_text: {
-      genre: "soccer",
-      name: "スポーツ関連サービス（テキスト）",
-      size: "text",
-      tag: ""
-    },
-    /* ---- パチスロ（30φ）ジャンル ---- */
-    slot_access_300x250: {
-      genre: "slot",
-      name: "エンタメ・グッズ関連（300×250）",
-      size: "300x250",
-      tag: ""
-    },
-    slot_text: {
-      genre: "slot",
-      name: "エンタメ関連サービス（テキスト）",
-      size: "text",
-      tag: ""
-    },
     /* ---- 音楽・サブスク ジャンル ---- */
     music_rakuten_300x250: {
       genre: "music",
       name: "楽天ミュージック（300×250）",
       size: "300x250",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001005000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" alt="">'
-    },
-    music_text: {
-      genre: "music",
-      name: "音楽・サブスク関連（テキスト）",
-      size: "text",
-      tag: ""
     }
   };
 
@@ -165,77 +114,6 @@
       price: "月額980円（税込）",
       feature: "60日間無料＋Nintendoプリカ特典付き",
       freebie: "Nintendoプリカプレゼント"
-    },
-    {
-      category: "金融・FX・投資",
-      title: "FXスプレッド比較サービス",
-      catch: "主要FX会社のスプレッド・スワップを一覧比較。口座選びの参考に。",
-      tag: "",
-      url: "",
-      price: "無料",
-      feature: "主要FX会社のスプレッド・スワップを一覧比較",
-      freebie: "比較・閲覧は無料"
-    },
-    {
-      category: "公営競技・スポーツ",
-      title: "スポーツくじ・toto分析ツール",
-      catch: "AI勝敗予想とマルチ買い最適化で回収率アップを狙う。",
-      tag: "",
-      url: "",
-      badge: "POPULAR",
-      price: "基本無料",
-      feature: "AI勝敗予想・マルチ買い最適化",
-      freebie: "基本機能は無料で利用可"
-    },
-    {
-      category: "公営競技・スポーツ",
-      title: "競馬データ分析サービス",
-      catch: "5大ファクターAI分析と資金配分シミュレーションを搭載。",
-      tag: "",
-      url: "",
-      price: "基本無料",
-      feature: "5大ファクターAI分析・資金配分シミュレーション",
-      freebie: "基本機能は無料で利用可"
-    },
-    {
-      category: "動画配信・エンタメ",
-      title: "動画配信サービス（VOD）",
-      catch: "人気ドラマ・映画・アニメが見放題。無料トライアル実施中。",
-      tag: "",
-      url: "",
-      price: "月額1,000円前後〜",
-      feature: "見放題作品数が豊富・対応デバイス多数",
-      freebie: "無料トライアル実施中"
-    },
-    {
-      category: "動画配信・エンタメ",
-      title: "音楽・動画サブスク",
-      catch: "月額定額で最新コンテンツを楽しめるサブスクリプション。",
-      tag: "",
-      url: "",
-      price: "月額数百円〜",
-      feature: "定額で聴き放題・見放題",
-      freebie: "初回無料期間あり"
-    },
-    {
-      category: "通信・暮らし・ショッピング",
-      title: "格安SIM・通信サービス",
-      catch: "月額料金を大幅削減。データ容量別プランを比較。",
-      tag: "",
-      url: "",
-      price: "月額1,000円台〜",
-      feature: "大手キャリアより大幅に安い月額",
-      freebie: "乗り換えキャンペーン実施中"
-    },
-    {
-      category: "通信・暮らし・ショッピング",
-      title: "ネット通販・ポイント還元",
-      catch: "高還元モールやポイントサイト経由でお買い物を節約。",
-      tag: "",
-      url: "",
-      price: "無料",
-      feature: "ポイント二重取り・高還元ショップ多数",
-      freebie: "登録・利用は無料"
     },
     {
       category: "PC・デジタル",
@@ -356,12 +234,10 @@
   var TABS = [
     { id: "all", label: "すべて", cats: null },
     { id: "fx", label: "FX・金融", cats: ["金融・FX・投資"] },
-    { id: "sports", label: "スポーツ・公営競技", cats: ["公営競技・スポーツ"] },
     { id: "music", label: "音楽・サブスク", cats: ["音楽・サブスク"] },
     { id: "pc", label: "PC・デジタル", cats: ["PC・デジタル"] },
     { id: "pay", label: "ライフ・決済", cats: ["ライフ・決済"] },
-    { id: "ent", label: "エンタメ・VOD", cats: ["動画配信・エンタメ"] },
-    { id: "life", label: "ライフ・お得情報", cats: ["通信・暮らし・ショッピング", "その他"] }
+    { id: "ent", label: "エンタメ・VOD", cats: ["動画配信・エンタメ"] }
   ];
 
   function esc(s) {

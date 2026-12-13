@@ -79,15 +79,15 @@
     ctx.fillRect(0, 0, W, H);
   }
 
-  /* ---------- ダマスク風 幾何学リネン ---------- */
+  /* ---------- ダマスク風 幾何学リネン（曲線紋章＋ダイヤ格子） ---------- */
   function drawDamask() {
     var cell = Math.max(84, Math.min(W, H) * 0.11);
     var breath = 0.5 + 0.5 * Math.sin(t * 0.35);
-    var baseA = 0.028 + breath * 0.012;
+    var baseA = 0.045 + breath * 0.025; // 0.045〜0.07：可読性を損なわない低輝度
     ctx.save();
     ctx.strokeStyle = "rgba(" + GOLD + "," + baseA.toFixed(3) + ")";
     ctx.lineWidth = 1;
-    // ダイヤ格子（45度格子の小さな菱形）
+    // ダイヤ格子（45度格子の小さな菱形）＋各升目に曲線の花弁モチーフ
     var step = cell;
     var off = (t * 1.2) % step; // ごく緩やかなドリフト
     for (var y = -step; y < H + step; y += step) {
@@ -102,17 +102,103 @@
         ctx.lineTo(cx - step * 0.26, cy);
         ctx.closePath();
         ctx.stroke();
-        // 内側の点（さらに薄く）
-        ctx.fillStyle = "rgba(" + GOLD_HI + "," + (baseA * 0.8).toFixed(3) + ")";
+        // 紋章風の曲線フロリッシュ（上下の対曲線）
+        var fw = step * 0.30, fh = step * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(cx - fw, cy);
+        ctx.quadraticCurveTo(cx, cy - fh * 2, cx + fw, cy);
+        ctx.moveTo(cx - fw, cy);
+        ctx.quadraticCurveTo(cx, cy + fh * 2, cx + fw, cy);
+        ctx.stroke();
+        // 中心の金粉ドット
+        ctx.fillStyle = "rgba(" + GOLD_HI + "," + (baseA * 1.5).toFixed(3) + ")";
         ctx.fillRect(cx - 0.5, cy - 0.5, 1, 1);
       }
     }
-    // 中央に大きな薄いアラベスク円環（2重リング）
+    // 中央に大きな薄いアラベスク円環（2重リング＋放射タイリング）
     var rx = W * 0.5, ry = H * 0.42, rr = Math.min(W, H) * 0.34;
-    ctx.strokeStyle = "rgba(" + GOLD + "," + (baseA * 1.4).toFixed(3) + ")";
+    ctx.strokeStyle = "rgba(" + GOLD + "," + (baseA * 1.5).toFixed(3) + ")";
     ctx.beginPath(); ctx.arc(rx, ry, rr, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = "rgba(" + GOLD + "," + (baseA * 0.9).toFixed(3) + ")";
+    ctx.strokeStyle = "rgba(" + GOLD + "," + (baseA).toFixed(3) + ")";
     ctx.beginPath(); ctx.arc(rx, ry, rr * 0.82, 0, Math.PI * 2); ctx.stroke();
+    // 円環上の小さなダイヤ装飾（8個）
+    for (var d = 0; d < 8; d++) {
+      var ang = (d / 8) * Math.PI * 2 + t * 0.02;
+      var dx = rx + Math.cos(ang) * rr;
+      var dy = ry + Math.sin(ang) * rr;
+      ctx.save();
+      ctx.translate(dx, dy);
+      ctx.rotate(ang + Math.PI / 4);
+      ctx.strokeRect(-3, -3, 6, 6);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  /* ---------- 深海ミッドナイトブルーのオーロラ光 ---------- */
+  function drawAurora() {
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    var blobs = [
+      { fx: 0.22, fy: 0.18, rx: 0.42, ry: 0.16, col: "40,80,160", sp: 0.10, ph: 0 },
+      { fx: 0.72, fy: 0.30, rx: 0.38, ry: 0.13, col: "30,110,130", sp: 0.13, ph: 2.1 },
+      { fx: 0.50, fy: 0.10, rx: 0.50, ry: 0.10, col: "60,70,180", sp: 0.08, ph: 4.2 }
+    ];
+    blobs.forEach(function (b) {
+      var bx = W * b.fx + Math.sin(t * b.sp + b.ph) * W * 0.06;
+      var by = H * b.fy + Math.cos(t * b.sp * 0.8 + b.ph) * H * 0.03;
+      var rx = W * b.rx, ry = H * b.ry;
+      var g = ctx.createRadialGradient(bx, by, 0, bx, by, Math.max(rx, ry));
+      var a = 0.05 + 0.03 * Math.sin(t * 0.5 + b.ph);
+      g.addColorStop(0, "rgba(" + b.col + "," + a.toFixed(3) + ")");
+      g.addColorStop(0.6, "rgba(" + b.col + "," + (a * 0.4).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(" + b.col + ",0)");
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.scale(1, ry / rx);
+      ctx.translate(-bx, -by);
+      ctx.fillStyle = g;
+      ctx.fillRect(bx - rx, by - rx, rx * 2, rx * 2);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  /* ---------- 四隅・辺の極細ゴールド装飾フレーム ---------- */
+  function drawCornerOrnaments() {
+    var m = 18, L = 54;
+    var a = 0.10 + 0.05 * Math.sin(t * 0.45);
+    ctx.save();
+    ctx.strokeStyle = "rgba(" + GOLD + "," + a.toFixed(3) + ")";
+    ctx.lineWidth = 1;
+    // 四隅のコーナーブラケット
+    var corners = [
+      [m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]
+    ];
+    corners.forEach(function (c) {
+      var cx = c[0], cy = c[1], sx = c[2], sy = c[3];
+      ctx.beginPath();
+      ctx.moveTo(cx + L * sx, cy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx, cy + L * sy);
+      ctx.stroke();
+      // 角の小さな菱形
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeRect(-2.5, -2.5, 5, 5);
+      ctx.restore();
+    });
+    // 上辺・下辺の中央に小さな仕切りダイヤ
+    [W * 0.5].forEach(function (mx) {
+      [m, H - m].forEach(function (my) {
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeRect(-3, -3, 6, 6);
+        ctx.restore();
+      });
+    });
     ctx.restore();
   }
 
@@ -184,9 +270,11 @@
     ctx.clearRect(0, 0, W, H);
     t += 0.016;
     drawSky();
+    drawAurora();
     drawDamask();
     drawWater();
     drawMotes();
+    drawCornerOrnaments();
     drawFrameGlow();
     if (!reduceMotion) requestAnimationFrame(frame);
   }

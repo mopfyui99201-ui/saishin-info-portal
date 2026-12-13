@@ -1,5 +1,5 @@
 /* =========================================================================
- * affiliate-config.js — 最新情報ポータル アフィリエイト広告枠 一元管理
+ * affiliate-config.js — APEX INSIGHT アフィリエイト広告枠 一元管理
  * -------------------------------------------------------------------------
  * ジャンル別の広告スロットをここで管理します。
  * index.html 内の <div class="ad-slot" data-affiliate="スロットID"> が
@@ -32,7 +32,7 @@
       genre: "keiba",
       name: "競馬関連サービス（300×250）",
       size: "300x250",
-      tag: ""   // TODO: アクセストレード等の審査通過後に貼付
+      tag: ""
     },
     keiba_text: {
       genre: "keiba",
@@ -77,6 +77,7 @@
    *   catch    : キャッチコピー（1行）
    *   tag      : ASP発行の広告タグHTML（バナー/テキスト）。空なら準備中表示
    *   url      : 任意。カード下部のリンクボタン先
+   *   badge    : 任意。"RECOMMENDED" / "POPULAR" 等の注目バッジ
    * ========================================================================= */
   window.ALL_GENRE_ADS = [
     {
@@ -84,7 +85,8 @@
       title: "DMM FX",
       catch: "業界トップクラスのスプレッドで初心者も安心。口座開設で取引ツールが充実。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt="">',
-      url: "https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH"
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH",
+      badge: "RECOMMENDED"
     },
     {
       category: "金融・FX・投資",
@@ -98,7 +100,8 @@
       title: "スポーツくじ・toto分析ツール",
       catch: "AI勝敗予想とマルチ買い最適化で回収率アップを狙う。",
       tag: "",
-      url: ""
+      url: "",
+      badge: "POPULAR"
     },
     {
       category: "公営競技・スポーツ",
@@ -137,32 +140,14 @@
     }
   ];
 
-  var CSS = [
-    ".ad-slot{margin:14px 0;}",
-    ".ad-frame{border:1px solid #334155;border-radius:10px;overflow:hidden;background:#0f172a;}",
-    ".ad-pr{font-size:.68rem;color:#94a3b8;letter-spacing:.08em;padding:4px 10px;background:#1e293b;border-bottom:1px solid #334155;}",
-    ".ad-box{display:flex;align-items:center;justify-content:center;min-height:250px;padding:18px;text-align:center;}",
-    ".ad-box.size-300x250{width:300px;height:250px;margin:0 auto;}",
-    ".ad-box.size-text{min-height:90px;}",
-    ".ad-empty{color:#64748b;font-size:.8rem;line-height:1.7;}",
-    ".ad-empty b{color:#94a3b8;}",
-    ".ad-content{max-width:100%;}",
-    "#ad-catalog{margin:30px 0 10px;}",
-    "#ad-catalog .adcat-head{margin-bottom:16px;}",
-    "#ad-catalog .adcat-head h2{font-size:1.25rem;color:#d4af37;margin:0 0 6px;font-family:Georgia,'Hiragino Mincho ProN',serif;letter-spacing:.06em;}",
-    "#ad-catalog .adcat-head p{font-size:.85rem;color:#94a3b8;margin:0;line-height:1.7;}",
-    ".adcat-cat{margin:22px 0 10px;}",
-    ".adcat-cat h3{font-size:1rem;color:#f2e7c8;margin:0 0 10px;font-family:Georgia,'Hiragino Mincho ProN',serif;letter-spacing:.05em;border-left:3px solid #d4af37;padding-left:9px;}",
-    ".adcat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}",
-    ".adcat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:14px;display:flex;flex-direction:column;}",
-    ".adcat-card .pr{align-self:flex-start;font-size:.66rem;color:#94a3b8;letter-spacing:.08em;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:2px 8px;margin-bottom:8px;}",
-    ".adcat-card h4{font-size:.92rem;color:#f2e7c8;margin:0 0 5px;line-height:1.45;}",
-    ".adcat-card .catch{font-size:.78rem;color:#9aa3b2;line-height:1.6;margin:0 0 10px;flex:1 1 auto;}",
-    ".adcat-card .ad-body{display:flex;align-items:center;justify-content:center;min-height:120px;margin-bottom:8px;}",
-    ".adcat-card .ad-body img{max-width:100%;height:auto;}",
-    ".adcat-card .go{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#e7cd82,#c9a233);color:#1a1607;font-weight:700;font-size:.78rem;border-radius:8px;padding:8px 10px;}",
-    ".adcat-card .go:hover{filter:brightness(1.08);}"
-  ].join("");
+  /* ---- カテゴリ → タブ対応 ---- */
+  var TABS = [
+    { id: "all", label: "すべて", cats: null },
+    { id: "fx", label: "FX・金融", cats: ["金融・FX・投資"] },
+    { id: "sports", label: "スポーツ・公営競技", cats: ["公営競技・スポーツ"] },
+    { id: "ent", label: "エンタメ・VOD", cats: ["動画配信・エンタメ"] },
+    { id: "life", label: "ライフ・お得情報", cats: ["通信・暮らし・ショッピング", "その他"] }
+  ];
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -190,47 +175,67 @@
     });
   }
 
-  /* ---- 全ジャンル広告カタログ（#ad-catalog）を生成 ---- */
+  /* ---- 全ジャンル広告カタログ（#ad-catalog）をタブ付きで生成 ---- */
+  function cardHtml(ad, idx) {
+    var body = ad.tag
+      ? '<div class="ad-body">' + ad.tag + '</div>'
+      : '<div class="ad-body"><div class="ad-empty">広告枠は準備中です</div></div>';
+    var badges = "";
+    if (ad.badge === "RECOMMENDED") badges += '<span class="badge-r">RECOMMENDED</span>';
+    if (ad.badge === "POPULAR") badges += '<span class="badge-p">POPULAR</span>';
+    var go = ad.url
+      ? '<a class="go" href="' + esc(ad.url) + '" target="_blank" rel="nofollow noopener">詳細を見る</a>'
+      : "";
+    return '<div class="adcat-card" data-track="ad-' + idx + '">' +
+      '<span class="pr">PR（広告）</span>' +
+      (badges ? '<span class="badges">' + badges + '</span>' : "") +
+      '<h4>' + esc(ad.title) + '</h4>' +
+      '<p class="catch">' + esc(ad.catch) + '</p>' +
+      body + go + '</div>';
+  }
+
+  function gridHtml(tab) {
+    var ads = window.ALL_GENRE_ADS || [];
+    var order = [], groups = {};
+    ads.forEach(function (ad, idx) {
+      ad._idx = idx;
+      if (tab.cats && tab.cats.indexOf(ad.category || "その他") === -1) return;
+      var c = ad.category || "その他";
+      if (!groups[c]) { groups[c] = []; order.push(c); }
+      groups[c].push(ad);
+    });
+    var html = "";
+    order.forEach(function (cat) {
+      html += '<div class="adcat-cat"><h3>' + esc(cat) + '</h3><div class="adcat-grid">';
+      groups[cat].forEach(function (ad) { html += cardHtml(ad, ad._idx); });
+      html += '</div></div>';
+    });
+    return html || '<p style="text-align:center;color:#6f7887;font-size:.85rem;padding:30px 0;">このカテゴリの掲載案件は現在準備中です。</p>';
+  }
+
   function renderCatalog() {
     var mount = document.getElementById("ad-catalog");
     var ads = window.ALL_GENRE_ADS || [];
     if (!mount || !ads.length) return;
 
-    // カテゴリ順を維持しつつグループ化
-    var order = [], groups = {};
-    ads.forEach(function (ad) {
-      var c = ad.category || "その他";
-      if (!groups[c]) { groups[c] = []; order.push(c); }
-      groups[c].push(ad);
-    });
+    var tabsHtml = '<div class="adcat-tabs">' + TABS.map(function (t) {
+      return '<button class="adcat-tab' + (t.id === "all" ? " active" : "") + '" data-tab="' + t.id + '">' + esc(t.label) + '</button>';
+    }).join("") + '</div>';
+    var body = document.createElement("div");
+    body.id = "adcat-body";
+    body.innerHTML = gridHtml(TABS[0]);
+    mount.innerHTML = tabsHtml;
+    mount.appendChild(body);
 
-    var html = '<div class="adcat-head"><h2>🏷️ おすすめサービス＆広告カタログ</h2>' +
-      '<p>金融・公営競技・動画配信・通信・ショッピングなど、全ジャンルの注目サービスを掲載しています。</p></div>';
-
-    order.forEach(function (cat) {
-      html += '<div class="adcat-cat"><h3>' + esc(cat) + '</h3><div class="adcat-grid">';
-      groups[cat].forEach(function (ad) {
-        var body = ad.tag
-          ? '<div class="ad-body">' + ad.tag + '</div>'
-          : '<div class="ad-body"><div class="ad-empty">広告枠は準備中です</div></div>';
-        var go = ad.url
-          ? '<a class="go" href="' + esc(ad.url) + '" target="_blank" rel="nofollow noopener">詳細を見る</a>'
-          : '';
-        html += '<div class="adcat-card">' +
-          '<span class="pr">PR（広告）</span>' +
-          '<h4>' + esc(ad.title) + '</h4>' +
-          '<p class="catch">' + esc(ad.catch) + '</p>' +
-          body + go + '</div>';
+    mount.querySelectorAll(".adcat-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        mount.querySelectorAll(".adcat-tab").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        var tab = TABS.filter(function (t) { return t.id === btn.getAttribute("data-tab"); })[0];
+        body.innerHTML = gridHtml(tab);
       });
-      html += '</div></div>';
     });
-
-    mount.innerHTML = html;
   }
-
-  var style = document.createElement("style");
-  style.textContent = CSS;
-  document.head.appendChild(style);
 
   function boot() { render(); renderCatalog(); }
   if (document.readyState === "loading") {

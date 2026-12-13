@@ -1,0 +1,116 @@
+/* =========================================================================
+ * apex.js — APEX INSIGHT フロントエンド
+ * -------------------------------------------------------------------------
+ * 1) 自社4アプリショーケースを KAIRI_APPS / APP_STORE_URLS から生成
+ * 2) 訪問者数(PV/UV)・アプリ別/広告別クリック数を countapi.xyz で自動計測
+ *    （キー不要・無料。日別キー pv-YYYYMMDD / uv-YYYYMMDD も併記）
+ * 3) GA4対応スロット: 下の APEX_GA4_ID に測定IDを入れると gtag が有効化
+ * ========================================================================= */
+(function () {
+  "use strict";
+
+  /* ---- 設定 ---- */
+  var APEX_GA4_ID = "";            // 例: "G-XXXXXXXXXX"（空なら無効）
+  var COUNT_NS = "apexinsight";   // countapi.xyz のネームスペース
+  var COUNT_BASE = "https://api.countapi.xyz";
+
+  /* ---- GA4 スロット ---- */
+  if (APEX_GA4_ID) {
+    var g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=" + APEX_GA4_ID;
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", APEX_GA4_ID);
+    window.gtag = gtag;
+  }
+
+  /* ---- トラッキング（countapi.xyz / fire-and-forget） ---- */
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() +
+      ("0" + (d.getMonth() + 1)).slice(-2) +
+      ("0" + d.getDate()).slice(-2);
+  }
+  function hit(key) {
+    try {
+      new Image().src = COUNT_BASE + "/hit/" + COUNT_NS + "/" + encodeURIComponent(key) + "?t=" + Date.now();
+    } catch (e) { /* noop */ }
+  }
+  function trackPV() {
+    var dk = todayKey();
+    hit("pv");            // 累計PV
+    hit("pv-" + dk);      // 日別PV
+    // UV: ブラウザ×日で1回だけカウント
+    var flag = "apex_uv_" + dk;
+    try {
+      if (!localStorage.getItem(flag)) {
+        localStorage.setItem(flag, "1");
+        hit("uv");        // 累計UV（近似）
+        hit("uv-" + dk);  // 日別UV
+      }
+    } catch (e) { hit("uv"); hit("uv-" + dk); }
+  }
+  function trackClicks() {
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      var t = a.closest("[data-track]");
+      if (!t) return;
+      var slug = t.getAttribute("data-track");
+      if (!slug) return;
+      hit("click-" + slug);
+      hit("click-" + slug + "-" + todayKey());
+      if (window.gtag) {
+        gtag("event", "apex_click", { link_slug: slug, link_url: a.href });
+      }
+    }, true);
+  }
+
+  /* ---- ショーケース描画 ---- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function renderShowcase() {
+    var mount = document.getElementById("apex-showcase");
+    var apps = window.KAIRI_APPS || [];
+    var urls = window.APP_STORE_URLS || {};
+    if (!mount || !apps.length) return;
+    mount.innerHTML = apps.map(function (app) {
+      var url = urls[app.id] || "";
+      var feats = (app.features || []).map(function (f) {
+        return "<li>" + esc(f) + "</li>";
+      }).join("");
+      var dl = url
+        ? '<a class="dl" href="' + esc(url) + '" target="_blank" rel="noopener" data-track="app-' + esc(app.id) + '">App Storeでダウンロード</a>'
+        : '<a class="dl off" href="#">App Store 公開準備中</a>';
+      var sup = app.support
+        ? '<a class="sup" href="' + esc(app.support) + '" target="_blank" rel="noopener">サポートページ</a>'
+        : "";
+      return '<div class="apex-card">' +
+        '<div class="shine"></div>' +
+        '<img class="icon" src="' + esc(app.icon) + '" alt="' + esc(app.name) + ' アイコン" loading="lazy">' +
+        "<h3>" + esc(app.name) + "</h3>" +
+        '<p class="tag">' + esc(app.tagline) + "</p>" +
+        "<ul class=\"feat\">" + feats + "</ul>" +
+        '<p class="price">' + esc(app.pricing) + "</p>" +
+        '<p class="plan">' + esc(app.plan) + "</p>" +
+        dl + sup + "</div>";
+    }).join("");
+  }
+
+  function boot() {
+    renderShowcase();
+    trackPV();
+    trackClicks();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

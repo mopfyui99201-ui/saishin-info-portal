@@ -73,262 +73,264 @@
 </script>
 <style>
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0; padding: 16px;
-    background: #0b1120; color: #e2e8f0;
+    margin: 0; padding: 0;
+    background: #030508; color: #e8e4d8;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    overflow-x: hidden;
   }
-  .wrap { max-width: 960px; margin: 0 auto; }
-  h1 { font-size: 1.5rem; margin: 4px 0 2px; }
-  .brand-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
-  .brand-icon {
-    width: 46px; height: 46px; border-radius: 10px; object-fit: cover;
-    border: 1px solid rgba(212,175,55,0.75);
-    box-shadow: 0 0 16px rgba(212,175,55,0.3), 0 4px 14px rgba(0,0,0,0.5);
-    flex: 0 0 auto;
+  /* ---- 世界観背景：漆黒＋幾何グリッド＋黄金オーロラ ---- */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212,175,55,0.14), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 110%, rgba(212,175,55,0.08), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 10% 105%, rgba(120,90,200,0.07), transparent 60%),
+      #030508;
   }
-  .brand-title {
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .5;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, #000 30%, transparent 75%);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; position: relative; }
+
+  /* ---- ヒーローヘッダー ---- */
+  .hero { text-align: center; padding: 54px 0 30px; }
+  .hero .brand-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .hero .brand-icon {
+    width: 64px; height: 64px; border-radius: 14px; object-fit: cover;
+    border: 1px solid rgba(212,175,55,0.85);
+    box-shadow: 0 0 30px rgba(212,175,55,0.35), 0 8px 24px rgba(0,0,0,0.6);
+  }
+  .hero h1 {
     font-family: Georgia, "Hiragino Mincho ProN", serif;
-    font-size: 1.55rem; font-weight: 700; letter-spacing: 0.14em;
-    margin: 0; line-height: 1.15;
-    background: linear-gradient(180deg, #f2e7c8 20%, #d4af37 75%, #b8922a);
+    font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: .22em;
+    margin: 0; line-height: 1.1;
+    background: linear-gradient(180deg, #f7ecd0 15%, #e7cd82 45%, #d4af37 70%, #a8842c);
     -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 40px rgba(212,175,55,0.25);
   }
-  .brand-tag { font-size: 0.76rem; color: #9aa3b2; letter-spacing: 0.03em; margin-top: 3px; line-height: 1.5; }
-  .sub { color: #94a3b8; font-size: 0.85rem; margin-bottom: 12px; }
-  details.manual {
-    background: #1e293b; border: 1px solid #334155; border-radius: 10px;
-    padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem;
+  .hero .catch {
+    margin: 14px auto 0; max-width: 640px;
+    font-family: Georgia, "Hiragino Mincho ProN", serif;
+    font-size: clamp(.95rem, 2.4vw, 1.15rem); color: #cbbd97; letter-spacing: .12em; line-height: 1.8;
   }
-  details.manual summary { cursor: pointer; font-weight: 700; color: #7dd3fc; }
-  details.manual ul { margin: 8px 0 4px; padding-left: 20px; }
-  details.manual li { margin: 4px 0; line-height: 1.6; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-  .toolbar input[type="search"] {
-    flex: 1 1 220px; padding: 9px 12px; border-radius: 8px;
-    border: 1px solid #334155; background: #0f172a; color: #f1f5f9; font-size: 0.95rem;
+  .hero .sub {
+    margin: 10px auto 0; max-width: 720px; font-size: .82rem; color: #8b93a3; line-height: 1.7;
   }
-  .toolbar select {
-    padding: 8px 10px; border-radius: 8px; border: 1px solid #334155;
-    background: #0f172a; color: #f1f5f9; font-size: 0.88rem;
+  .hero .rule {
+    width: 120px; height: 1px; margin: 22px auto 0;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
   }
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .pill {
-    padding: 6px 12px; border-radius: 16px; font-size: 0.82rem; font-weight: 600;
-    background: #1e293b; border: 1px solid #334155; color: #cbd5e1; cursor: pointer;
+
+  /* ---- セクション共通 ---- */
+  section.block { margin: 44px 0 8px; }
+  .sec-head { text-align: center; margin-bottom: 22px; }
+  .sec-head h2 {
+    font-family: Georgia, "Hiragino Mincho ProN", serif;
+    font-size: 1.45rem; letter-spacing: .14em; color: #e7cd82; margin: 0 0 8px; font-weight: 600;
   }
-  .pill.active { background: #0284c7; border-color: #0284c7; color: #fff; }
-  .count { font-size: 0.85rem; color: #94a3b8; margin: 6px 0 12px; }
-  .card-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 14px; }
-  .pin-btn {
-    flex: 0 0 auto; width: 38px; padding: 8px 0; border-radius: 8px; cursor: pointer;
-    background: #1e293b; border: 1px solid #334155; color: #cbd5e1; font-size: 1rem;
+  .sec-head p { font-size: .82rem; color: #8b93a3; margin: 0; letter-spacing: .04em; }
+  .sec-head .orn { color: #d4af37; opacity: .7; letter-spacing: .5em; font-size: .8rem; }
+
+  /* ---- 4アプリショーケース（立体ゴールドカード） ---- */
+  .apex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .apex-card {
+    position: relative; border-radius: 18px; padding: 22px 18px 18px; text-align: center;
+    background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.015) 45%, rgba(212,175,55,.05));
+    border: 1px solid rgba(212,175,55,.4);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    overflow: hidden;
   }
-  .pin-btn.pinned { background: #064e3b; border-color: #34d399; color: #34d399; }
-  .portal-card {
-    flex: 1 1 auto; background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-    border: 1px solid #334155; border-radius: 12px; padding: 16px 18px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+  .apex-card::before {
+    content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(231,205,130,.9), transparent);
   }
-  .card-date { font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; font-weight: 500; }
-  .site-badge {
-    display: inline-block; padding: 3px 10px; font-size: 0.76rem; font-weight: 700;
-    border-radius: 12px; background: #0284c7; color: #fff; margin-right: 6px;
+  .apex-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212,175,55,.85);
+    box-shadow: 0 26px 55px rgba(0,0,0,.65), 0 0 35px rgba(212,175,55,.18), inset 0 1px 0 rgba(255,255,255,.12);
   }
-  .new-badge {
-    display: inline-block; padding: 2px 9px; font-size: 0.72rem; font-weight: 800;
-    border-radius: 10px; background: #dc2626; color: #fff; margin-left: 6px;
-    box-shadow: 0 0 8px rgba(220,38,38,0.5);
+  .apex-card .shine {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(231,205,130,.12) 45%, transparent 60%);
+    transform: translateX(-120%); transition: transform .8s ease;
   }
-  .card-title { font-size: 1.1rem; font-weight: 700; color: #fff; margin: 6px 0 8px; line-height: 1.45; }
-  .kw-tag {
-    display: inline-block; background: #064e3b; color: #34d399; padding: 2px 8px;
-    border-radius: 10px; font-size: 0.74rem; margin: 0 4px 6px 0;
+  .apex-card:hover .shine { transform: translateX(120%); }
+  .apex-card img.icon { width: 74px; height: 74px; border-radius: 17px; border: 1px solid rgba(212,175,55,.55); box-shadow: 0 6px 20px rgba(0,0,0,.5); margin-bottom: 12px; }
+  .apex-card h3 { font-family: Georgia, "Hiragino Mincho ProN", serif; color: #f2e7c8; font-size: 1.08rem; letter-spacing: .08em; margin: 0 0 6px; }
+  .apex-card .tag { color: #9aa3b2; font-size: .78rem; line-height: 1.6; margin: 0 0 12px; min-height: 38px; }
+  .apex-card ul.feat { list-style: none; margin: 0 0 12px; padding: 0; text-align: left; }
+  .apex-card ul.feat li { color: #cfc9b8; font-size: .74rem; line-height: 1.55; padding-left: 15px; position: relative; margin-bottom: 5px; }
+  .apex-card ul.feat li::before { content: "◆"; position: absolute; left: 0; color: #d4af37; font-size: .58rem; top: 3px; }
+  .apex-card .price { color: #d4af37; font-size: .72rem; letter-spacing: .04em; margin-bottom: 3px; }
+  .apex-card .plan { color: #8a93a3; font-size: .68rem; margin-bottom: 13px; }
+  .apex-card a.dl {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(180deg, #f0d68a, #c9a233); color: #1a1607 !important;
+    font-weight: 700; font-size: .8rem; letter-spacing: .05em; border-radius: 10px; padding: 10px 12px;
+    box-shadow: 0 6px 18px rgba(212,175,55,.3); transition: filter .2s, transform .2s;
   }
-  .summary-box {
-    font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; margin: 8px 0 14px;
-    background: rgba(15,23,42,0.65); padding: 12px 14px; border-radius: 8px;
-    border-left: 3px solid #38bdf8; word-break: break-word; white-space: pre-wrap;
+  .apex-card a.dl:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .apex-card a.dl.off { background: #1b1f28; color: #7c8595 !important; box-shadow: none; cursor: default; }
+  .apex-card a.sup { display: block; text-align: center; margin-top: 8px; font-size: .68rem; color: #8a93a3; text-decoration: none; }
+  .apex-card a.sup:hover { color: #d4af37; }
+  .series-foot { text-align: center; font-size: .7rem; color: #6f7887; margin-top: 14px; letter-spacing: .04em; }
+
+  /* ---- 広告カタログ（タブ＋ギャラリー） ---- */
+  .adcat-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .adcat-tab {
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: .78rem; font-weight: 700;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,55,.3); color: #c8cdd6;
+    backdrop-filter: blur(10px); transition: all .25s; letter-spacing: .04em;
   }
-  .open-link {
-    display: inline-flex; align-items: center; text-decoration: none;
-    background: #0284c7; color: #fff !important; border-radius: 6px;
-    padding: 7px 16px; font-size: 0.85rem; font-weight: 600;
+  .adcat-tab:hover { border-color: rgba(212,175,55,.7); color: #e7cd82; }
+  .adcat-tab.active {
+    background: linear-gradient(180deg, rgba(212,175,55,.25), rgba(212,175,55,.1));
+    border-color: #d4af37; color: #f0d68a;
+    box-shadow: 0 0 18px rgba(212,175,55,.2);
   }
-  .open-link:hover { background: #0369a1; }
-  .pinned-section {
-    background: #1e293b; border: 1px solid #34d399; border-radius: 12px;
-    padding: 12px 16px; margin-bottom: 16px;
+  .adcat-cat { margin: 26px 0 12px; }
+  .adcat-cat h3 {
+    font-family: Georgia, "Hiragino Mincho ProN", serif; font-size: 1.02rem; color: #e7cd82;
+    margin: 0 0 12px; letter-spacing: .1em; display: flex; align-items: center; gap: 10px;
   }
-  .pinned-section h2 { font-size: 1rem; margin: 0 0 10px; color: #34d399; }
-  details.mypanel {
-    background: #1e293b; border: 1px solid #7c3aed; border-radius: 10px;
-    padding: 10px 14px; margin-bottom: 14px; font-size: 0.88rem;
+  .adcat-cat h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212,175,55,.5), transparent); }
+  .adcat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .adcat-card {
+    position: relative; border-radius: 16px; padding: 18px 16px 14px;
+    background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+    border: 1px solid rgba(212,175,55,.28);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
   }
-  details.mypanel summary { cursor: pointer; font-weight: 700; color: #c4b5fd; }
-  .myform { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-  .myform input {
-    flex: 1 1 160px; padding: 8px 10px; border-radius: 8px;
-    border: 1px solid #334155; background: #0f172a; color: #f1f5f9; font-size: 0.88rem;
+  .adcat-card:hover { transform: translateY(-4px); border-color: rgba(212,175,55,.7); box-shadow: 0 16px 38px rgba(0,0,0,.55), 0 0 24px rgba(212,175,55,.12); }
+  .adcat-card .badges { position: absolute; top: 10px; right: 12px; display: flex; gap: 5px; }
+  .adcat-card .badge-r {
+    font-size: .58rem; font-weight: 800; letter-spacing: .1em; padding: 3px 8px; border-radius: 6px;
+    background: linear-gradient(135deg, #d4af37, #a8842c); color: #14100a;
   }
-  .btn {
-    padding: 8px 14px; border-radius: 8px; border: 1px solid #334155;
-    background: #1e293b; color: #e2e8f0; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  .adcat-card .badge-p { font-size: .58rem; font-weight: 800; letter-spacing: .1em; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,.18); }
+  .adcat-card .pr { display: inline-block; font-size: .62rem; color: #8b93a3; letter-spacing: .12em; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: 2px 8px; margin-bottom: 9px; }
+  .adcat-card h4 { font-size: .95rem; color: #f2e7c8; margin: 0 0 5px; line-height: 1.5; padding-right: 70px; }
+  .adcat-card .catch { font-size: .76rem; color: #9aa3b2; line-height: 1.65; margin: 0 0 11px; min-height: 38px; }
+  .adcat-card .ad-body { display: flex; align-items: center; justify-content: center; min-height: 130px; margin-bottom: 10px; border-radius: 10px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.05); padding: 8px; }
+  .adcat-card .ad-body img { max-width: 100%; height: auto; }
+  .adcat-card .ad-empty { color: #5b6472; font-size: .74rem; text-align: center; line-height: 1.7; }
+  .adcat-card a.go {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(180deg, #f0d68a, #c9a233); color: #1a1607;
+    font-weight: 700; font-size: .78rem; letter-spacing: .05em; border-radius: 9px; padding: 9px 10px;
+    box-shadow: 0 5px 16px rgba(212,175,55,.25); transition: filter .2s;
   }
-  .btn:hover { background: #334155; }
-  .btn.primary { background: #7c3aed; border-color: #7c3aed; color: #fff; }
-  .btn.danger { background: #3f1d1d; border-color: #7f1d1d; color: #fca5a5; }
-  .my-site-row {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    padding: 8px 10px; border: 1px solid #334155; border-radius: 8px;
-    margin-bottom: 8px; background: #0f172a;
-  }
-  .my-site-row .name { font-weight: 700; color: #fff; }
-  .my-site-row .cat { font-size: 0.74rem; color: #c4b5fd; }
-  .my-site-row .url { font-size: 0.76rem; color: #94a3b8; word-break: break-all; flex: 1 1 100%; }
-  .my-status { font-size: 0.8rem; color: #94a3b8; margin: 6px 0; }
-  .my-msg { font-size: 0.82rem; margin: 6px 0; }
-  .my-msg.ok { color: #34d399; }
-  .my-msg.err { color: #fca5a5; }
-  .mydel-btn { background: #3f1d1d; border-color: #7f1d1d; color: #fca5a5; }
-  .edit-btn { background: #1e3a5f; border-color: #1d4ed8; color: #93c5fd; }
-  .pin-memo-row {
-    display: flex; gap: 8px; align-items: center; margin-top: 8px;
-    font-size: 0.82rem; color: #94a3b8;
-  }
-  .pin-memo-input {
-    flex: 1 1 auto; padding: 7px 10px; border-radius: 8px;
-    border: 1px solid #334155; background: #0f172a; color: #f1f5f9; font-size: 0.85rem;
-  }
-  .pin-entry { border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; background: #0f172a; }
-  .pin-entry .card-row { margin-bottom: 0; }
-  .empty { color: #94a3b8; font-size: 0.9rem; padding: 20px; text-align: center; }
-  .maintenance { text-align: center; padding: 60px 20px; }
-  .maintenance h1 { font-size: 1.8rem; }
-  .footer-note { font-size: 0.75rem; color: #64748b; margin-top: 20px; text-align: center; }
-  .mini-column {
-    background: linear-gradient(160deg, #0a0a0a 0%, #141414 100%);
-    border: 1px solid #c9a227; border-radius: 12px;
-    padding: 18px 20px; margin: 26px 0 8px;
-    box-shadow: 0 0 18px rgba(201,162,39,0.15);
-  }
-  .mini-column h2 {
-    font-size: 1.05rem; margin: 0 0 10px; color: #d4af37;
-    border-bottom: 1px solid rgba(212,175,55,0.35); padding-bottom: 8px;
-  }
-  .mini-column p { font-size: 0.85rem; line-height: 1.8; color: #d6d3c8; margin: 0 0 10px; }
-  .mini-column .gold { color: #d4af37; font-weight: 700; }
-  .mini-column ul { margin: 0; padding-left: 20px; font-size: 0.82rem; color: #b8b5a8; line-height: 1.9; }
-  .genre-section { margin: 30px 0 10px; }
-  .genre-section > h2 {
-    font-size: 1.25rem; color: #d4af37; margin: 0 0 6px;
-    font-family: Georgia, "Hiragino Mincho ProN", serif; letter-spacing: 0.06em;
-  }
-  .genre-section > .genre-lead { font-size: 0.85rem; color: #94a3b8; margin: 0 0 18px; line-height: 1.7; }
-  .genre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .adcat-card a.go:hover { filter: brightness(1.1); }
+
+  /* ---- インライン広告枠（コラム内） ---- */
+  .ad-slot { margin: 14px 0; }
+  .ad-frame { border: 1px solid rgba(212,175,55,.3); border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.35); }
+  .ad-pr { font-size: .64rem; color: #8b93a3; letter-spacing: .1em; padding: 4px 10px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .ad-box { display: flex; align-items: center; justify-content: center; min-height: 250px; padding: 16px; }
+  .ad-box.size-300x250 { width: 300px; height: 250px; margin: 0 auto; }
+  .ad-box.size-text { min-height: 90px; }
+  .ad-empty { color: #5b6472; font-size: .76rem; line-height: 1.7; text-align: center; }
+  .ad-empty b { color: #8b93a3; }
+  .ad-content { max-width: 100%; }
+  .ad-content img { max-width: 100%; height: auto; }
+
+  /* ---- 実践コラム（マガジン風） ---- */
+  .genre-section { margin: 52px 0 20px; }
+  .genre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
   .genre-col {
-    background: linear-gradient(160deg, #141414 0%, #0b0b0b 100%);
-    border: 1px solid rgba(212,175,55,0.4); border-radius: 14px;
-    padding: 18px 18px 14px; box-shadow: 0 6px 22px rgba(0,0,0,0.4);
+    background: linear-gradient(170deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+    border: 1px solid rgba(212,175,55,.32); border-radius: 18px;
+    padding: 26px 22px 18px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.45);
+    transition: transform .3s, border-color .3s;
+  }
+  .genre-col:hover { transform: translateY(-4px); border-color: rgba(212,175,55,.65); }
+  .genre-col .gk { font-size: .66rem; letter-spacing: .18em; color: #d4af37; font-weight: 700; margin-bottom: 8px; display: block; }
+  .genre-col h2 {
+    font-family: Georgia, "Hiragino Mincho ProN", serif; font-size: 1.12rem; color: #f2e7c8;
+    margin: 0 0 12px; line-height: 1.55; letter-spacing: .03em;
+    border-bottom: 1px solid rgba(212,175,55,.3); padding-bottom: 10px;
   }
   .genre-col h3 {
-    font-size: 1.02rem; color: #f2e7c8; margin: 14px 0 6px;
-    font-family: Georgia, "Hiragino Mincho ProN", serif; letter-spacing: 0.04em;
-    border-left: 3px solid #d4af37; padding-left: 8px;
+    font-size: .88rem; color: #e7cd82; margin: 16px 0 6px; letter-spacing: .04em;
+    border-left: 3px solid #d4af37; padding-left: 9px;
   }
-  .genre-col h3:first-of-type { margin-top: 4px; }
-  .genre-col p { font-size: 0.84rem; line-height: 1.85; color: #cfc9b8; margin: 0 0 10px; }
-  .genre-col .kw {
-    display: inline-block; background: rgba(212,175,55,0.14); color: #d4af37;
-    border: 1px solid rgba(212,175,55,0.35); border-radius: 10px;
-    padding: 1px 8px; font-size: 0.72rem; margin: 0 3px 6px 0;
-  }
+  .genre-col p { font-size: .82rem; line-height: 1.9; color: #c9c4b4; margin: 0 0 10px; }
+  .genre-col .kw { display: inline-block; background: rgba(212,175,55,.12); color: #d4af37; border: 1px solid rgba(212,175,55,.3); border-radius: 10px; padding: 1px 8px; font-size: .68rem; margin: 0 3px 6px 0; }
   .genre-col .app-link {
-    display: inline-block; margin-top: 6px; font-size: 0.8rem; font-weight: 700;
-    color: #1a1607; background: linear-gradient(180deg, #e7cd82, #c9a233);
-    border-radius: 8px; padding: 7px 14px; text-decoration: none;
+    display: inline-block; margin-top: 8px; font-size: .78rem; font-weight: 700; color: #1a1607;
+    background: linear-gradient(180deg, #f0d68a, #c9a233); border-radius: 8px; padding: 8px 15px; text-decoration: none;
+    box-shadow: 0 4px 14px rgba(212,175,55,.25);
   }
-  .genre-col .app-link:hover { filter: brightness(1.08); }
-  .auto-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    background: #14532d; border: 1px solid #22c55e; border-radius: 10px;
-    padding: 8px 14px; margin-bottom: 12px; font-size: 0.85rem;
+  .genre-col .app-link:hover { filter: brightness(1.1); }
+
+  .footer-note { text-align: center; font-size: .72rem; color: #565e6e; margin-top: 44px; letter-spacing: .06em; }
+  .footer-note a { color: #8b93a3; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 36px 0 20px; }
+    .apex-card { padding: 18px 14px 14px; }
   }
-  .auto-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
-  .auto-toggle input { width: 18px; height: 18px; accent-color: #22c55e; cursor: pointer; }
-  .auto-status { color: #bbf7d0; font-size: 0.8rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="brand-head">
-    <img class="brand-icon" src="assets/apex-insight-icon.png?v=4" alt="APEX INSIGHT アイコン">
-    <div>
-      <h1 class="brand-title">APEX INSIGHT</h1>
-      <div class="brand-tag">あらゆるジャンルの最新データ分析ツール・お得情報・サービスを一元集約する総合情報ポータル</div>
+
+  <!-- ================= ヒーローヘッダー ================= -->
+  <header class="hero">
+    <div class="brand-row">
+      <img class="brand-icon" src="assets/apex-insight-icon.png?v=4" alt="APEX INSIGHT アイコン">
+      <h1>APEX INSIGHT</h1>
     </div>
+    <p class="catch">データと戦略が交差する、次世代デジタル・インテリジェンス拠点</p>
+    <p class="sub">あらゆるジャンルの最新データ分析ツール・AI予想・お得情報・人気サービスを一元集約する総合情報ポータル</p>
+    <div class="rule"></div>
   </header>
-  <div class="sub" id="gen-info">読み込み中...</div>
 
-  <!-- KAIRI TERMINAL SERIES（4アプリ ラインナップ：黒×シャンパンゴールド） -->
-  <div id="kt-series"></div>
-
-  <div class="auto-bar">
-    <label class="auto-toggle"><input type="checkbox" id="auto-toggle"> <span id="auto-state">ON</span></label>
-    <span>🤖 自動巡回</span>
-    <span class="auto-status" id="auto-status"></span>
-  </div>
-
-  <details class="manual">
-    <summary>📖 使い方・操作マニュアル（クリックで開閉）</summary>
-    <ul>
-      <li><b>🔍 検索</b>: 上の検索バーにキーワードを入力するとタイトル・サマリー・サイト名から絞り込みます（スペース区切りで複数ワード可）。</li>
-      <li><b>サイト別表示</b>: サイト名ボタンでワンクリック絞り込み。</li>
-      <li><b>🆕 NEWバッジ</b>: 直近3日以内に更新された項目に表示されます。</li>
-      <li><b>📌 ピン留め</b>: 各カード左の📍ボタンで「保存済みリスト」に登録。このブラウザに保存され、ページを再読み込みしても残ります。絞り込みバーの「📌 ピン留め（N件）」タブで一覧表示でき、各項目にメモを追記・カードのボタンで解除できます。</li>
-      <li><b>表示設定</b>: 件数（10/30/全件）・並び順・表示スタイルを右側メニューで変更できます。</li>
-      <li><b>🤖 自動巡回</b>: 上部の緑バーでON/OFFを切替。ONの間は30分ごとに裏側で登録サイト・マイサイトを自動巡回し、新着記事に🆕NEWバッジを付けて最上部に整理します。</li>
-      <li><b>➕ マイサイト</b>: 下のパネルから自分専用のサイト・ニュース・検索キーワードを登録できます（このブラウザのみに保存・他の人には影響しません）。登録後「🔄 マイサイトを最新更新」で記事を取得し、公式トピックと並べて表示されます。登録サイトは「✏️ 編集」「🗑️ 削除」、取得記事はカードの🗑️ボタンで個別削除できます。書き出し/復元で別端末へ移行も可能です。</li>
-      <li>このページは静的サイトのため、Macの電源を切っていても常時閲覧できます。データは管理者が「公開」ボタンを押した時点のものです。</li>
-    </ul>
-  </details>
-
-  <details class="mypanel" id="mypanel">
-    <summary>➕ マイサイトを追加（自分専用リスト登録・このブラウザのみ保存）</summary>
-    <div class="myform">
-      <input id="my-name" placeholder="サイト名（例：気になるブログ）" maxlength="60">
-      <input id="my-url" placeholder="URL / RSS URL / 検索キーワード" maxlength="300">
-      <input id="my-cat" placeholder="カテゴリ（例：ニュース、趣味）" maxlength="30">
-      <button class="btn primary" id="my-add">💾 登録して取得</button>
-      <button class="btn" id="my-cancel-edit" style="display:none">✖️ 編集キャンセル</button>
+  <!-- ================= 自社4アプリ ショーケース ================= -->
+  <section class="block">
+    <div class="sec-head">
+      <div class="orn">◆ ◆ ◆</div>
+      <h2>公式プロダクト — AI分析アプリ 4選</h2>
+      <p>自社開発のiOSアプリラインナップ。App Storeにて公開中。</p>
     </div>
-    <div class="my-status" id="my-status"></div>
-    <div class="my-msg" id="my-msg"></div>
-    <div id="my-list"></div>
-    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-      <button class="btn" id="my-refresh">🔄 マイサイトを最新更新</button>
-      <button class="btn" id="my-export">⬇️ マイサイトを書き出し</button>
-      <button class="btn" id="my-import">⬆️ 書き出したデータを復元</button>
-      <input type="file" id="my-import-file" accept="application/json,.json" style="display:none">
-    </div>
-  </details>
+    <div class="apex-grid" id="apex-showcase"><!-- apex.js が KAIRI_APPS から生成 --></div>
+    <div class="series-foot">※ 表示価格は予定です。実際の販売価格・提供内容は App Store の掲載情報が優先されます。</div>
+  </section>
 
-  <div class="toolbar">
-    <input type="search" id="search" placeholder="🔍 キーワードで絞り込み（タイトル・本文・サイト名）...">
-    <select id="limit"><option>10件</option><option>30件</option><option selected>全件</option></select>
-    <select id="sort"><option value="new">日時が新しい順</option><option value="site">サイト名順</option></select>
-    <select id="style"><option value="detail">詳細サマリー表示</option><option value="compact">コンパクト表示</option></select>
-  </div>
-  <div class="pills" id="pills"></div>
-  <div class="count" id="count"></div>
-  <div id="pinned"></div>
-  <div id="list"></div>
-  <section class="genre-section">
-    <h2>📚 実践お役立ちコラム — 4ジャンル別の深掘り解説</h2>
-    <p class="genre-lead">検索で調べる人が多いテーマを、実際の分析手法とともにわかりやすく解説します。</p>
+  <!-- ================= 全ジャンル 広告＆サービスカタログ ================= -->
+  <section class="block">
+    <div class="sec-head">
+      <div class="orn">◆ ◆ ◆</div>
+      <h2>おすすめサービス＆アフィリエイトカタログ</h2>
+      <p>金融・公営競技・動画配信・通信・ショッピングなど、全ジャンルの注目サービスを掲載しています。</p>
+    </div>
+    <div id="ad-catalog"></div>
+  </section>
+
+  <!-- ================= 実践お役立ちコラム ================= -->
+  <section class="block genre-section">
+    <div class="sec-head">
+      <div class="orn">◆ ◆ ◆</div>
+      <h2>実践お役立ちコラム</h2>
+      <p>検索で調べる人が多いテーマを、実際の分析手法とともにわかりやすく解説します。</p>
+    </div>
     <div class="genre-grid">
 
       <article class="genre-col">
+        <span class="gk">FX / FINANCE</span>
         <h2>FX リスクリワード 計算の基本と実践術</h2>
         <p>FXで安定した成績を残すには「リスクリワード（損益比率）」の管理が不可欠です。勝率が5割でも、リスクリワード1:2を維持できれば長期的にプラス収支を狙えます。本コラムでは計算方法から実践的な使い方までを解説します。</p>
         <h3>リスクリワード比率とは？</h3>
@@ -338,11 +340,12 @@
         <h3>期待値と組み合わせる考え方</h3>
         <p>リスクリワードだけでなく「勝率×損益」の期待値で判断するのが上級者の手法です。KAIROS FX の損益シミュレーターを使えば、通貨ペアや時間軸ごとの想定収支を事前に試算でき、感覚ではなく数値でエントリー根拠を固められます。</p>
         <span class="kw">FX リスクリワード 計算</span><span class="kw">損益シミュレーター</span><span class="kw">マルチ通貨分析</span>
-        <div class="ad-slot" data-affiliate="fx_dmm_300x250"></div>
-        <a class="app-link" href="https://apps.apple.com/jp/search?term=KAIROS%20FX" target="_blank" rel="noopener">KAIROS FX でシミュレーション</a>
+        <div class="ad-slot" data-affiliate="fx_dmm_300x250" data-track="ad-dmm-fx"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=KAIROS%20FX" target="_blank" rel="noopener" data-track="app-kairos">KAIROS FX でシミュレーション</a>
       </article>
 
       <article class="genre-col">
+        <span class="gk">KEIBA / SPORTS</span>
         <h2>競馬 期待値 資金配分の考え方</h2>
         <p>競馬で長く資金を増やすには「期待値」に基づく資金配分が鉄則です。人気順のオッズと自身の勝率予測から期待値を算出し、配分を最適化する方法を解説します。</p>
         <h3>期待値の計算方法</h3>
@@ -352,11 +355,12 @@
         <h3>5大ファクター分析との組み合わせ</h3>
         <p>馬場・枠脚質・血統・騎手・ラップの5大ファクターを定量化すると、勝率予測の精度が上がります。EQUUS AI はこの分析をAIが自動化し、券種別の最適資金配分シミュレーションまで一括で行います。</p>
         <span class="kw">競馬 期待値</span><span class="kw">資金配分</span><span class="kw">5大ファクター</span>
-        <div class="ad-slot" data-affiliate="keiba_access_300x250"></div>
-        <a class="app-link" href="https://apps.apple.com/jp/search?term=EQUUS%20AI" target="_blank" rel="noopener">EQUUS AI で分析する</a>
+        <div class="ad-slot" data-affiliate="keiba_access_300x250" data-track="ad-keiba"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=EQUUS%20AI" target="_blank" rel="noopener" data-track="app-equus">EQUUS AI で分析する</a>
       </article>
 
       <article class="genre-col">
+        <span class="gk">SOCCER / TOTO</span>
         <h2>toto マルチ買い 組み合わせの最適化術</h2>
         <p>スポーツくじ toto で注目される「マルチ買い」。的中率を上げられる一方で買い目が増え費用も膨らみます。期待値の観点から組み合わせを最適化する考え方を解説します。</p>
         <h3>マルチ買いとは？</h3>
@@ -366,11 +370,12 @@
         <h3>的中率と回収率の両立</h3>
         <p>大事なのは「的中率」だけでなく「期待回収率」です。AIが各試合の勝敗確率を算出し、どの試合をマルチにするかを最適化するのが STRIKER TERMINAL のマルチ買いオプティマイザー。toto・mini toto・totoGOAL に対応しています。</p>
         <span class="kw">toto マルチ買い</span><span class="kw">組み合わせ</span><span class="kw">勝敗予想AI</span>
-        <div class="ad-slot" data-affiliate="soccer_access_300x250"></div>
-        <a class="app-link" href="https://apps.apple.com/jp/search?term=STRIKER%20TERMINAL" target="_blank" rel="noopener">STRIKER TERMINAL で最適化</a>
+        <div class="ad-slot" data-affiliate="soccer_access_300x250" data-track="ad-soccer"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=STRIKER%20TERMINAL" target="_blank" rel="noopener" data-track="app-striker">STRIKER TERMINAL で最適化</a>
       </article>
 
       <article class="genre-col">
+        <span class="gk">SLOT / 30φ</span>
         <h2>30φ 沖スロ 小役確率と設定推測のコツ</h2>
         <p>30φ（30枚貸し・30枚精算）の沖スロでは、小役の出現確率が設定（1〜6）の推測に直結します。打ち方の基本と、確率から設定を読む実践テクニックを解説します。</p>
         <h3>30φの仕組みとメリット</h3>
@@ -380,29 +385,18 @@
         <h3>設定推測とデータ管理</h3>
         <p>打ちながら小役をカウントし、差枚数・収支を記録するのが設定判別の基本です。CROWN COUNTER は30φ対応の設定判別と小役カウンターを搭載し、履歴・収支を自動記録。ホールでのデータ管理が劇的に楽になります。</p>
         <span class="kw">30φ 沖スロ</span><span class="kw">小役確率</span><span class="kw">設定推測</span>
-        <div class="ad-slot" data-affiliate="slot_access_300x250"></div>
-        <a class="app-link" href="https://apps.apple.com/jp/search?term=CROWN%20COUNTER" target="_blank" rel="noopener">CROWN COUNTER を見る</a>
+        <div class="ad-slot" data-affiliate="slot_access_300x250" data-track="ad-slot"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=CROWN%20COUNTER" target="_blank" rel="noopener" data-track="app-crown">CROWN COUNTER を見る</a>
       </article>
 
     </div>
   </section>
 
-  <!-- 全ジャンル 広告＆サービスカタログ（affiliate-config.js の ALL_GENRE_ADS から自動生成） -->
-  <div id="ad-catalog"></div>
-
-  <div class="mini-column">
-    <h2>🎰 KAIRI TERMINAL SERIES 活用ガイド</h2>
-    <p><span class="gold">KAIROS FX</span>は30通貨ペア以上を対象にしたマルチ通貨分析エンジンとFX損益シミュレーターが魅力です。エントリー前に損益分岐点や期待値を試算できるため、根拠のないトレードを防げます。9種の時間軸チャートで短期〜長期の流れを一画面で把握しましょう。</p>
-    <p><span class="gold">EQUUS AI</span>は競馬の5大ファクター（馬場・枠脚質・血統・騎手・ラップ）をAIが自動分析し、券種別の資金配分シミュレーションまで行います。印の根拠を確認しながら予想することで、感覚頼みの馬券購入から脱却できます。</p>
-    <p><span class="gold">STRIKER TERMINAL</span>はサッカーtotoの勝敗・得点をAI予想し、マルチ買いの期待値を最適化します。的中率だけでなく回収率を意識した買い目設計が可能で、mini totoやtotoGOALにも対応しています。</p>
-    <p><span class="gold">CROWN COUNTER</span>は30φ機に対応した設定判別と小役カウンターを搭載。差枚数や収支を自動記録するため、ホールでのデータ管理が劇的に楽になります。4アプリとも基本無料で、気になる方は上部ショーケースから詳細をご確認ください。</p>
-  </div>
-  <div class="footer-note">APEX INSIGHT（GitHub Pages 静的公開版）</div>
+  <div class="footer-note">APEX INSIGHT — あらゆるジャンルのデータとお得を、ひとつの拠点に。</div>
 </div>
-<script src="affiliate-config.js"></script>
+
 <script src="appstore-config.js"></script>
-<script src="series.js"></script>
-<script src="app.js"></script>
-<script src="appstore-migration.js"></script>
+<script src="affiliate-config.js"></script>
+<script src="apex.js"></script>
 </body>
 </html>

@@ -633,7 +633,7 @@ fetch("data.json")
     DATA = d;
     if (DATA.maintenance) {
       document.querySelector(".wrap").innerHTML = `
-        <div class="maintenance"><h1>🌐 最新情報ポータル</h1>
+        <div class="maintenance"><h1>APEX INSIGHT</h1>
         <p>現在メンテナンス中です。しばらくしてから再度アクセスしてください。</p></div>`;
       return;
     }

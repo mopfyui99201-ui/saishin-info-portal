@@ -303,6 +303,52 @@
       price: "都度課金・プリペイド制",
       feature: "スマホ完結・クレカ不要で利用開始",
       freebie: "初回特典・キャンペーン実施中"
+    },
+    {
+      category: "PC・デジタル",
+      title: "お名前.com（独自ドメイン 国内シェアNo.1）",
+      catch: "GMOインターネット運営。独自ドメイン取得・レンタルサーバー・メールまでワンストップ。",
+      service: "onamae",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+230NRU+50+2HMT4H" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261213622126&wid=002&eno=01&mid=s00000000018015055000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPPY+230NRU+50+2HMT4H" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPPY+230NRU+50+2HMT4H",
+      badge: "RECOMMENDED",
+      price: "ドメイン .com 年額1,000円台〜",
+      feature: "国内シェアNo.1・豊富なTLD・取得と同時にサーバー設定可",
+      freebie: "ドメイン取得キャンペーン・初期費用割引実施中"
+    },
+    {
+      category: "PC・デジタル",
+      title: "ExpressVPN（海外通信保護・セキュリティ）",
+      catch: "世界200以上のロケーション。暗号化通信で公共Wi-Fiも安心のVPNサービス。",
+      service: "expressvpn",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BA1O4A+5JSS+5YZ75" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261213625682&wid=002&eno=01&mid=s00000025894001003000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIPQ1+BA1O4A+5JSS+5YZ75" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BA1O4A+5JSS+5YZ75",
+      price: "月額1,000円台〜（プランにより変動）",
+      feature: "高速・安定接続／ノーログポリシー／最大8台同時接続",
+      freebie: "30日間返金保証・割引キャンペーン実施中"
+    },
+    {
+      category: "動画配信・エンタメ",
+      title: "スカパー！（スポーツ・サッカー・ライブ中継）",
+      catch: "Jリーグ・海外サッカー・映画・ドラマ・アニメまで網羅する衛星・光テレビサービス。",
+      service: "skyperfectv",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261213625689&wid=002&eno=01&mid=s00000019447001089000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1",
+      badge: "RECOMMENDED",
+      price: "基本プラン 月額4,000円台〜",
+      feature: "Jリーグ全試合・欧州サッカー・4K対応・見逃し配信",
+      freebie: "2ヶ月間無料キャンペーン実施中"
+    },
+    {
+      category: "動画配信・エンタメ",
+      title: "スカパー！（1chから選べる自由プラン・初月0円）",
+      catch: "見たいチャンネルだけ選べる自由プラン。初月0円でお試し開始。",
+      service: "skyperfectv",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+5ZEMP" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=261213625689&wid=002&eno=01&mid=s00000019447001005000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIPQ1+BE7PCQ+461Y+5ZEMP" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+5ZEMP",
+      price: "1ch月額1,000円台〜（初月0円）",
+      feature: "チャンネル単位で自由に選択・追加・解約が簡単",
+      freebie: "初月0円キャンペーン"
     }
   ];
 

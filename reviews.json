@@ -3,7 +3,10 @@
     "dmm_fx": { "name": "DMM FX", "cat": "金融・FX・投資" },
     "rakuten_music": { "name": "楽天ミュージック", "cat": "音楽・サブスク" },
     "pc_wrap": { "name": "PC WRAP", "cat": "PC・デジタル" },
-    "sumaho_prepaid": { "name": "スマホプリペイド", "cat": "ライフ・決済" }
+    "sumaho_prepaid": { "name": "スマホプリペイド", "cat": "ライフ・決済" },
+    "onamae": { "name": "お名前.com", "cat": "PC・デジタル" },
+    "expressvpn": { "name": "ExpressVPN", "cat": "PC・デジタル" },
+    "skyperfectv": { "name": "スカパー！", "cat": "動画配信・エンタメ" }
   },
   "reviews": [
     {
@@ -77,6 +80,60 @@
       "body": "プリペイド式なので使いすぎ防止になる。チャージの手数料体系は要確認だが、月額固定より総額は抑えられている実感。",
       "pin": false,
       "ts": 1765100000000
+    },
+    {
+      "id": "seed-onamae-1",
+      "service": "onamae",
+      "nick": "ブロガー歴8年",
+      "rating": 5,
+      "body": "独自ドメイン取得からDNS設定まで30分で完了。管理画面が直感的で、レンタルサーバーとの連携もワンクリック。ドメイン更新料金も明朗会計で安心。",
+      "pin": true,
+      "ts": 1765900000000
+    },
+    {
+      "id": "seed-onamae-2",
+      "service": "onamae",
+      "nick": "サイト初心者",
+      "rating": 4,
+      "body": "欲しいドメインが取れた。サポートの案内が丁寧で迷わなかった。ただしキャンペーン適用条件は事前に確認した方がいい。初年度の安さは魅力。",
+      "pin": false,
+      "ts": 1764800000000
+    },
+    {
+      "id": "seed-expressvpn-1",
+      "service": "expressvpn",
+      "nick": "海外出張族",
+      "rating": 5,
+      "body": "ホテルや出先のWi-Fiでも常時接続で速度低下がほぼない。ノーログポリシーが明確でセキュリティ面の信頼感が違う。複数端末で同時利用できるのも便利。",
+      "pin": true,
+      "ts": 1766000000000
+    },
+    {
+      "id": "seed-expressvpn-2",
+      "service": "expressvpn",
+      "nick": "リモートワーカー",
+      "rating": 4,
+      "body": "テレワークでVPN必須になり導入。接続は安定しているが月額は他社よりやや高め。30日返金保証があるのでまず試すのがおすすめ。",
+      "pin": false,
+      "ts": 1764600000000
+    },
+    {
+      "id": "seed-sky-1",
+      "service": "skyperfectv",
+      "nick": "サッカー観戦派",
+      "rating": 5,
+      "body": "Jリーグ全試合をリアルタイム中継で観られるのが最大の魅力。見逃し配信で仕事帰りでも試合を追える。画質も4K対応で満足。",
+      "pin": true,
+      "ts": 1766100000000
+    },
+    {
+      "id": "seed-sky-2",
+      "service": "skyperfectv",
+      "nick": "チャンネル厳選",
+      "rating": 4,
+      "body": "自由プランで必要なchだけ選べるのが良い。初月0円で試せて解約も簡単。セットトップの操作性は慣れが必要だがコンテンツ量は文句なし。",
+      "pin": false,
+      "ts": 1764500000000
     }
   ]
 }

@@ -65,6 +65,19 @@
       name: "エンタメ関連サービス（テキスト）",
       size: "text",
       tag: ""
+    },
+    /* ---- 音楽・サブスク ジャンル ---- */
+    music_rakuten_300x250: {
+      genre: "music",
+      name: "楽天ミュージック（300×250）",
+      size: "300x250",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001005000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" alt="">'
+    },
+    music_text: {
+      genre: "music",
+      name: "音楽・サブスク関連（テキスト）",
+      size: "text",
+      tag: ""
     }
   };
 
@@ -86,14 +99,76 @@
       catch: "業界トップクラスのスプレッドで初心者も安心。口座開設で取引ツールが充実。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt="">',
       url: "https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH",
-      badge: "RECOMMENDED"
+      badge: "RECOMMENDED",
+      rank: 1,
+      price: "取引手数料 無料",
+      feature: "30通貨ペア超・業界最狭水準スプレッド・高機能チャート",
+      freebie: "口座開設キャンペーン実施中（詳細は公式サイト）"
+    },
+    {
+      category: "音楽・サブスク",
+      title: "楽天ミュージック（スタンダード・基本）",
+      catch: "国内最大級の楽曲数を定額で楽しめる音楽ストリーミング。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001005000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP",
+      badge: "POPULAR",
+      rank: 3,
+      price: "月額980円（税込）",
+      feature: "7,000万曲以上・オフライン再生・歌詞表示対応",
+      freebie: "初回30日間無料トライアル"
+    },
+    {
+      category: "音楽・サブスク",
+      title: "楽天ミュージック 60日間無料キャンペーン",
+      catch: "60日間無料で楽天ミュージックをフル活用できる期間限定特典。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001009000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT",
+      badge: "RECOMMENDED",
+      rank: 2,
+      price: "月額980円（税込）",
+      feature: "60日間無料＋7,000万曲以上のフル機能",
+      freebie: "60日間無料キャンペーン実施中"
+    },
+    {
+      category: "音楽・サブスク",
+      title: "楽天ミュージック 3か月分半額ポイント還元",
+      catch: "楽天ポイント還元で実質負担を抑えて音楽ライフを充実。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+601S1" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001008000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+601S1" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+601S1",
+      rank: 4,
+      price: "月額980円（税込）",
+      feature: "楽天ポイント半額還元キャンペーン併用可",
+      freebie: "3か月分半額ポイント還元"
+    },
+    {
+      category: "音楽・サブスク",
+      title: "楽天ミュージック 5と0がつく日キャンペーン",
+      catch: "毎月5日・15日・25日にポイント還元率がアップする定期特典。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61C2P" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001014000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+61C2P" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61C2P",
+      price: "月額980円（税込）",
+      feature: "5と0がつく日にポイント還元率アップ",
+      freebie: "5と0がつく日キャンペーン"
+    },
+    {
+      category: "音楽・サブスク",
+      title: "楽天ミュージック 60日間無料＋Nintendoプリカ特典",
+      catch: "無料期間に加えNintendoプリカがもらえる注目の特典付きプラン。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61Z81" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001017000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+61Z81" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61Z81",
+      price: "月額980円（税込）",
+      feature: "60日間無料＋Nintendoプリカ特典付き",
+      freebie: "Nintendoプリカプレゼント"
     },
     {
       category: "金融・FX・投資",
       title: "FXスプレッド比較サービス",
       catch: "主要FX会社のスプレッド・スワップを一覧比較。口座選びの参考に。",
       tag: "",
-      url: ""
+      url: "",
+      price: "無料",
+      feature: "主要FX会社のスプレッド・スワップを一覧比較",
+      freebie: "比較・閲覧は無料"
     },
     {
       category: "公営競技・スポーツ",
@@ -101,42 +176,60 @@
       catch: "AI勝敗予想とマルチ買い最適化で回収率アップを狙う。",
       tag: "",
       url: "",
-      badge: "POPULAR"
+      badge: "POPULAR",
+      price: "基本無料",
+      feature: "AI勝敗予想・マルチ買い最適化",
+      freebie: "基本機能は無料で利用可"
     },
     {
       category: "公営競技・スポーツ",
       title: "競馬データ分析サービス",
       catch: "5大ファクターAI分析と資金配分シミュレーションを搭載。",
       tag: "",
-      url: ""
+      url: "",
+      price: "基本無料",
+      feature: "5大ファクターAI分析・資金配分シミュレーション",
+      freebie: "基本機能は無料で利用可"
     },
     {
       category: "動画配信・エンタメ",
       title: "動画配信サービス（VOD）",
       catch: "人気ドラマ・映画・アニメが見放題。無料トライアル実施中。",
       tag: "",
-      url: ""
+      url: "",
+      price: "月額1,000円前後〜",
+      feature: "見放題作品数が豊富・対応デバイス多数",
+      freebie: "無料トライアル実施中"
     },
     {
       category: "動画配信・エンタメ",
       title: "音楽・動画サブスク",
       catch: "月額定額で最新コンテンツを楽しめるサブスクリプション。",
       tag: "",
-      url: ""
+      url: "",
+      price: "月額数百円〜",
+      feature: "定額で聴き放題・見放題",
+      freebie: "初回無料期間あり"
     },
     {
       category: "通信・暮らし・ショッピング",
       title: "格安SIM・通信サービス",
       catch: "月額料金を大幅削減。データ容量別プランを比較。",
       tag: "",
-      url: ""
+      url: "",
+      price: "月額1,000円台〜",
+      feature: "大手キャリアより大幅に安い月額",
+      freebie: "乗り換えキャンペーン実施中"
     },
     {
       category: "通信・暮らし・ショッピング",
       title: "ネット通販・ポイント還元",
       catch: "高還元モールやポイントサイト経由でお買い物を節約。",
       tag: "",
-      url: ""
+      url: "",
+      price: "無料",
+      feature: "ポイント二重取り・高還元ショップ多数",
+      freebie: "登録・利用は無料"
     }
   ];
 
@@ -145,6 +238,7 @@
     { id: "all", label: "すべて", cats: null },
     { id: "fx", label: "FX・金融", cats: ["金融・FX・投資"] },
     { id: "sports", label: "スポーツ・公営競技", cats: ["公営競技・スポーツ"] },
+    { id: "music", label: "音楽・サブスク", cats: ["音楽・サブスク"] },
     { id: "ent", label: "エンタメ・VOD", cats: ["動画配信・エンタメ"] },
     { id: "life", label: "ライフ・お得情報", cats: ["通信・暮らし・ショッピング", "その他"] }
   ];
@@ -213,6 +307,53 @@
     return html || '<p style="text-align:center;color:#6f7887;font-size:.85rem;padding:30px 0;">このカテゴリの掲載案件は現在準備中です。</p>';
   }
 
+  /* ---- 注目ランキング（rank フィールド持ちを RANK 01〜 で表示） ---- */
+  function rankHtml(ads) {
+    var ranked = ads.filter(function (a) { return typeof a.rank === "number"; })
+      .sort(function (a, b) { return a.rank - b.rank; });
+    if (!ranked.length) return "";
+    var html = '<div class="rank-grid">' + ranked.map(function (ad) {
+      var body = ad.tag
+        ? '<div class="ad-body">' + ad.tag + '</div>'
+        : '<div class="ad-body"><div class="ad-empty">広告枠は準備中です</div></div>';
+      var go = ad.url
+        ? '<a class="go" href="' + esc(ad.url) + '" target="_blank" rel="nofollow noopener">詳細を見る</a>'
+        : "";
+      return '<div class="rank-card" data-track="rank-' + ad.rank + '">' +
+        '<span class="rk">RANK ' + ("0" + ad.rank).slice(-2) + '</span>' +
+        '<h4>' + esc(ad.title) + '</h4>' +
+        '<p class="catch">' + esc(ad.catch) + '</p>' +
+        body + go + '</div>';
+    }).join("") + '</div>';
+    return '<div class="sec-head" style="margin-bottom:14px;"><h2 style="font-size:1.1rem;">注目ランキング</h2>' +
+      '<p>厳選ピックアップ — 比較検討におすすめの案件</p></div>' + html;
+  }
+
+  /* ---- 比較マトリクス表（price/feature/freebie を持つ案件を一覧比較） ---- */
+  function matrixHtml(ads) {
+    var rows = ads.filter(function (a) { return a.price || a.feature || a.freebie; });
+    if (!rows.length) return "";
+    var html = '<div class="matrix-wrap"><table class="matrix"><thead><tr>' +
+      '<th>サービス</th><th>カテゴリ</th><th>料金・価格</th><th>主な特徴</th><th>無料特典・キャンペーン</th><th>リンク</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (ad) {
+      var rk = typeof ad.rank === "number" ? '<span class="rk-mini">RANK ' + ("0" + ad.rank).slice(-2) + '</span>' : "";
+      var go = ad.url
+        ? '<a class="mx-go" href="' + esc(ad.url) + '" target="_blank" rel="nofollow noopener">公式サイト ▸</a>'
+        : '<span style="color:#5b6472;">準備中</span>';
+      html += '<tr><td class="svc">' + rk + esc(ad.title) +
+        '<span class="pr-m">PR（広告）</span></td>' +
+        '<td>' + esc(ad.category || "その他") + '</td>' +
+        '<td>' + esc(ad.price || "—") + '</td>' +
+        '<td>' + esc(ad.feature || "—") + '</td>' +
+        '<td>' + esc(ad.freebie || "—") + '</td>' +
+        '<td>' + go + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    return '<div class="sec-head" style="margin-bottom:14px;"><h2 style="font-size:1.1rem;">比較マトリクス</h2>' +
+      '<p>料金・特徴・無料特典を一覧で比較 — ぴったりのサービスが見つかります</p></div>' + html;
+  }
+
   function renderCatalog() {
     var mount = document.getElementById("ad-catalog");
     var ads = window.ALL_GENRE_ADS || [];
@@ -224,7 +365,13 @@
     var body = document.createElement("div");
     body.id = "adcat-body";
     body.innerHTML = gridHtml(TABS[0]);
-    mount.innerHTML = tabsHtml;
+    var head = document.createElement("div");
+    head.innerHTML = rankHtml(ads) + matrixHtml(ads);
+    var tabsWrap = document.createElement("div");
+    tabsWrap.innerHTML = tabsHtml;
+    mount.innerHTML = "";
+    mount.appendChild(head);
+    mount.appendChild(tabsWrap);
     mount.appendChild(body);
 
     mount.querySelectorAll(".adcat-tab").forEach(function (btn) {

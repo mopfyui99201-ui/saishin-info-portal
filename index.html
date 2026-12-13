@@ -276,6 +276,65 @@
   }
   .genre-col .app-link:hover { filter: brightness(1.1); }
 
+  /* ---- 注目ランキング（RANK 01〜） ---- */
+  .rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .rank-card {
+    position: relative; border-radius: 16px; padding: 20px 18px 16px; overflow: hidden;
+    background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.015) 50%, rgba(212,175,55,.06));
+    border: 1px solid rgba(212,175,55,.5);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 36px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .rank-card:hover { transform: translateY(-5px); border-color: rgba(212,175,55,.9); box-shadow: 0 24px 50px rgba(0,0,0,.6), 0 0 30px rgba(212,175,55,.16); }
+  .rank-card::before {
+    content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(231,205,130,.9), transparent);
+  }
+  .rank-card .rk {
+    font-family: Georgia, serif; font-size: .72rem; letter-spacing: .3em; color: #d4af37;
+    border: 1px solid rgba(212,175,55,.5); border-radius: 4px; padding: 3px 10px; display: inline-block; margin-bottom: 10px;
+  }
+  .rank-card h4 { font-size: .95rem; color: #f2e7c8; margin: 0 0 5px; line-height: 1.5; }
+  .rank-card .catch { font-size: .75rem; color: #9aa3b2; line-height: 1.65; margin: 0 0 10px; min-height: 36px; }
+  .rank-card .ad-body { display: flex; align-items: center; justify-content: center; min-height: 120px; margin-bottom: 10px; border-radius: 10px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.05); padding: 8px; }
+  .rank-card .ad-body img { max-width: 100%; height: auto; }
+  .rank-card a.go {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(180deg, #f0d68a, #c9a233); color: #1a1607;
+    font-weight: 700; font-size: .78rem; letter-spacing: .05em; border-radius: 9px; padding: 9px 10px;
+    box-shadow: 0 5px 16px rgba(212,175,55,.25); transition: filter .2s;
+  }
+  .rank-card a.go:hover { filter: brightness(1.1); }
+
+  /* ---- 比較マトリクス表 ---- */
+  .matrix-wrap { overflow-x: auto; margin-bottom: 30px; border: 1px solid rgba(212,175,55,.3); border-radius: 14px; }
+  table.matrix { width: 100%; border-collapse: collapse; font-size: .76rem; min-width: 760px; }
+  table.matrix th {
+    font-family: Georgia, serif; letter-spacing: .08em; color: #e7cd82; font-weight: 600;
+    padding: 12px 14px; text-align: left; white-space: nowrap;
+    background: rgba(212,175,55,.1); border-bottom: 1px solid rgba(212,175,55,.45);
+  }
+  table.matrix td {
+    padding: 12px 14px; color: #c9c4b4; line-height: 1.7; vertical-align: top;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  table.matrix tr:last-child td { border-bottom: none; }
+  table.matrix tbody tr:hover td { background: rgba(212,175,55,.05); }
+  table.matrix td.svc { color: #f2e7c8; font-weight: 700; white-space: nowrap; }
+  table.matrix td .rk-mini { color: #d4af37; font-family: Georgia, serif; font-size: .68rem; letter-spacing: .15em; margin-right: 6px; }
+  table.matrix td .pr-m { display: inline-block; font-size: .6rem; color: #8b93a3; letter-spacing: .1em; border: 1px solid rgba(255,255,255,.15); border-radius: 5px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+  table.matrix td a.mx-go { color: #d4af37; text-decoration: none; font-weight: 700; white-space: nowrap; }
+  table.matrix td a.mx-go:hover { text-decoration: underline; }
+
+  /* ---- 免責事項 ---- */
+  .disclaimer {
+    margin: 26px auto 0; max-width: 900px; padding: 16px 20px; border-radius: 12px;
+    border: 1px solid rgba(212,175,55,.25); background: rgba(0,0,0,.3);
+    font-size: .72rem; color: #8b93a3; line-height: 1.9; letter-spacing: .03em;
+  }
+  .disclaimer b { color: #cbbd97; font-weight: 600; letter-spacing: .12em; }
+
   .footer-note { text-align: center; font-size: .72rem; color: #565e6e; margin-top: 44px; letter-spacing: .06em; }
   .footer-note a { color: #8b93a3; }
 
@@ -318,6 +377,9 @@
       <p>金融・公営競技・動画配信・通信・ショッピングなど、全ジャンルの注目サービスを掲載しています。</p>
     </div>
     <div id="ad-catalog"></div>
+    <div class="disclaimer">
+      <b>【免責事項】</b>当サイト（APEX INSIGHT）は各提携企業・サービスの広告および公開情報を掲載する総合情報ポータルであり、掲載された外部サービスの内容・契約・取引・損害等について当サイト運営者は一切の責任を負いません。お申し込み・ご利用はご自身の判断と責任において各公式サイトをご確認ください。
+    </div>
   </section>
 
   <!-- ================= 実践お役立ちコラム ================= -->
@@ -393,6 +455,9 @@
   </section>
 
   <div class="footer-note">APEX INSIGHT — あらゆるジャンルのデータとお得を、ひとつの拠点に。</div>
+  <div class="disclaimer" style="margin-top:18px;">
+    <b>【免責事項】</b>当サイト（APEX INSIGHT）は各提携企業・サービスの広告および公開情報を掲載する総合情報ポータルであり、掲載された外部サービスの内容・契約・取引・損害等について当サイト運営者は一切の責任を負いません。お申し込み・ご利用はご自身の判断と責任において各公式サイトをご確認ください。
+  </div>
 </div>
 
 <script src="appstore-config.js"></script>

@@ -2,8 +2,8 @@
  * apex.js — APEX INSIGHT フロントエンド
  * -------------------------------------------------------------------------
  * 1) 自社4アプリショーケースを KAIRI_APPS / APP_STORE_URLS から生成
- * 2) 訪問者数(PV/UV)・アプリ別/広告別クリック数を countapi.xyz で自動計測
- *    （キー不要・無料。日別キー pv-YYYYMMDD / uv-YYYYMMDD も併記）
+ * 2) 訪問者数(PV/UV)・アプリ別/広告別クリック数を Abacus Counter で自動計測
+ *    （キー不要・無料。日別キー apex-pv-YYYYMMDD / apex-uv-YYYYMMDD も併記）
  * 3) GA4対応スロット: 下の APEX_GA4_ID に測定IDを入れると gtag が有効化
  * ========================================================================= */
 (function () {
@@ -11,8 +11,8 @@
 
   /* ---- 設定 ---- */
   var APEX_GA4_ID = "";            // 例: "G-XXXXXXXXXX"（空なら無効）
-  var COUNT_NS = "apexinsight";   // countapi.xyz のネームスペース
-  var COUNT_BASE = "https://api.countapi.xyz";
+  var COUNT_NS = "apexinsight";   // abacus.jasoncameron.dev のネームスペース
+  var COUNT_BASE = "https://abacus.jasoncameron.dev";
 
   /* ---- GA4 スロット ---- */
   if (APEX_GA4_ID) {
@@ -41,17 +41,17 @@
   }
   function trackPV() {
     var dk = todayKey();
-    hit("pv");            // 累計PV
-    hit("pv-" + dk);      // 日別PV
+    hit("apex-pv");          // 累計PV
+    hit("apex-pv-" + dk);    // 日別PV
     // UV: ブラウザ×日で1回だけカウント
     var flag = "apex_uv_" + dk;
     try {
       if (!localStorage.getItem(flag)) {
         localStorage.setItem(flag, "1");
-        hit("uv");        // 累計UV（近似）
-        hit("uv-" + dk);  // 日別UV
+        hit("apex-uv");        // 累計UV（近似）
+        hit("apex-uv-" + dk);  // 日別UV
       }
-    } catch (e) { hit("uv"); hit("uv-" + dk); }
+    } catch (e) { hit("apex-uv"); hit("apex-uv-" + dk); }
   }
   function trackClicks() {
     document.addEventListener("click", function (ev) {
@@ -61,8 +61,8 @@
       if (!t) return;
       var slug = t.getAttribute("data-track");
       if (!slug) return;
-      hit("click-" + slug);
-      hit("click-" + slug + "-" + todayKey());
+      hit("apex-click-" + slug);
+      hit("apex-click-" + slug + "-" + todayKey());
       if (window.gtag) {
         gtag("event", "apex_click", { link_slug: slug, link_url: a.href });
       }

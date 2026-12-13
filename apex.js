@@ -103,8 +103,43 @@
     }).join("");
   }
 
+  /* ---- 特設プロモーション（公式エンタメゲーム『舞台裏のフルレバ芸人』） ---- */
+  function renderComedianPromo() {
+    var mount = document.getElementById("comedian-promo");
+    var p = window.KAIRI_COMEDIAN_PROMO;
+    if (!mount || !p) return;
+    var urls = window.APP_STORE_URLS || {};
+    var url = urls.comedian || "";
+    var feats = (p.features || []).map(function (f) {
+      return "<li>" + esc(f) + "</li>";
+    }).join("");
+    var meta = (p.meta || []).map(function (m) {
+      return "<span>" + esc(m) + "</span>";
+    }).join("");
+    var action = url
+      ? '<a class="cp-dl" href="' + esc(url) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeでダウンロード</a>'
+      : '<div class="cp-status"><span class="cp-dot"></span><b>' +
+          esc(p.statusLabel || "App Store 審査中") + '</b><span class="cp-note">' +
+          esc(p.statusNote || "近日公開") + "</span></div>";
+    mount.innerHTML =
+      '<div class="cp-card">' +
+        '<div class="cp-shine"></div>' +
+        '<div class="cp-badge">' + esc(p.label || "") + "</div>" +
+        '<img class="cp-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) +
+          ' アイコン" loading="lazy">' +
+        '<div class="cp-body">' +
+          '<h3 class="cp-name">' + esc(p.name) + "</h3>" +
+          '<p class="cp-catch">' + esc(p.catch) + "</p>" +
+          '<ul class="cp-feat">' + feats + "</ul>" +
+          '<div class="cp-meta">' + meta + "</div>" +
+          action +
+        "</div>" +
+      "</div>";
+  }
+
   function boot() {
     renderShowcase();
+    renderComedianPromo();
     trackPV();
     trackClicks();
   }

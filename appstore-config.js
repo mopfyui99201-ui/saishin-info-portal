@@ -10,7 +10,32 @@ window.APP_STORE_URLS = {
   kairos:  "https://apps.apple.com/jp/search?term=KAIROS%20FX",        // TODO: 公開後 /app/idXXXXXX に差替
   equus:   "https://apps.apple.com/jp/search?term=EQUUS%20AI",         // TODO: 公開後 /app/idXXXXXX に差替
   striker: "https://apps.apple.com/jp/search?term=STRIKER%20TERMINAL", // TODO: 公開後 /app/idXXXXXX に差替
-  crown:   "https://apps.apple.com/jp/search?term=CROWN%20COUNTER"     // TODO: 公開後 /app/idXXXXXX に差替
+  crown:   "https://apps.apple.com/jp/search?term=CROWN%20COUNTER",    // TODO: 公開後 /app/idXXXXXX に差替
+  /* ★『舞台裏のフルレバ芸人』（審査中）★
+     公開されたら、下の "" の中に App Store の公開URL（https://apps.apple.com/jp/app/idXXXXXXXXXX）を
+     1行貼るだけで、ポータルの特設プロモーション枠が自動で「App Storeでダウンロード」ボタンに切り替わります。 */
+  comedian: ""
+};
+
+/* =========================================================================
+ * 公式エンタメゲーム『舞台裏のフルレバ芸人』特設プロモーション設定
+ * -------------------------------------------------------------------------
+ * トップページの特設プロモ枠の文言を一元管理。App Store URL は上記
+ * APP_STORE_URLS.comedian を参照します（空の間は「審査中」表示）。
+ * ========================================================================= */
+window.KAIRI_COMEDIAN_PROMO = {
+  name: "舞台裏のフルレバ芸人",
+  label: "公式エンタメゲーム（無料プレイ）",
+  icon: "assets/series/comedian-icon.png",
+  catch: "感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！",
+  features: [
+    "全11話の熱い漫才ストーリー",
+    "放置収益対応（アプリを閉じている間も笑いが貯まる）",
+    "チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載"
+  ],
+  meta: ["iOS / iPadOS", "無料", "全11話"],
+  statusLabel: "App Store 審査中",
+  statusNote: "近日公開・iOS / iPadOS 無料"
 };
 
 /* ブランドロゴ（Hg kairi 星図エンブレム） */

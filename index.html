@@ -222,6 +222,64 @@
   .apex-card a.sup:hover { color: #d4af37; }
   .series-foot { text-align: center; font-size: .7rem; color: #6f7887; margin-top: 14px; letter-spacing: .04em; }
 
+  /* ---- 特設プロモーション（公式エンタメゲーム『舞台裏のフルレバ芸人』） ---- */
+  #comedian-promo { max-width: 960px; margin: 0 auto; }
+  .cp-card {
+    position: relative; overflow: hidden; border-radius: 20px;
+    display: flex; gap: 26px; align-items: center;
+    padding: 32px 30px 28px;
+    background:
+      radial-gradient(120% 130% at 12% 0%, rgba(212,175,55,.16), transparent 55%),
+      linear-gradient(160deg, rgba(12,10,4,.96), rgba(4,6,11,.97));
+    border: 1px solid rgba(212,175,55,.55);
+    box-shadow: 0 26px 60px rgba(0,0,0,.7), 0 0 46px rgba(212,175,55,.14), inset 0 1px 0 rgba(255,255,255,.08);
+    transition: border-color .3s ease, box-shadow .3s ease;
+  }
+  .cp-card::before {
+    content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(231,205,130,.95), transparent);
+  }
+  .cp-card:hover { border-color: rgba(212,175,55,.9); box-shadow: 0 30px 68px rgba(0,0,0,.72), 0 0 58px rgba(212,175,55,.22), inset 0 1px 0 rgba(255,255,255,.12); }
+  .cp-shine {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(231,205,130,.10) 48%, transparent 62%);
+    transform: translateX(-120%); transition: transform 1s ease;
+  }
+  .cp-card:hover .cp-shine { transform: translateX(120%); }
+  .cp-badge {
+    position: absolute; top: 16px; left: 30px; font-size: .6rem; font-weight: 800; letter-spacing: .18em;
+    color: #14100a; background: linear-gradient(135deg, #f0d68a, #c9a233); border-radius: 6px; padding: 4px 10px;
+  }
+  .cp-icon {
+    flex: 0 0 auto; width: 132px; height: 132px; border-radius: 30px;
+    border: 1px solid rgba(212,175,55,.65); object-fit: cover;
+    box-shadow: 0 12px 34px rgba(0,0,0,.65), 0 0 30px rgba(212,175,55,.22);
+  }
+  .cp-body { flex: 1 1 auto; min-width: 0; text-align: left; }
+  .cp-name { font-family: Georgia, "Hiragino Mincho ProN", serif; color: #f6ecc9; font-size: 1.5rem; letter-spacing: .06em; margin: 0 0 10px; }
+  .cp-catch { color: #e7cd82; font-size: .86rem; line-height: 1.8; margin: 0 0 14px; }
+  .cp-feat { list-style: none; margin: 0 0 16px; padding: 0; }
+  .cp-feat li { color: #cfc9b8; font-size: .78rem; line-height: 1.7; padding-left: 18px; position: relative; margin-bottom: 6px; }
+  .cp-feat li::before { content: "◆"; position: absolute; left: 0; top: 3px; color: #d4af37; font-size: .6rem; }
+  .cp-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .cp-meta span { font-size: .66rem; letter-spacing: .08em; color: #cbbd97; background: rgba(212,175,55,.10); border: 1px solid rgba(212,175,55,.32); border-radius: 10px; padding: 3px 10px; }
+  .cp-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(212,175,55,.35); }
+  .cp-status b { color: #f0d68a; font-size: .86rem; letter-spacing: .04em; }
+  .cp-status .cp-note { color: #9aa3b2; font-size: .7rem; }
+  .cp-dot { width: 9px; height: 9px; border-radius: 50%; background: #d4af37; animation: cp-pulse 1.8s infinite; }
+  @keyframes cp-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(212,175,55,.55); }
+    70% { box-shadow: 0 0 0 10px rgba(212,175,55,0); }
+    100% { box-shadow: 0 0 0 0 rgba(212,175,55,0); }
+  }
+  .cp-dl {
+    display: inline-block; text-decoration: none;
+    background: linear-gradient(180deg, #f0d68a, #c9a233); color: #1a1607 !important;
+    font-weight: 700; font-size: .86rem; letter-spacing: .05em; border-radius: 11px; padding: 12px 20px;
+    box-shadow: 0 8px 22px rgba(212,175,55,.3); transition: filter .2s, transform .2s;
+  }
+  .cp-dl:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
   /* ---- 広告カタログ（タブ＋ギャラリー） ---- */
   .adcat-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
   .adcat-tab {
@@ -458,6 +516,13 @@
     .genre-grid { grid-template-columns: 1fr; }
     .mn-tab { padding: 8px 11px; font-size: .72rem; }
     .mn-brand { margin-right: 6px; }
+    .cp-card { flex-direction: column; text-align: center; gap: 14px; padding: 24px 18px 22px; }
+    .cp-body { text-align: center; }
+    .cp-badge { position: static; transform: none; align-self: center; }
+    .cp-icon { width: 104px; height: 104px; border-radius: 24px; }
+    .cp-name { font-size: 1.24rem; margin-top: 2px; }
+    .cp-feat { display: inline-block; text-align: left; }
+    .cp-meta, .cp-status { justify-content: center; }
   }
 </style>
 </head>
@@ -485,6 +550,15 @@
       <p class="sub">あらゆるジャンルの最新データ分析ツール・AI予想・お得情報・人気サービスを一元集約する総合情報ポータル</p>
       <div class="rule"></div>
     </header>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="orn">★ ★ ★</div>
+        <h2>公式エンタメゲーム — 舞台裏のフルレバ芸人</h2>
+        <p>自社開発の無料シミュレーションゲーム。データ分析で頂点を目指す人生逆転ストーリー。</p>
+      </div>
+      <div id="comedian-promo"><!-- apex.js が KAIRI_COMEDIAN_PROMO から生成 --></div>
+    </section>
 
     <section class="block">
       <div class="sec-head">

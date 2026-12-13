@@ -1,27 +1,82 @@
 /* =========================================================================
- * KAIRI TERMINAL SERIES — 4アプリ ラインナップ設定（一元管理ファイル）
- * -------------------------------------------------------------------------
- * App Store で各アプリが公開されたら、下の APP_STORE_URLS のURLを書き換えるだけで
- * ポータル閲覧者サイト（および各Web版の移行モジュール）の全リンクに一括反映されます。
+ * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全5アプリ）
+ * =========================================================================
+ *  ★★★ 審査通過後にやることは、たった1つ ★★★
+ *  ─────────────────────────────────────────────
+ *  下の KAIRI_APPS_META の該当アプリの  appleId: ""  に、
+ *  App Store の「10桁のApple ID」を貼るだけ。
+ *   例)  appleId: "6478123456",
+ *  → ポータル内の該当ボタンが自動で
+ *     https://apps.apple.com/jp/app/id6478123456
+ *     へ切り替わり、表記が
+ *     「App Storeでダウンロード（無料 / 公開中）」になります。
+ *  appleId が空欄の間は「App Store 審査中（近日公開）」を表示し、
+ *  安全に fallbackUrl へ誘導します。
  * ========================================================================= */
 
-/* ★ここ1箇所を書き換えるだけで4アプリのApp Store URLが一括反映されます★ */
-window.APP_STORE_URLS = {
-  kairos:  "https://apps.apple.com/jp/search?term=KAIROS%20FX",        // TODO: 公開後 /app/idXXXXXX に差替
-  equus:   "https://apps.apple.com/jp/search?term=EQUUS%20AI",         // TODO: 公開後 /app/idXXXXXX に差替
-  striker: "https://apps.apple.com/jp/search?term=STRIKER%20TERMINAL", // TODO: 公開後 /app/idXXXXXX に差替
-  crown:   "https://apps.apple.com/jp/search?term=CROWN%20COUNTER",    // TODO: 公開後 /app/idXXXXXX に差替
-  /* ★『舞台裏のフルレバ芸人』（審査中）★
-     公開されたら、下の "" の中に App Store の公開URL（https://apps.apple.com/jp/app/idXXXXXXXXXX）を
-     1行貼るだけで、ポータルの特設プロモーション枠が自動で「App Storeでダウンロード」ボタンに切り替わります。 */
-  comedian: ""
+/* ★ここ1箇所を書き換えるだけで全5アプリの App Store リンクが一括反映されます★ */
+window.KAIRI_APPS_META = {
+  /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.fulllevercomedian2026） */
+  comedian: { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  /* 2. 『KAIROS FX』（FX分析ツール） */
+  kairos:   { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  /* 3. 『EQUUS AI』（競馬データ分析） */
+  equus:    { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  /* 4. 『STRIKER TERMINAL』（toto・サッカー分析） */
+  striker:  { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  /* 5. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
+  crown:    { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" }
 };
+
+/* =========================================================================
+ * 自動URL生成ロジック（10桁の数字 → App Store直リンク / 空欄 → fallbackUrl）
+ * ========================================================================= */
+window.APPLE_ID_PATTERN = /^\d{10}$/;
+
+/** 10桁の数字かどうかを判定 */
+window.isAppleIdValid = function (id) {
+  return window.APPLE_ID_PATTERN.test(String(id == null ? "" : id).trim());
+};
+
+/** appleId が有効なときだけ https://apps.apple.com/jp/app/id{appleId} を返す（無効なら ""） */
+window.appStoreUrlFor = function (key) {
+  var m = (window.KAIRI_APPS_META || {})[key];
+  if (!m) return "";
+  var id = String(m.appleId || "").trim();
+  return window.isAppleIdValid(id) ? "https://apps.apple.com/jp/app/id" + id : "";
+};
+
+/**
+ * アプリ1件分の解決結果を返す（全カード・全ボタンがこの関数に連動）。
+ *   live=true  … App Store 公開中（href = 直リンク）
+ *   live=false … 審査中（href = fallbackUrl へ安全誘導）
+ */
+window.resolveAppStore = function (key) {
+  var m = (window.KAIRI_APPS_META || {})[key] || {};
+  var fallback = m.fallbackUrl || "https://mopfyui99201-ui.github.io/saishin-info-portal/";
+  var url = window.appStoreUrlFor(key);
+  return {
+    key: key,
+    live: !!url,
+    url: url,
+    fallbackUrl: fallback,
+    href: url || fallback,
+    label: url ? "App Storeでダウンロード（無料 / 公開中）" : "App Store 審査中（近日公開）"
+  };
+};
+
+/* 後方互換: 旧 APP_STORE_URLS 参照コードのため appleId から自動生成（公開中のもののみ実URL） */
+window.APP_STORE_URLS = (function () {
+  var out = {};
+  Object.keys(window.KAIRI_APPS_META).forEach(function (k) { out[k] = window.appStoreUrlFor(k); });
+  return out;
+})();
 
 /* =========================================================================
  * 公式エンタメゲーム『舞台裏のフルレバ芸人』特設プロモーション設定
  * -------------------------------------------------------------------------
  * トップページの特設プロモ枠の文言を一元管理。App Store URL は上記
- * APP_STORE_URLS.comedian を参照します（空の間は「審査中」表示）。
+ * KAIRI_APPS_META.comedian.appleId から自動生成します（空の間は「審査中」表示）。
  * ========================================================================= */
 window.KAIRI_COMEDIAN_PROMO = {
   name: "舞台裏のフルレバ芸人",

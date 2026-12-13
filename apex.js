@@ -78,16 +78,18 @@
   function renderShowcase() {
     var mount = document.getElementById("apex-showcase");
     var apps = window.KAIRI_APPS || [];
-    var urls = window.APP_STORE_URLS || {};
     if (!mount || !apps.length) return;
     mount.innerHTML = apps.map(function (app) {
-      var url = urls[app.id] || "";
+      /* appstore-config.js の appleId から自動生成（公開中＝直リンク / 審査中＝fallbackUrl） */
+      var r = window.resolveAppStore
+        ? window.resolveAppStore(app.id)
+        : { href: "", live: false, label: "App Store 審査中（近日公開）" };
       var feats = (app.features || []).map(function (f) {
         return "<li>" + esc(f) + "</li>";
       }).join("");
-      var dl = url
-        ? '<a class="dl" href="' + esc(url) + '" target="_blank" rel="noopener" data-track="app-' + esc(app.id) + '">App Storeでダウンロード</a>'
-        : '<a class="dl off" href="#">App Store 公開準備中</a>';
+      var dl = r.live
+        ? '<a class="dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-' + esc(app.id) + '">' + esc(r.label) + '</a>'
+        : '<a class="dl off" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-' + esc(app.id) + '">' + esc(r.label) + '</a>';
       var sup = app.support
         ? '<a class="sup" href="' + esc(app.support) + '" target="_blank" rel="noopener">サポートページ</a>'
         : "";
@@ -108,16 +110,18 @@
     var mount = document.getElementById("comedian-promo");
     var p = window.KAIRI_COMEDIAN_PROMO;
     if (!mount || !p) return;
-    var urls = window.APP_STORE_URLS || {};
-    var url = urls.comedian || "";
+    /* appstore-config.js の comedian.appleId から自動生成（空欄の間は「審査中」表示） */
+    var r = window.resolveAppStore
+      ? window.resolveAppStore("comedian")
+      : { href: "", live: false };
     var feats = (p.features || []).map(function (f) {
       return "<li>" + esc(f) + "</li>";
     }).join("");
     var meta = (p.meta || []).map(function (m) {
       return "<span>" + esc(m) + "</span>";
     }).join("");
-    var action = url
-      ? '<a class="cp-dl" href="' + esc(url) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeでダウンロード</a>'
+    var action = r.live
+      ? '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeでダウンロード（無料 / 公開中）</a>'
       : '<div class="cp-status"><span class="cp-dot"></span><b>' +
           esc(p.statusLabel || "App Store 審査中") + '</b><span class="cp-note">' +
           esc(p.statusNote || "近日公開") + "</span></div>";
@@ -137,9 +141,22 @@
       "</div>";
   }
 
+  /* ---- コラム等の静的アプリリンク（[data-app]）も一元管理に連動 ---- */
+  function syncAppLinks() {
+    if (!window.resolveAppStore) return;
+    var links = document.querySelectorAll("[data-app]");
+    for (var i = 0; i < links.length; i++) {
+      var r = window.resolveAppStore(links[i].getAttribute("data-app"));
+      links[i].setAttribute("href", r.href);
+      links[i].setAttribute("target", "_blank");
+      links[i].setAttribute("rel", "noopener");
+    }
+  }
+
   function boot() {
     renderShowcase();
     renderComedianPromo();
+    syncAppLinks();
     trackPV();
     trackClicks();
   }

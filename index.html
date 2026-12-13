@@ -197,6 +197,36 @@
   .mini-column p { font-size: 0.85rem; line-height: 1.8; color: #d6d3c8; margin: 0 0 10px; }
   .mini-column .gold { color: #d4af37; font-weight: 700; }
   .mini-column ul { margin: 0; padding-left: 20px; font-size: 0.82rem; color: #b8b5a8; line-height: 1.9; }
+  .genre-section { margin: 30px 0 10px; }
+  .genre-section > h2 {
+    font-size: 1.25rem; color: #d4af37; margin: 0 0 6px;
+    font-family: Georgia, "Hiragino Mincho ProN", serif; letter-spacing: 0.06em;
+  }
+  .genre-section > .genre-lead { font-size: 0.85rem; color: #94a3b8; margin: 0 0 18px; line-height: 1.7; }
+  .genre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .genre-col {
+    background: linear-gradient(160deg, #141414 0%, #0b0b0b 100%);
+    border: 1px solid rgba(212,175,55,0.4); border-radius: 14px;
+    padding: 18px 18px 14px; box-shadow: 0 6px 22px rgba(0,0,0,0.4);
+  }
+  .genre-col h3 {
+    font-size: 1.02rem; color: #f2e7c8; margin: 14px 0 6px;
+    font-family: Georgia, "Hiragino Mincho ProN", serif; letter-spacing: 0.04em;
+    border-left: 3px solid #d4af37; padding-left: 8px;
+  }
+  .genre-col h3:first-of-type { margin-top: 4px; }
+  .genre-col p { font-size: 0.84rem; line-height: 1.85; color: #cfc9b8; margin: 0 0 10px; }
+  .genre-col .kw {
+    display: inline-block; background: rgba(212,175,55,0.14); color: #d4af37;
+    border: 1px solid rgba(212,175,55,0.35); border-radius: 10px;
+    padding: 1px 8px; font-size: 0.72rem; margin: 0 3px 6px 0;
+  }
+  .genre-col .app-link {
+    display: inline-block; margin-top: 6px; font-size: 0.8rem; font-weight: 700;
+    color: #1a1607; background: linear-gradient(180deg, #e7cd82, #c9a233);
+    border-radius: 8px; padding: 7px 14px; text-decoration: none;
+  }
+  .genre-col .app-link:hover { filter: brightness(1.08); }
   .auto-bar {
     display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     background: #14532d; border: 1px solid #22c55e; border-radius: 10px;
@@ -265,6 +295,70 @@
   <div class="count" id="count"></div>
   <div id="pinned"></div>
   <div id="list"></div>
+  <section class="genre-section">
+    <h2>📚 実践お役立ちコラム — 4ジャンル別の深掘り解説</h2>
+    <p class="genre-lead">検索で調べる人が多いテーマを、実際の分析手法とともにわかりやすく解説します。</p>
+    <div class="genre-grid">
+
+      <article class="genre-col">
+        <h2>FX リスクリワード 計算の基本と実践術</h2>
+        <p>FXで安定した成績を残すには「リスクリワード（損益比率）」の管理が不可欠です。勝率が5割でも、リスクリワード1:2を維持できれば長期的にプラス収支を狙えます。本コラムでは計算方法から実践的な使い方までを解説します。</p>
+        <h3>リスクリワード比率とは？</h3>
+        <p>リスクリワードとは「想定利益 ÷ 想定損失」で求める損益のバランス指標です。例えば損切り幅が1万円、利確目標が3万円ならリスクリワードは1:3。数値が大きいほど少ない勝率でもトータルで勝てる設計になります。</p>
+        <h3>計算の手順と注意点</h3>
+        <p>エントリー前に「損切り位置」と「利確位置」をチャート上で決め、その値幅の比率を計算します。スプレッドやスリッページを含めた実質コストも差し引いて考えるのがコツ。根拠のない大きな利確幅は約定しにくいため、現実的なレンジで設定しましょう。</p>
+        <h3>期待値と組み合わせる考え方</h3>
+        <p>リスクリワードだけでなく「勝率×損益」の期待値で判断するのが上級者の手法です。KAIROS FX の損益シミュレーターを使えば、通貨ペアや時間軸ごとの想定収支を事前に試算でき、感覚ではなく数値でエントリー根拠を固められます。</p>
+        <span class="kw">FX リスクリワード 計算</span><span class="kw">損益シミュレーター</span><span class="kw">マルチ通貨分析</span>
+        <div class="ad-slot" data-affiliate="fx_dmm_300x250"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=KAIROS%20FX" target="_blank" rel="noopener">KAIROS FX でシミュレーション</a>
+      </article>
+
+      <article class="genre-col">
+        <h2>競馬 期待値 資金配分の考え方</h2>
+        <p>競馬で長く資金を増やすには「期待値」に基づく資金配分が鉄則です。人気順のオッズと自身の勝率予測から期待値を算出し、配分を最適化する方法を解説します。</p>
+        <h3>期待値の計算方法</h3>
+        <p>期待値は「予想勝率 × 払戻金 − 1」で求められます。例えば勝率15%と予測した馬がオッズ10倍なら、期待値は 0.15×10−1＝+0.5（50%の期待リターン）。プラスの期待値を持つ馬券だけを買うのが基本戦略です。</p>
+        <h3>ケリー基準による資金配分</h3>
+        <p>期待値がプラスでも全額賭けるのは危険です。ケリー基準を使うと「資金の何%を賭けるべきか」を数学的に算出できます。分散を抑えつつ複利で増やす、現実的な資金管理の指針になります。</p>
+        <h3>5大ファクター分析との組み合わせ</h3>
+        <p>馬場・枠脚質・血統・騎手・ラップの5大ファクターを定量化すると、勝率予測の精度が上がります。EQUUS AI はこの分析をAIが自動化し、券種別の最適資金配分シミュレーションまで一括で行います。</p>
+        <span class="kw">競馬 期待値</span><span class="kw">資金配分</span><span class="kw">5大ファクター</span>
+        <div class="ad-slot" data-affiliate="keiba_access_300x250"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=EQUUS%20AI" target="_blank" rel="noopener">EQUUS AI で分析する</a>
+      </article>
+
+      <article class="genre-col">
+        <h2>toto マルチ買い 組み合わせの最適化術</h2>
+        <p>スポーツくじ toto で注目される「マルチ買い」。的中率を上げられる一方で買い目が増え費用も膨らみます。期待値の観点から組み合わせを最適化する考え方を解説します。</p>
+        <h3>マルチ買いとは？</h3>
+        <p>マルチ買いは「本命以外の結果もカバーする」買い方です。1試合で2〜3通りの結果を組み合わせることで的中確率が上がりますが、買い目数は指数関数的に増加します。対象試合数と予想精度のバランスが重要です。</p>
+        <h3>組み合わせ数と費用の計算</h3>
+        <p>例えば5試合をすべてダブル（2通り）にすると買い目は2⁵＝32通り。費用は買い目数×1口料金で決まるため、マルチを増やすほど必要資金が跳ね上がります。的中時の払戻も分散するため、回収率で評価しましょう。</p>
+        <h3>的中率と回収率の両立</h3>
+        <p>大事なのは「的中率」だけでなく「期待回収率」です。AIが各試合の勝敗確率を算出し、どの試合をマルチにするかを最適化するのが STRIKER TERMINAL のマルチ買いオプティマイザー。toto・mini toto・totoGOAL に対応しています。</p>
+        <span class="kw">toto マルチ買い</span><span class="kw">組み合わせ</span><span class="kw">勝敗予想AI</span>
+        <div class="ad-slot" data-affiliate="soccer_access_300x250"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=STRIKER%20TERMINAL" target="_blank" rel="noopener">STRIKER TERMINAL で最適化</a>
+      </article>
+
+      <article class="genre-col">
+        <h2>30φ 沖スロ 小役確率と設定推測のコツ</h2>
+        <p>30φ（30枚貸し・30枚精算）の沖スロでは、小役の出現確率が設定（1〜6）の推測に直結します。打ち方の基本と、確率から設定を読む実践テクニックを解説します。</p>
+        <h3>30φの仕組みとメリット</h3>
+        <p>30φは30枚単位の貸し出し・精算が可能な低貸し営業スタイルです。1回の投資額が抑えられるため、設定判別に必要な回転数を集めやすく、長時間のデータ収集に向いています。小役カウントで差枚数を管理するのが定石です。</p>
+        <h3>小役確率の見方</h3>
+        <p>ボーナス・スイカ・チャンス目などの小役は設定ごとに出現率が異なります。例えば特定の小役が理論値より明らかに多く出る台は高設定の可能性が高い、という判断材料になります。確率の基準値を知っていることが前提です。</p>
+        <h3>設定推測とデータ管理</h3>
+        <p>打ちながら小役をカウントし、差枚数・収支を記録するのが設定判別の基本です。CROWN COUNTER は30φ対応の設定判別と小役カウンターを搭載し、履歴・収支を自動記録。ホールでのデータ管理が劇的に楽になります。</p>
+        <span class="kw">30φ 沖スロ</span><span class="kw">小役確率</span><span class="kw">設定推測</span>
+        <div class="ad-slot" data-affiliate="slot_access_300x250"></div>
+        <a class="app-link" href="https://apps.apple.com/jp/search?term=CROWN%20COUNTER" target="_blank" rel="noopener">CROWN COUNTER を見る</a>
+      </article>
+
+    </div>
+  </section>
+
   <div class="mini-column">
     <h2>🎰 KAIRI TERMINAL SERIES 活用ガイド</h2>
     <p><span class="gold">KAIROS FX</span>は30通貨ペア以上を対象にしたマルチ通貨分析エンジンとFX損益シミュレーターが魅力です。エントリー前に損益分岐点や期待値を試算できるため、根拠のないトレードを防げます。9種の時間軸チャートで短期〜長期の流れを一画面で把握しましょう。</p>
@@ -274,6 +368,7 @@
   </div>
   <div class="footer-note">最新情報ポータル（GitHub Pages 静的公開版）</div>
 </div>
+<script src="affiliate-config.js"></script>
 <script src="appstore-config.js"></script>
 <script src="series.js"></script>
 <script src="app.js"></script>

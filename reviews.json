@@ -1,0 +1,82 @@
+{
+  "services": {
+    "dmm_fx": { "name": "DMM FX", "cat": "金融・FX・投資" },
+    "rakuten_music": { "name": "楽天ミュージック", "cat": "音楽・サブスク" },
+    "pc_wrap": { "name": "PC WRAP", "cat": "PC・デジタル" },
+    "sumaho_prepaid": { "name": "スマホプリペイド", "cat": "ライフ・決済" }
+  },
+  "reviews": [
+    {
+      "id": "seed-dmm-1",
+      "service": "dmm_fx",
+      "nick": "チャート職人",
+      "rating": 5,
+      "body": "スプレッドが狭く約定も安定。取引ツールのカスタマイズ性が高く、デモ口座で十分練習してから本番に移れた。24時間サポートの安心感も大きい。",
+      "pin": true,
+      "ts": 1765600000000
+    },
+    {
+      "id": "seed-dmm-2",
+      "service": "dmm_fx",
+      "nick": "FX初心者A",
+      "rating": 4,
+      "body": "口座開設から取引開始までがスムーズだった。アプリの操作性は良いが、情報量が多く最初は少し戸惑った。スプレッドの狭さは文句なし。",
+      "pin": false,
+      "ts": 1765500000000
+    },
+    {
+      "id": "seed-rakuten-1",
+      "service": "rakuten_music",
+      "nick": "ながら聴き派",
+      "rating": 5,
+      "body": "60日無料キャンペーンで始めてそのまま継続中。楽曲数が圧倒的でマイナーな邦楽も見つかる。オフライン再生で通勤が快適になった。",
+      "pin": true,
+      "ts": 1765700000000
+    },
+    {
+      "id": "seed-rakuten-2",
+      "service": "rakuten_music",
+      "nick": "ポイント重視",
+      "rating": 4,
+      "body": "楽天ポイントとの連携が便利で実質負担が抑えられる。音質は他社と大差ないが、楽天経済圏の人には一番お得だと思う。",
+      "pin": false,
+      "ts": 1765400000000
+    },
+    {
+      "id": "seed-pcwrap-1",
+      "service": "pc_wrap",
+      "nick": "ゲーミング収集家",
+      "rating": 5,
+      "body": "中古ゲーミングPCを購入。動作検証済みで届いてすぐ使えた。価格は新品の半額以下で性能は十分。梱包も丁寧だった。",
+      "pin": true,
+      "ts": 1765800000000
+    },
+    {
+      "id": "seed-pcwrap-2",
+      "service": "pc_wrap",
+      "nick": "自作PC派",
+      "rating": 4,
+      "body": "パーツの品揃えが豊富で比較検討しやすい。中古品の状態説明が丁寧で安心感がある。配送はやや時間がかかったが問題なし。",
+      "pin": false,
+      "ts": 1765300000000
+    },
+    {
+      "id": "seed-prepaid-1",
+      "service": "sumaho_prepaid",
+      "nick": "サブスク管理人",
+      "rating": 4,
+      "body": "クレジットカード不要でスマホだけで契約完了。都度課金なので使わない月は費用ゼロなのが良い。キャンペーン価格もお得感あり。",
+      "pin": false,
+      "ts": 1765200000000
+    },
+    {
+      "id": "seed-prepaid-2",
+      "service": "sumaho_prepaid",
+      "nick": "節約リーマン",
+      "rating": 4,
+      "body": "プリペイド式なので使いすぎ防止になる。チャージの手数料体系は要確認だが、月額固定より総額は抑えられている実感。",
+      "pin": false,
+      "ts": 1765100000000
+    }
+  ]
+}

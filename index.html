@@ -327,6 +327,83 @@
   table.matrix td a.mx-go { color: #d4af37; text-decoration: none; font-weight: 700; white-space: nowrap; }
   table.matrix td a.mx-go:hover { text-decoration: underline; }
 
+  /* ---- 広告サービス口コミ・評価 ---- */
+  .rv-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .rv-tab {
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: .78rem; font-weight: 700;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,55,.3); color: #c8cdd6;
+    transition: all .25s; letter-spacing: .04em;
+  }
+  .rv-tab:hover { border-color: rgba(212,175,55,.7); color: #e7cd82; }
+  .rv-tab.active { background: linear-gradient(180deg, rgba(212,175,55,.25), rgba(212,175,55,.1)); border-color: #d4af37; color: #f0d68a; box-shadow: 0 0 18px rgba(212,175,55,.2); }
+  .rv-sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .rv-sum {
+    border: 1px solid rgba(212,175,55,.3); border-radius: 14px; padding: 16px; cursor: pointer;
+    background: linear-gradient(165deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    backdrop-filter: blur(12px); transition: transform .25s, border-color .25s;
+  }
+  .rv-sum:hover, .rv-sum.active { transform: translateY(-3px); border-color: rgba(212,175,55,.75); }
+  .rv-sum-name { font-size: .9rem; color: #f2e7c8; font-weight: 700; letter-spacing: .04em; }
+  .rv-sum-cat { font-size: .66rem; color: #8b93a3; letter-spacing: .1em; margin: 2px 0 8px; }
+  .rv-sum-score { display: flex; align-items: center; gap: 8px; }
+  .rv-avg { font-family: Georgia, serif; font-size: 1.5rem; color: #f0d68a; }
+  .rv-sum-count { font-size: .7rem; color: #8b93a3; margin: 4px 0 10px; }
+  .rv-dist { display: flex; flex-direction: column; gap: 4px; }
+  .rv-dist-row { display: flex; align-items: center; gap: 8px; font-size: .66rem; color: #8b93a3; }
+  .rv-dist-n { width: 12px; text-align: right; }
+  .rv-dist-bar { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .rv-dist-bar span { display: block; height: 100%; background: linear-gradient(90deg, #a8842c, #d4af37); border-radius: 3px; }
+  .rv-dist-c { width: 22px; }
+  .rv-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; }
+  .rv-card {
+    border: 1px solid rgba(212,175,55,.25); border-radius: 12px; padding: 14px 16px;
+    background: rgba(255,255,255,.03); backdrop-filter: blur(10px);
+  }
+  .rv-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .rv-nick { font-size: .82rem; color: #e7cd82; font-weight: 700; }
+  .rv-svc { font-size: .64rem; color: #8b93a3; border: 1px solid rgba(255,255,255,.15); border-radius: 5px; padding: 1px 8px; letter-spacing: .08em; }
+  .rv-pin { font-size: .58rem; font-weight: 800; letter-spacing: .12em; color: #14100a; background: linear-gradient(135deg, #d4af37, #a8842c); border-radius: 5px; padding: 2px 7px; }
+  .rv-local { font-size: .58rem; font-weight: 700; letter-spacing: .1em; color: #9aa3b2; border: 1px solid rgba(255,255,255,.2); border-radius: 5px; padding: 2px 7px; }
+  .rv-date { margin-left: auto; font-size: .66rem; color: #6f7887; }
+  .rv-rate { margin-bottom: 6px; }
+  .rv-stars { display: inline-flex; gap: 2px; }
+  .rv-body { font-size: .8rem; color: #c9c4b4; line-height: 1.8; margin: 0; white-space: pre-wrap; }
+  .rv-empty { text-align: center; color: #6f7887; font-size: .82rem; padding: 26px 0; }
+  .rv-form-box {
+    border: 1px solid rgba(212,175,55,.3); border-radius: 14px; padding: 20px;
+    background: linear-gradient(165deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    backdrop-filter: blur(12px); max-width: 640px; margin: 0 auto;
+  }
+  .rv-form-title { font-family: Georgia, serif; color: #e7cd82; font-size: 1rem; letter-spacing: .1em; margin: 0 0 14px; }
+  .rv-form-row { margin-bottom: 12px; }
+  .rv-form-row label { display: block; font-size: .7rem; color: #8b93a3; letter-spacing: .08em; margin-bottom: 5px; }
+  .rv-form-row select, .rv-form-row input[type=text], .rv-form-row textarea {
+    width: 100%; padding: 9px 12px; border-radius: 9px; font-size: .85rem;
+    border: 1px solid rgba(212,175,55,.35); background: rgba(0,0,0,.45); color: #e8e4d8; font-family: inherit;
+  }
+  .rv-form-row textarea { resize: vertical; }
+  .rv-starpick { display: flex; gap: 6px; }
+  .rv-starbtn { background: none; border: none; cursor: pointer; padding: 4px; opacity: .45; transition: opacity .15s, transform .15s; }
+  .rv-starbtn.on { opacity: 1; transform: scale(1.12); }
+  .rv-form-msg { font-size: .76rem; min-height: 1.2em; margin: 8px 0; }
+  .rv-form-msg.ok { color: #8fd48f; } .rv-form-msg.err { color: #e08f8f; }
+  .rv-submit {
+    display: block; width: 100%; padding: 11px; border: none; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(180deg, #f0d68a, #c9a233); color: #1a1607;
+    font-weight: 700; font-size: .82rem; letter-spacing: .06em;
+    box-shadow: 0 6px 18px rgba(212,175,55,.3); transition: filter .2s;
+  }
+  .rv-submit:hover { filter: brightness(1.1); }
+  .rv-form-note { font-size: .66rem; color: #6f7887; line-height: 1.7; margin: 10px 0 0; text-align: center; }
+  .rv-badge {
+    display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+    border: 1px solid rgba(212,175,55,.5); border-radius: 8px; padding: 3px 9px;
+    background: rgba(0,0,0,.35); vertical-align: middle; white-space: nowrap;
+  }
+  .rv-badge-score { color: #f0d68a; font-size: .72rem; font-weight: 700; }
+  .rv-badge-count { color: #8b93a3; font-size: .64rem; }
+  .rv-badge:hover { border-color: #d4af37; }
+
   /* ---- 免責事項 ---- */
   .disclaimer {
     margin: 26px auto 0; max-width: 900px; padding: 16px 20px; border-radius: 12px;
@@ -379,6 +456,19 @@
     <div id="ad-catalog"></div>
     <div class="disclaimer">
       <b>【免責事項】</b>当サイト（APEX INSIGHT）は各提携企業・サービスの広告および公開情報を掲載する総合情報ポータルであり、掲載された外部サービスの内容・契約・取引・損害等について当サイト運営者は一切の責任を負いません。お申し込み・ご利用はご自身の判断と責任において各公式サイトをご確認ください。
+    </div>
+  </section>
+
+  <!-- ================= 広告サービス 口コミ・評価 ================= -->
+  <section class="block" id="reviews">
+    <div class="sec-head">
+      <div class="orn">◆ ◆ ◆</div>
+      <h2>掲載サービスの口コミ・評価</h2>
+      <p>広告掲載サービスの実際の評価と口コミをチェック。カードの★バッジから各サービスの口コミへジャンプできます。</p>
+    </div>
+    <div id="review-app"><p style="text-align:center;color:#6f7887;font-size:.82rem;padding:30px 0;">口コミデータを読み込み中…</p></div>
+    <div class="disclaimer">
+      <b>【免責事項】</b>口コミは投稿者個人の感想であり、当サイトが内容の正確性・効果を保証するものではありません。各サービスの利用判断はご自身の責任でお願いします。
     </div>
   </section>
 
@@ -463,5 +553,6 @@
 <script src="appstore-config.js"></script>
 <script src="affiliate-config.js"></script>
 <script src="apex.js"></script>
+<script src="reviews.js"></script>
 </body>
 </html>

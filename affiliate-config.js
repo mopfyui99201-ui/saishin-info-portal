@@ -96,6 +96,7 @@
     {
       category: "金融・FX・投資",
       title: "DMM FX",
+      service: "dmm_fx",
       catch: "業界トップクラスのスプレッドで初心者も安心。口座開設で取引ツールが充実。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt="">',
       url: "https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH",
@@ -108,6 +109,7 @@
     {
       category: "音楽・サブスク",
       title: "楽天ミュージック（スタンダード・基本）",
+      service: "rakuten_music",
       catch: "国内最大級の楽曲数を定額で楽しめる音楽ストリーミング。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001005000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP" alt="">',
       url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+5ZEMP",
@@ -120,6 +122,7 @@
     {
       category: "音楽・サブスク",
       title: "楽天ミュージック 60日間無料キャンペーン",
+      service: "rakuten_music",
       catch: "60日間無料で楽天ミュージックをフル活用できる期間限定特典。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001009000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" alt="">',
       url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT",
@@ -132,6 +135,7 @@
     {
       category: "音楽・サブスク",
       title: "楽天ミュージック 3か月分半額ポイント還元",
+      service: "rakuten_music",
       catch: "楽天ポイント還元で実質負担を抑えて音楽ライフを充実。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+601S1" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001008000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+601S1" alt="">',
       url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+601S1",
@@ -143,6 +147,7 @@
     {
       category: "音楽・サブスク",
       title: "楽天ミュージック 5と0がつく日キャンペーン",
+      service: "rakuten_music",
       catch: "毎月5日・15日・25日にポイント還元率がアップする定期特典。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61C2P" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001014000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+61C2P" alt="">',
       url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61C2P",
@@ -153,6 +158,7 @@
     {
       category: "音楽・サブスク",
       title: "楽天ミュージック 60日間無料＋Nintendoプリカ特典",
+      service: "rakuten_music",
       catch: "無料期間に加えNintendoプリカがもらえる注目の特典付きプラン。",
       tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61Z81" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001017000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+61Z81" alt="">',
       url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+61Z81",
@@ -230,6 +236,73 @@
       price: "無料",
       feature: "ポイント二重取り・高還元ショップ多数",
       freebie: "登録・利用は無料"
+    },
+    {
+      category: "PC・デジタル",
+      title: "PC WRAP（中古パソコン・ゲーミングPC専門店）",
+      catch: "中古パソコンからハイエンドゲーミングPC、ゲーミングモニターまで豊富な品揃え。",
+      service: "pc_wrap",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213625318&wid=002&eno=01&mid=s00000022569001006000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH",
+      badge: "RECOMMENDED",
+      price: "中古PC 1万円台〜 / ゲーミングPC 10万円台〜",
+      feature: "厳選中古PC・自作PC・周辺機器の専門通販",
+      freebie: "初回購入クーポン・送料無料キャンペーン実施"
+    },
+    {
+      category: "ライフ・決済",
+      title: "スマホプリペイド（バリエーション1）",
+      catch: "スマホでかんたん購入できるプリペイド型サービス。",
+      service: "sumaho_prepaid",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61Z81" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261213625357&wid=002&eno=01&mid=s00000025786001017000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIPQ1+5WJSII+5IYS+61Z81" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61Z81",
+      price: "都度課金・プリペイド制",
+      feature: "スマホ完結・クレカ不要で利用開始",
+      freebie: "初回特典・キャンペーン実施中"
+    },
+    {
+      category: "ライフ・決済",
+      title: "スマホプリペイド（バリエーション2）",
+      catch: "スマホでかんたん購入できるプリペイド型サービス。",
+      service: "sumaho_prepaid",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+614CX" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261213625357&wid=002&eno=01&mid=s00000025786001013000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPQ1+5WJSII+5IYS+614CX" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+614CX",
+      price: "都度課金・プリペイド制",
+      feature: "スマホ完結・クレカ不要で利用開始",
+      freebie: "初回特典・キャンペーン実施中"
+    },
+    {
+      category: "ライフ・決済",
+      title: "スマホプリペイド（バリエーション3）",
+      catch: "スマホでかんたん購入できるプリペイド型サービス。",
+      service: "sumaho_prepaid",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61JSH" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261213625357&wid=002&eno=01&mid=s00000025786001015000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPQ1+5WJSII+5IYS+61JSH" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61JSH",
+      price: "都度課金・プリペイド制",
+      feature: "スマホ完結・クレカ不要で利用開始",
+      freebie: "初回特典・キャンペーン実施中"
+    },
+    {
+      category: "ライフ・決済",
+      title: "スマホプリペイド（バリエーション4）",
+      catch: "スマホでかんたん購入できるプリペイド型サービス。",
+      service: "sumaho_prepaid",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61C2P" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261213625357&wid=002&eno=01&mid=s00000025786001014000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIPQ1+5WJSII+5IYS+61C2P" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61C2P",
+      price: "都度課金・プリペイド制",
+      feature: "スマホ完結・クレカ不要で利用開始",
+      freebie: "初回特典・キャンペーン実施中"
+    },
+    {
+      category: "ライフ・決済",
+      title: "スマホプリペイド（バリエーション5）",
+      catch: "スマホでかんたん購入できるプリペイド型サービス。",
+      service: "sumaho_prepaid",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61RI9" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261213625357&wid=002&eno=01&mid=s00000025786001016000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIPQ1+5WJSII+5IYS+61RI9" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61RI9",
+      price: "都度課金・プリペイド制",
+      feature: "スマホ完結・クレカ不要で利用開始",
+      freebie: "初回特典・キャンペーン実施中"
     }
   ];
 
@@ -239,6 +312,8 @@
     { id: "fx", label: "FX・金融", cats: ["金融・FX・投資"] },
     { id: "sports", label: "スポーツ・公営競技", cats: ["公営競技・スポーツ"] },
     { id: "music", label: "音楽・サブスク", cats: ["音楽・サブスク"] },
+    { id: "pc", label: "PC・デジタル", cats: ["PC・デジタル"] },
+    { id: "pay", label: "ライフ・決済", cats: ["ライフ・決済"] },
     { id: "ent", label: "エンタメ・VOD", cats: ["動画配信・エンタメ"] },
     { id: "life", label: "ライフ・お得情報", cats: ["通信・暮らし・ショッピング", "その他"] }
   ];
@@ -280,7 +355,8 @@
     var go = ad.url
       ? '<a class="go" href="' + esc(ad.url) + '" target="_blank" rel="nofollow noopener">詳細を見る</a>'
       : "";
-    return '<div class="adcat-card" data-track="ad-' + idx + '">' +
+    return '<div class="adcat-card" data-track="ad-' + idx + '"' +
+      (ad.service ? ' data-service="' + esc(ad.service) + '"' : "") + '>' +
       '<span class="pr">PR（広告）</span>' +
       (badges ? '<span class="badges">' + badges + '</span>' : "") +
       '<h4>' + esc(ad.title) + '</h4>' +
@@ -319,7 +395,8 @@
       var go = ad.url
         ? '<a class="go" href="' + esc(ad.url) + '" target="_blank" rel="nofollow noopener">詳細を見る</a>'
         : "";
-      return '<div class="rank-card" data-track="rank-' + ad.rank + '">' +
+      return '<div class="rank-card" data-track="rank-' + ad.rank + '"' +
+        (ad.service ? ' data-service="' + esc(ad.service) + '"' : "") + '>' +
         '<span class="rk">RANK ' + ("0" + ad.rank).slice(-2) + '</span>' +
         '<h4>' + esc(ad.title) + '</h4>' +
         '<p class="catch">' + esc(ad.catch) + '</p>' +
@@ -341,7 +418,7 @@
       var go = ad.url
         ? '<a class="mx-go" href="' + esc(ad.url) + '" target="_blank" rel="nofollow noopener">公式サイト ▸</a>'
         : '<span style="color:#5b6472;">準備中</span>';
-      html += '<tr><td class="svc">' + rk + esc(ad.title) +
+      html += '<tr' + (ad.service ? ' data-service="' + esc(ad.service) + '"' : "") + '><td class="svc">' + rk + esc(ad.title) +
         '<span class="pr-m">PR（広告）</span></td>' +
         '<td>' + esc(ad.category || "その他") + '</td>' +
         '<td>' + esc(ad.price || "—") + '</td>' +

@@ -510,6 +510,29 @@
   .footer-note { text-align: center; font-size: .72rem; color: #565e6e; margin-top: 44px; letter-spacing: .06em; }
   .footer-note a { color: #8b93a3; }
 
+  /* ---- 公式SNSチャンネル ---- */
+  .sns-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 860px; margin: 0 auto; }
+  .sns-btn {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+    padding: 13px 16px; border-radius: 12px;
+    background: linear-gradient(165deg, rgba(5,9,18,.90));
+    border: 1px solid rgba(212,175,55,.35);
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .sns-btn:hover { border-color: #d4af37; box-shadow: 0 0 18px rgba(212,175,55,.22); transform: translateY(-2px); }
+  .sns-ico {
+    flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, "Hiragino Mincho ProN", serif; font-size: .95rem; font-weight: 700;
+    color: #1a1607; background: linear-gradient(135deg, #f0d68a, #c9a233);
+    letter-spacing: .02em;
+  }
+  .sns-btn.sub .sns-ico { background: linear-gradient(135deg, #3a3423, #6b5b2e); color: #e7cd82; font-size: .72rem; }
+  .sns-txt { display: flex; flex-direction: column; line-height: 1.35; }
+  .sns-txt b { color: #f2e7c8; font-size: .82rem; letter-spacing: .05em; font-weight: 600; }
+  .sns-txt span { color: #9aa3b2; font-size: .68rem; letter-spacing: .03em; margin-top: 2px; }
+  .sns-note { text-align: center; font-size: .7rem; color: #6f7887; margin-top: 14px; letter-spacing: .05em; }
+
   @media (max-width: 640px) {
     .hero { padding: 30px 0 6px; }
     .apex-card { padding: 18px 14px 14px; }
@@ -568,6 +591,51 @@
       </div>
       <div class="apex-grid" id="apex-showcase"><!-- apex.js が KAIRI_APPS から生成 --></div>
       <div class="series-foot">※ 表示価格は予定です。実際の販売価格・提供内容は App Store の掲載情報が優先されます。</div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="orn">★ ★ ★</div>
+        <h2>OFFICIAL SNS CHANNELS</h2>
+        <p>公式SNSアカウント開設のお知らせ — 最新情報・分析コラム・ジャンル別専門アカウントをチェック</p>
+      </div>
+      <div class="sns-grid">
+        <a class="sns-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener">
+          <span class="sns-ico">𝕏</span>
+          <span class="sns-txt"><b>X（Twitter）</b><span>@toppoki_pick — 速報・更新情報</span></span>
+        </a>
+        <a class="sns-btn" href="https://www.instagram.com/yubeixingye/" target="_blank" rel="noopener">
+          <span class="sns-ico">IG</span>
+          <span class="sns-txt"><b>Instagram</b><span>@yubeixingye — 総合公式</span></span>
+        </a>
+        <a class="sns-btn" href="https://www.tiktok.com/@apex_insight_app" target="_blank" rel="noopener">
+          <span class="sns-ico">TT</span>
+          <span class="sns-txt"><b>TikTok</b><span>@apex_insight_app — 動画・ショート解説</span></span>
+        </a>
+        <a class="sns-btn" href="https://www.youtube.com/channel/UC8zqux7sKgoGkNI5eN3flIA" target="_blank" rel="noopener">
+          <span class="sns-ico">YT</span>
+          <span class="sns-txt"><b>YouTube</b><span>APEX INSIGHT — 動画チャンネル</span></span>
+        </a>
+      </div>
+      <div class="sns-note" style="margin-top:26px;">◆ ジャンル別専門Instagramアカウント ◆</div>
+      <div class="sns-grid">
+        <a class="sns-btn sub" href="https://www.instagram.com/boduoxiuzhao/" target="_blank" rel="noopener">
+          <span class="sns-ico">FX</span>
+          <span class="sns-txt"><b>KAIROS FX</b><span>@boduoxiuzhao — 為替・資産運用</span></span>
+        </a>
+        <a class="sns-btn sub" href="https://www.instagram.com/equus_ai_keiba/" target="_blank" rel="noopener">
+          <span class="sns-ico">競</span>
+          <span class="sns-txt"><b>EQUUS AI</b><span>@equus_ai_keiba — 競馬AI分析</span></span>
+        </a>
+        <a class="sns-btn sub" href="https://www.instagram.com/striker_toto_ai/" target="_blank" rel="noopener">
+          <span class="sns-ico">toto</span>
+          <span class="sns-txt"><b>STRIKER TERMINAL</b><span>@striker_toto_ai — サッカーtoto</span></span>
+        </a>
+        <a class="sns-btn sub" href="https://www.instagram.com/crown_slot30/" target="_blank" rel="noopener">
+          <span class="sns-ico">30φ</span>
+          <span class="sns-txt"><b>CROWN COUNTER</b><span>@crown_slot30 — パチスロ設定推測</span></span>
+        </a>
+      </div>
     </section>
   </section>
 

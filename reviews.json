@@ -1,12 +1,45 @@
 {
   "services": {
-    "dmm_fx": { "name": "DMM FX", "cat": "金融・FX・投資" },
-    "rakuten_music": { "name": "楽天ミュージック", "cat": "音楽・サブスク" },
-    "pc_wrap": { "name": "PC WRAP", "cat": "PC・デジタル" },
-    "sumaho_prepaid": { "name": "スマホプリペイド", "cat": "ライフ・決済" },
-    "onamae": { "name": "お名前.com", "cat": "PC・デジタル" },
-    "expressvpn": { "name": "ExpressVPN", "cat": "PC・デジタル" },
-    "skyperfectv": { "name": "スカパー！", "cat": "動画配信・エンタメ" }
+    "dmm_fx": {
+      "name": "DMM FX",
+      "cat": "金融・FX・投資"
+    },
+    "matsui_ideco": {
+      "name": "松井証券 iDeCo",
+      "cat": "金融・FX・投資"
+    },
+    "matsui_kabu": {
+      "name": "松井証券 株式取引",
+      "cat": "金融・FX・投資"
+    },
+    "matsui_nisa": {
+      "name": "松井証券 新NISA",
+      "cat": "金融・FX・投資"
+    },
+    "rakuten_music": {
+      "name": "楽天ミュージック",
+      "cat": "音楽・サブスク"
+    },
+    "pc_wrap": {
+      "name": "PC WRAP",
+      "cat": "PC・デジタル"
+    },
+    "sumaho_prepaid": {
+      "name": "スマホプリペイド",
+      "cat": "ライフ・決済"
+    },
+    "onamae": {
+      "name": "お名前.com",
+      "cat": "PC・デジタル"
+    },
+    "expressvpn": {
+      "name": "ExpressVPN",
+      "cat": "PC・デジタル"
+    },
+    "skyperfectv": {
+      "name": "スカパー！",
+      "cat": "動画配信・エンタメ"
+    }
   },
   "reviews": [
     {

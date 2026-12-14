@@ -56,6 +56,42 @@
       freebie: "口座開設キャンペーン実施中（詳細は公式サイト）"
     },
     {
+      category: "金融・FX・投資",
+      title: "松井証券 iDeCo",
+      service: "matsui_ideco",
+      catch: "口座管理手数料無料のiDeCo。豊富な投資信託ラインナップで老後資金を準備。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261213625349&wid=002&eno=01&mid=s00000018318002010000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D",
+      rank: 5,
+      price: "口座管理手数料 無料",
+      feature: "iDeCo取扱ファンド多数・ネットで手続き完結・ロボアド相談可",
+      freebie: "口座開設キャンペーン実施中（詳細は公式サイト）"
+    },
+    {
+      category: "金融・FX・投資",
+      title: "松井証券 株式取引",
+      service: "matsui_kabu",
+      catch: "現物株は約定代金に応じた手数料体系。1日定額プランでコストを抑えたい方向け。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261213625350&wid=002&eno=01&mid=s00000018318001068000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP",
+      rank: 6,
+      price: "現物株 手数料は約定代金に応じた体系",
+      feature: "1日定額プランあり・信用取引・IPO取扱も充実",
+      freebie: "口座開設キャンペーン実施中（詳細は公式サイト）"
+    },
+    {
+      category: "金融・FX・投資",
+      title: "松井証券 新NISA",
+      service: "matsui_nisa",
+      catch: "新NISAの成長投資枠・つみたて投資枠に対応。低コスト投信で長期積立を。",
+      tag: '<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" rel="nofollow">\n<img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261213625350&wid=002&eno=01&mid=s00000018318001107000&mc=1"></a>\n<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" alt="">',
+      url: "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1",
+      rank: 7,
+      price: "NISA口座管理手数料 無料",
+      feature: "つみたて投資枠・成長投資枠の両方に対応・低コスト投信が豊富",
+      freebie: "口座開設キャンペーン実施中（詳細は公式サイト）"
+    },
+    {
       category: "音楽・サブスク",
       title: "楽天ミュージック（スタンダード・基本）",
       service: "rakuten_music",

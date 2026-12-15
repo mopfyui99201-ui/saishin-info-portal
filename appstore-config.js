@@ -12,20 +12,23 @@
  *     「App Storeでダウンロード（無料 / 公開中）」になります。
  *  appleId が空欄の間は「App Store 審査中（近日公開）」を表示し、
  *  安全に fallbackUrl へ誘導します。
+ *  ※ appleId が未入力でも、url に App Store のフルURL
+ *    （例: https://apps.apple.com/jp/app/id6478123456 や検索URL）を入れると
+ *    そちらが優先して使用されます（AETHER COMMAND の一括反映が自動で入稿）。
  * ========================================================================= */
 
 /* ★ここ1箇所を書き換えるだけで全5アプリの App Store リンクが一括反映されます★ */
 window.KAIRI_APPS_META = {
   /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.fulllevercomedian2026） */
-  comedian: { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  comedian: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
   /* 2. 『KAIROS FX』（FX分析ツール） */
-  kairos:   { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  kairos:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
   /* 3. 『EQUUS AI』（競馬データ分析） */
-  equus:    { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  equus:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
   /* 4. 『STRIKER TERMINAL』（toto・サッカー分析） */
-  striker:  { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
   /* 5. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
-  crown:    { appleId: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" }
+  crown:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" }
 };
 
 /* =========================================================================
@@ -38,12 +41,17 @@ window.isAppleIdValid = function (id) {
   return window.APPLE_ID_PATTERN.test(String(id == null ? "" : id).trim());
 };
 
-/** appleId が有効なときだけ https://apps.apple.com/jp/app/id{appleId} を返す（無効なら ""） */
+/**
+ * appleId（10桁）→ https://apps.apple.com/jp/app/id{appleId}
+ *  appleId が無効でも url に App Store のフルURLがあればそれを返す（無ければ ""）。
+ */
 window.appStoreUrlFor = function (key) {
   var m = (window.KAIRI_APPS_META || {})[key];
   if (!m) return "";
   var id = String(m.appleId || "").trim();
-  return window.isAppleIdValid(id) ? "https://apps.apple.com/jp/app/id" + id : "";
+  if (window.isAppleIdValid(id)) return "https://apps.apple.com/jp/app/id" + id;
+  var u = String(m.url || "").trim();
+  return /^https:\/\/apps\.apple\.com\//i.test(u) ? u : "";
 };
 
 /**

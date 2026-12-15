@@ -46,12 +46,14 @@
 
   function allAds() {
     /* 厳選seed（affiliate-config.js）＋ 自動取り込み分（affiliate-ingested.js）を統合。
-       実URL/実タグを持つ案件のみ＝URL捏造ゼロ。 */
+       実URL/実タグを持つ案件のみ＝URL捏造ゼロ。重複は service 単位で自動統合。 */
     var seed = window.ALL_GENRE_ADS || [];
     var ingested = window.AFFILIATE_INGESTED || [];
-    return seed.concat(ingested).filter(function (a) {
+    var all = seed.concat(ingested).filter(function (a) {
       return a && (a.url || a.tag);   /* 実URL/実タグのみ＝捏造ゼロ */
     });
+    if (window.APEX_AD_UI && window.APEX_AD_UI.dedupe) all = window.APEX_AD_UI.dedupe(all);
+    return all;
   }
 
   function pick(ads, cats, limit, used) {
@@ -73,12 +75,16 @@
   }
 
   function cardHtml(ad) {
-    var body = ad.tag ? '<div class="ad-content">' + ad.tag + '</div>'
-      : '<div class="ad-content"><a href="' + esc(ad.url) +
-        '" target="_blank" rel="nofollow noopener">' + esc(ad.title) + ' を見る</a></div>';
-    return '<div class="ad-slot" data-affiliate-auto="1">' +
-      '<div class="ad-frame"><div class="ad-pr">PR（広告）</div>' +
-      '<div class="ad-box size-300x250">' + body + '</div></div></div>';
+    var U = window.APEX_AD_UI || {};
+    var brand = U.brand ? U.brand(ad) : "";
+    var head = "<b>" + esc(ad.title) + "</b>";
+    var sub = ad.catch ? "<span>" + esc(ad.catch) + "</span>" : "";
+    var ctaTxt = ad.cta || "詳しく見る";
+    var inner = brand + '<span class="aff-txt">' + head + sub + "</span>" +
+      '<span class="aff-go">' + esc(ctaTxt) + ' <span class="cta-arrow">\u2192</span></span>';
+    if (!ad.url) return '<span class="aff-mini" data-affiliate-auto="1">' + inner + "</span>";
+    return '<a class="aff-mini" data-affiliate-auto="1" href="' + esc(ad.url) +
+      '" target="_blank" rel="noopener noreferrer">' + inner + "</a>";
   }
 
   function blockHtml(sec, ads) {
@@ -87,8 +93,9 @@
     if (!chosen.length) return "";
     var inner = chosen.map(cardHtml).join("");
     return '<div class="apex-aff-auto" data-aff-auto="' + esc(sec.key) + '">' +
-      '<div class="sec-head" style="margin:14px 0 6px;"><h3 style="font-size:.95rem;opacity:.9;">' +
-      esc(sec.title) + '</h3></div>' + inner + '</div>';
+      '<div class="sec-head" style="margin:14px 0 8px;"><h3 style="font-size:.95rem;opacity:.92;border-left:3px solid #d4af37;padding-left:9px;">' +
+      esc(sec.title) + '</h3></div>' +
+      '<div class="aff-mini-grid">' + inner + "</div></div>";
   }
 
   function clearOld() {

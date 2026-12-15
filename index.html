@@ -532,6 +532,20 @@
     box-shadow: 0 6px 18px rgba(212,175,55,.3); transition: filter .2s;
   }
   .rv-submit:hover { filter: brightness(1.1); }
+
+  /* ---- メリット/留意点（広告カード・口コミサマリー共通） ---- */
+  .ad-mc { margin: 8px 0 4px; display: flex; flex-direction: column; gap: 4px; }
+  .mc-row { display: flex; align-items: flex-start; gap: 7px; font-size: .7rem; line-height: 1.6; color: #aeb6c4; }
+  .mc-row span:last-child { flex: 1; }
+  .mc-tag { flex: 0 0 auto; font-size: .58rem; font-weight: 700; letter-spacing: .12em; padding: 2px 7px; border-radius: 4px; border: 1px solid; margin-top: 1px; }
+  .mc-merit .mc-tag { color: #9fd8a8; border-color: rgba(120,200,140,.4); background: rgba(120,200,140,.07); }
+  .mc-caution .mc-tag { color: #d8b48f; border-color: rgba(216,180,143,.4); background: rgba(216,180,143,.07); }
+  .rv-mc { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; text-align: left; }
+  .rv-mc-tag { display: inline-block; font-size: .56rem; font-weight: 700; letter-spacing: .14em; padding: 2px 7px; border-radius: 4px; border: 1px solid; margin-bottom: 2px; }
+  .rv-mc-tag.merit { color: #9fd8a8; border-color: rgba(120,200,140,.45); }
+  .rv-mc-tag.caution { color: #d8b48f; border-color: rgba(216,180,143,.45); }
+  .rv-mc span:not(.rv-mc-tag) { display: block; font-size: .68rem; color: #9aa3b2; line-height: 1.6; padding-left: 2px; }
+  .rv-disclaimer { font-size: .64rem; color: #6f7887; text-align: center; line-height: 1.7; margin: 18px auto 0; max-width: 720px; }
   .rv-form-note { font-size: .66rem; color: #6f7887; line-height: 1.7; margin: 10px 0 0; text-align: center; }
   .rv-badge {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -576,6 +590,84 @@
   .sns-txt span { color: #9aa3b2; font-size: .68rem; letter-spacing: .03em; margin-top: 2px; }
   .sns-note { text-align: center; font-size: .7rem; color: #6f7887; margin-top: 14px; letter-spacing: .05em; }
 
+  /* ---- ブランドアイコン（favicon取得＋頭文字フォールバック） ---- */
+  .bk {
+    position: relative; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 11px; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(212,175,55,.18), rgba(255,255,255,.03));
+    border: 1px solid rgba(212,175,55,.35);
+  }
+  .bk-fb { font-family: Georgia, "Hiragino Mincho ProN", serif; font-size: .74rem; font-weight: 700; color: #e7cd82; letter-spacing: .02em; }
+  .bk-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 7px; background: rgba(255,255,255,.96); }
+
+  /* ---- アイコン/サービス名クリッカブルヘッド ---- */
+  .ad-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; text-decoration: none; color: inherit; }
+  .ad-head h4 { margin: 0 !important; padding-right: 0 !important; }
+  .ad-head:hover h4 { color: #f0d68a; }
+
+  /* ---- 上品ゴールドCTA（グラデ枠＋光沢アニメ＋矢印） ---- */
+  .cta-gold {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; text-decoration: none; font-weight: 700; font-size: .8rem; letter-spacing: .04em;
+    color: #f8ecc6; padding: 11px 16px; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(212,175,55,.20), rgba(212,175,55,.05));
+    border: 1px solid #d4af37;
+    box-shadow: 0 6px 18px rgba(212,175,55,.2), inset 0 1px 0 rgba(255,236,180,.35);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .cta-gold::before {
+    content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,240,200,.55), transparent);
+    transform: skewX(-20deg); animation: cta-shine 3.4s ease-in-out infinite;
+  }
+  .cta-arrow { transition: transform .25s; }
+  .cta-gold:hover { transform: translateY(-2px); border-color: #f0d68a; box-shadow: 0 10px 26px rgba(212,175,55,.34), inset 0 1px 0 rgba(255,236,180,.5); }
+  .cta-gold:hover .cta-arrow { transform: translateX(4px); }
+  .cta-gold.sm { width: auto; padding: 7px 13px; font-size: .72rem; }
+  @keyframes cta-shine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+
+  /* ---- 特典タグ（重複統合した複数キャンペーン） ---- */
+  .camp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 11px; }
+  .camp-tag { font-size: .63rem; color: #e7cd82; background: rgba(212,175,55,.1); border: 1px solid rgba(212,175,55,.32); border-radius: 999px; padding: 3px 10px; letter-spacing: .02em; }
+
+  /* ---- 厳選ピックアップ（TOP3） ---- */
+  .pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .pick-card {
+    position: relative; border-radius: 16px; padding: 20px 18px 16px; overflow: hidden;
+    background: linear-gradient(165deg, rgba(5,9,18,.92));
+    border: 1px solid rgba(212,175,55,.5);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 16px 36px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .pick-card::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(231,205,130,.9), transparent); }
+  .pick-card.top1 { border-color: rgba(212,175,55,.85); background: linear-gradient(165deg, rgba(26,21,8,.94)); box-shadow: 0 20px 46px rgba(0,0,0,.6), 0 0 30px rgba(212,175,55,.16); }
+  .pick-card:hover { transform: translateY(-5px); border-color: rgba(212,175,55,.9); }
+  .pick-rank { font-family: Georgia, serif; font-size: .66rem; letter-spacing: .24em; color: #d4af37; border: 1px solid rgba(212,175,55,.5); border-radius: 4px; padding: 3px 10px; display: inline-block; margin-bottom: 12px; }
+  .pick-body { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .pick-txt { min-width: 0; }
+  .pick-txt h4 { font-size: .95rem; color: #f2e7c8; margin: 0 0 5px; line-height: 1.5; }
+  .pick-catch { font-size: .75rem; color: #9aa3b2; line-height: 1.65; margin: 0; }
+
+  /* ---- アプリ直下ミニカード ---- */
+  .apex-aff-auto { margin: 6px 0 12px; }
+  .aff-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .aff-mini {
+    display: flex; align-items: center; gap: 11px; padding: 12px 13px; border-radius: 13px; text-decoration: none;
+    background: linear-gradient(165deg, rgba(5,9,18,.92)); border: 1px solid rgba(212,175,55,.3);
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .aff-mini:hover { border-color: rgba(212,175,55,.75); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.45); }
+  .aff-mini .bk { flex: 0 0 40px; width: 40px; height: 40px; }
+  .aff-txt { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+  .aff-txt b { color: #f2e7c8; font-size: .82rem; font-weight: 600; letter-spacing: .02em; }
+  .aff-txt span { color: #9aa3b2; font-size: .68rem; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .aff-go { margin-left: auto; flex: 0 0 auto; font-size: .7rem; font-weight: 700; color: #d4af37; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+
+  /* ---- 補助 ---- */
+  .adcat-none { color: #6f7887; font-size: .8rem; text-align: center; padding: 18px 0; }
+  .mx-off { font-size: .7rem; color: #6f7887; }
+
   @media (max-width: 640px) {
     .hero { padding: 30px 0 6px; }
     .apex-card { padding: 18px 14px 14px; }
@@ -589,6 +681,27 @@
     .cp-name { font-size: 1.24rem; margin-top: 2px; }
     .cp-feat { display: inline-block; text-align: left; }
     .cp-meta, .cp-status { justify-content: center; }
+
+    /* ---- モバイル：広告カード縦積み＆比較表をカード型へ（横スクロール解消） ---- */
+    .adcat-grid, .pick-grid, .aff-mini-grid { grid-template-columns: 1fr; }
+    .cta-gold { font-size: .78rem; padding: 12px 14px; }
+    .ad-head { gap: 9px; }
+    .adcat-tabs, .rv-tabs { gap: 6px; }
+    .adcat-grid { gap: 13px; }
+    .matrix-wrap { overflow-x: visible; border-radius: 12px; }
+    table.matrix { min-width: 0; font-size: .78rem; }
+    table.matrix thead { display: none; }
+    table.matrix, table.matrix tbody, table.matrix tr, table.matrix td { display: block; width: 100%; }
+    table.matrix tr { border-bottom: 1px solid rgba(212,175,55,.28); padding: 10px 2px; }
+    table.matrix tr:last-child { border-bottom: none; }
+    table.matrix td { border: none; padding: 5px 12px; display: flex; gap: 10px; }
+    table.matrix td::before { content: attr(data-label); flex: 0 0 84px; color: #8b93a3; font-size: .68rem; letter-spacing: .04em; }
+    table.matrix td.svc {
+      white-space: normal; padding-bottom: 9px; margin-bottom: 5px;
+      border-bottom: 1px dashed rgba(212,175,55,.32);
+    }
+    table.matrix td.svc .rk-mini { display: block; margin: 0 0 4px; }
+    table.matrix td .pr-m { margin-left: 0; }
   }
 </style>
 </head>
@@ -722,7 +835,7 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ KAIROS FX（FX・金融）◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/i/user/2132781538983198720" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/kairos_fx_lab" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
           <span class="sns-txt"><b>KAIROS FX 公式X</b><span>@KAIROS FX — 為替・資産運用</span></span>
         </a>
@@ -742,7 +855,7 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ EQUUS AI（競馬AI分析）◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/i/user/2132784889657466880" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/equus_ai_keiba" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
           <span class="sns-txt"><b>EQUUS AI 公式X</b><span>@EQUUS AI — 競馬AI分析</span></span>
         </a>
@@ -762,7 +875,7 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ STRIKER TERMINAL（サッカー・toto）◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/i/user/2132786918907924480" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/striker_toto_ai" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
           <span class="sns-txt"><b>STRIKER TERMINAL 公式X</b><span>@STRIKER TERMINAL — サッカーtoto</span></span>
         </a>
@@ -782,7 +895,7 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ CROWN COUNTER（パチスロ設定推測）◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/i/user/2132787800861011969" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/crown_slot30" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
           <span class="sns-txt"><b>CROWN COUNTER 公式X</b><span>@CROWN COUNTER — パチスロ設定推測</span></span>
         </a>
@@ -964,6 +1077,7 @@
 
 <script src="appstore-config.js"></script>
 <script src="affiliate-ingested.js"></script>
+<script src="review-meta.js"></script>
 <script src="affiliate-config.js"></script>
 <script src="affiliate-auto.js"></script>
 <script src="apex.js"></script>

@@ -45,7 +45,11 @@
   }
 
   function allAds() {
-    return (window.ALL_GENRE_ADS || []).filter(function (a) {
+    /* 厳選seed（affiliate-config.js）＋ 自動取り込み分（affiliate-ingested.js）を統合。
+       実URL/実タグを持つ案件のみ＝URL捏造ゼロ。 */
+    var seed = window.ALL_GENRE_ADS || [];
+    var ingested = window.AFFILIATE_INGESTED || [];
+    return seed.concat(ingested).filter(function (a) {
       return a && (a.url || a.tag);   /* 実URL/実タグのみ＝捏造ゼロ */
     });
   }

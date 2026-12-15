@@ -5,7 +5,7 @@
  *   1. 画面上部にカウントダウン通知バー（ダーク×ゴールド）を表示
  *   2. 5アプリのクロスプロモ広告バナー（クリックで詳細モーダル＋App Storeリンク）
  *   3. ワンボタンでWeb版の無料ツールを完全ロックし、App Store専用案内画面へ切替
- *   4. 🎬 18秒フィナーレ演出つきの「プロモーション閉鎖」／🔴「即時一発閉鎖」の2モード
+ *   4.  18秒フィナーレ演出つきの「プロモーション閉鎖」／「即時一発閉鎖」の2モード
  *
  * ── 運営（管理者）向け設定 ──────────────────────────────────────────────
  *  [A] 全ユーザー一括切替：CONFIG.MIGRATION_MODE を
@@ -20,7 +20,7 @@
   var CONFIG = {
     MIGRATION_MODE: "off",                               // 'countdown' | 'promo' | 'closed' | 'off'（off=通知・閉鎖UIを一切出さない永久稼働）
     CLOSE_TARGET_DATE: "2026-12-31T14:59:00.000Z",       // この日時を過ぎると自動で閉鎖（off の場合は無効）
-    PROMO_SECONDS: 18,                                     // 🎬 プロモーション閉鎖の演出秒数
+    PROMO_SECONDS: 18,                                     //  プロモーション閉鎖の演出秒数
     PORTAL_URL: "https://mopfyui99201-ui.github.io/saishin-info-portal/",
     ICON_BASE: "https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/",
     ADMIN_PASSWORD: "kairi-admin-2026"                      // ?admin=close の管理操作に必須（一般閲覧者は操作不可）
@@ -138,7 +138,7 @@
     if (!isAuthed()) {
       // パスワード未認証：ログインフォームのみ表示（日時変更・閉鎖などの操作系は一切出さない）
       admin.innerHTML =
-        '<span class="lbl">🔒 管理者ログイン (?admin=close)</span>' +
+        '<span class="lbl">ADMIN 管理者ログイン (?admin=close)</span>' +
         '<label class="st">パスワード <input type="password" id="kt-adm-pw" autocomplete="current-password"></label>' +
         '<button class="gold" id="kt-adm-login">認証</button>' +
         '<span class="st" id="kt-adm-msg"></span>';
@@ -155,8 +155,8 @@
       '<span class="st" id="kt-adm-st"></span>' +
       '<label class="st">終了日時 <input type="datetime-local" id="kt-adm-dt"></label>' +
       '<button class="gold" id="kt-adm-save">日時を保存</button>' +
-      '<button id="kt-adm-promo">🎬 プロモ閉鎖</button>' +
-      '<button class="crimson" id="kt-adm-close-now">🔴 即時閉鎖</button>' +
+      '<button id="kt-adm-promo">PROMO 閉鎖</button>' +
+      '<button class="crimson" id="kt-adm-close-now">CLOSE 即時閉鎖</button>' +
       '<button id="kt-adm-back">カウントダウンに戻す</button>' +
       '<button id="kt-adm-reset">設定を初期化</button>' +
       '<button id="kt-adm-logout">ログアウト</button>';
@@ -305,7 +305,7 @@
       'リリース後は App Store 公式ページからすぐにダウンロードいただけます。</p>' +
       '<div class="grid">' + APPS.map(appCard).join("") + '</div>' +
       '<a class="kt-portal" href="' + esc(CONFIG.PORTAL_URL) + '" target="_blank" rel="noopener">' +
-        '<span class="pi">📊</span><span><span class="pt">APEX INSIGHT（全ジャンル総合情報ポータル）はこちら</span>' +
+        '<span class="pi">APEX</span><span><span class="pt">APEX INSIGHT（全ジャンル総合情報ポータル）はこちら</span>' +
         '<span class="ps">AIデータ分析ツール・お得情報・人気サービスを一元集約</span></span></a>' +
       '<div class="foot">KAIRI TERMINAL SERIES — サポートは各アプリのサポートページより承ります。</div>';
 
@@ -328,7 +328,7 @@
     var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
     var m = Math.floor((s % 3600) / 60), sec = s % 60;
     bar.querySelector("#kt-mig-count").innerHTML =
-      "🚀 公式iOSアプリ版 近日公開（現在 App Store 審査中）— 公開準備まであと " +
+      "公式iOSアプリ版 近日公開（現在 App Store 審査中）— 公開準備まであと " +
       "<b>" + d + "</b>日 <b>" + h + "</b>時間 <b>" + m + "</b>分 <b>" + sec + "</b>秒";
   }
 

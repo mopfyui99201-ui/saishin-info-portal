@@ -106,13 +106,22 @@
     var summaries = svcKeys.map(function (k) {
       var s = state.services[k], st = stats(k);
       var active = state.filter === k ? " active" : "";
+      var mc = "";
+      if (s.merit && s.merit.length) {
+        mc += '<div class="rv-mc"><span class="rv-mc-tag merit">MERIT</span>' +
+          s.merit.slice(0, 2).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>";
+      }
+      if (s.caution && s.caution.length) {
+        mc += '<div class="rv-mc"><span class="rv-mc-tag caution">CAUTION</span>' +
+          s.caution.slice(0, 2).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>";
+      }
       return '<div class="rv-sum' + active + '" data-goto="' + k + '">' +
         '<div class="rv-sum-name">' + esc(s.name) + '</div>' +
         '<div class="rv-sum-cat">' + esc(s.cat || "") + "</div>" +
         '<div class="rv-sum-score"><span class="rv-avg">' + (st.count ? st.avg.toFixed(1) : "—") + "</span>" +
         starsHtml(st.count ? Math.round(st.avg) : 0) + "</div>" +
         '<div class="rv-sum-count">' + st.count + "件の口コミ</div>" +
-        distributionBar(st.dist, st.count) + "</div>";
+        distributionBar(st.dist, st.count) + mc + "</div>";
     }).join("");
 
     /* 一覧 */
@@ -143,7 +152,9 @@
       '<div class="rv-form-msg" id="rvf-msg"></div>' +
       '<button class="rv-submit" id="rvf-submit">口コミを投稿する</button>' +
       '<p class="rv-form-note">※ 投稿はこのブラウザに保存され、即時反映されます。URLを含む投稿や不適切な内容は自動的にブロックされます。</p>' +
-      "</div>";
+      "</div>" +
+      '<p class="rv-disclaimer">' + esc((state.data && state.data.disclaimer) ||
+        "※Web上の利用者の評判・公式サービス仕様をもとに独自集計・要約した参考レビューです。") + "</p>";
 
     /* イベント */
     mount.querySelectorAll(".rv-tab").forEach(function (b) {

@@ -102,6 +102,16 @@
       var partner = app.partnerCta
         ? '<a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL(\'ads\');}">' + esc(app.partnerCta) + ' ▸</a>'
         : "";
+      /* 公開前導線：公式SNSフォローでリリース通知 + Webコラムで今すぐ体験 */
+      var notify = "";
+      if (!r.live && (app.snsX || app.snsIg)) {
+        notify = '<div class="notify-box">' +
+          '<span class="notify-title">App Store 公開を見逃さない</span>' +
+          (app.snsX ? '<a class="notify-btn x" href="' + esc(app.snsX) + '" target="_blank" rel="noopener">X ' + esc(app.snsLabel || "") + ' をフォロー</a>' : "") +
+          (app.snsIg ? '<a class="notify-btn ig" href="' + esc(app.snsIg) + '" target="_blank" rel="noopener">Instagram で公開速報</a>' : "") +
+          (app.article ? '<a class="notify-btn web" href="' + esc(app.article) + '">まずはWebコラムで分析を体験 →</a>' : "") +
+          "</div>";
+      }
       var anchorId = app.anchor ? ' id="' + esc(app.anchor) + '"' : "";
       return '<div class="apex-card"' + anchorId + ' data-app-card="' + esc(app.id) + '">' +
         '<div class="shine"></div>' +
@@ -113,7 +123,7 @@
         "<ul class=\"feat\">" + feats + "</ul>" +
         '<p class="price">' + esc(app.pricing) + "</p>" +
         '<p class="plan">' + esc(app.plan) + "</p>" +
-        dl + sup + partner + "</div>";
+        dl + sup + notify + partner + "</div>";
     }).join("");
   }
 

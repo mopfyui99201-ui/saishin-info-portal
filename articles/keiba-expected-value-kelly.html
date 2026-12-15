@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競馬 期待値計算とケリー基準による資金配分の実践法 | APEX INSIGHT</title>
+<meta name="description" content="競馬で長期的に資金を増やすには期待値に基づく資金配分が不可欠です。期待値の計算方法からケリー基準、5大ファクター分析との組み合わせまで解説します。">
+<link rel="canonical" href="https://mopfyui99201-ui.github.io/saishin-info-portal/articles/keiba-expected-value-kelly.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="競馬 期待値計算とケリー基準による資金配分の実践法">
+<meta property="og:description" content="競馬で長期的に資金を増やすには期待値に基づく資金配分が不可欠です。期待値の計算方法からケリー基準、5大ファクター分析との組み合わせまで解説します。">
+<meta property="og:url" content="https://mopfyui99201-ui.github.io/saishin-info-portal/articles/keiba-expected-value-kelly.html">
+<meta property="og:site_name" content="APEX INSIGHT">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"競馬 期待値計算とケリー基準による資金配分の実践法","description":"競馬で長期的に資金を増やすには期待値に基づく資金配分が不可欠です。期待値の計算方法からケリー基準、5大ファクター分析との組み合わせまで解説します。","inLanguage":"ja","author":{"@type":"Organization","name":"APEX INSIGHT"},"publisher":{"@type":"Organization","name":"APEX INSIGHT","url":"https://mopfyui99201-ui.github.io/saishin-info-portal/"},"mainEntityOfPage":"https://mopfyui99201-ui.github.io/saishin-info-portal/articles/keiba-expected-value-kelly.html","keywords":"競馬 期待値, ケリー基準, 資金配分, 5大ファクター, 馬券 回収率, 競馬 データ分析"}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0e13;color:#e8e2d0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.9}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+a{color:#d4af37;text-decoration:none}
+a:hover{text-decoration:underline}
+.crumb{font-size:.78rem;color:#8a93a3;margin-bottom:18px}
+h1{font-size:1.5rem;color:#f5e9c9;border-bottom:1px solid rgba(212,175,55,.4);padding-bottom:14px;margin-bottom:8px}
+.meta{font-size:.75rem;color:#8a93a3;margin-bottom:28px}
+h2{font-size:1.08rem;color:#d4af37;margin:34px 0 12px;padding-left:12px;border-left:3px solid #d4af37}
+h3{font-size:.95rem;color:#e8e2d0;margin:22px 0 8px}
+p{margin-bottom:14px;font-size:.92rem}
+ul,ol{margin:0 0 14px 22px;font-size:.92rem}
+li{margin-bottom:6px}
+.note{background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.3);border-radius:8px;padding:14px 16px;font-size:.82rem;color:#cbbd97;margin:26px 0}
+.cta{display:inline-block;margin-top:10px;padding:10px 18px;border:1px solid #d4af37;border-radius:8px;color:#f0d68a;font-size:.85rem;font-weight:700}
+.cta:hover{background:rgba(212,175,55,.12);text-decoration:none}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid #2a2f3a;font-size:.72rem;color:#6b7280}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="../index.html">APEX INSIGHT</a> &gt; 実践分析コラム &gt; 競馬 期待値計算とケリー基準による資金配分の実践法</div>
+<h1>競馬 期待値計算とケリー基準による資金配分の実践法</h1>
+<div class="meta">APEX INSIGHT 編集部 ｜ データに基づく実践解説</div>
+
+<p>競馬は控除率が高く、適当に買い続ければ長期的に資金は減少します。逆に言えば、期待値がプラスの馬券だけを選び、適切な資金配分を行えば、数学的に優位な投資対象になり得ます。本記事では期待値の計算からケリー基準による配分までを解説します。</p>
+<h2>期待値の計算方法</h2>
+<p>期待値は「予想勝率 × 払戻金 − 1」で求められます。例えば自分の分析で勝率15%と予測した馬が単勝10倍なら、期待値は 0.15×10−1＝+0.5、つまり1円賭けて平均1.5円戻る計算です。</p>
+<p>重要なのは「オッズ（市場の評価）」と「自身の勝率予測（独自分析）」を分けて考えることです。市場が過小評価している（＝オッズが実力に対して高い）馬券を見つけることが、期待値プラスの源泉になります。</p>
+<h2>ケリー基準による資金配分</h2>
+<p>期待値がプラスでも、資金を全額賭けるのは危険です。ケリー基準を使うと「資金の何%を賭けるべきか」を数学的に算出できます。</p>
+<p>ケリー数 f* = (bp − q) / b （b=オッズ−1、p=勝率、q=1−p）で、例えば勝率20%・オッズ8倍なら f*≈0.114、つまり資金の約11%が理論上の最適投資比率です。実運用では分散を抑えるため、フラクショナルケリー（0.25〜0.5倍）で運用するのが一般的です。</p>
+<h2>5大ファクター分析</h2>
+<p>勝率予測の精度を上げるには、馬場状態・枠と脚質の相性・血統（距離適性）・騎手の実績・近走ラップタイムの5大ファクターを定量化します。これらをスコア化して総合評価に落とし込むと、主観に頼らない再現性のある予想が可能になります。</p>
+<p>EQUUS AI のような分析ツールはこの5大ファクターをAIが自動評価し、券種別の最適資金配分シミュレーションまで一括で行います。期待値の高い組み合わせを機械的に抽出できるため、感情的な買い目を排除できます。</p>
+<h2>実践のポイント</h2>
+<ul>
+<li>1レースの投資額は資金の1〜3%に抑える（大穴狙いでも分散管理）</li>
+<li>複数券種を組み合わせて期待値の合計を最大化する</li>
+<li>的中後の資金増加で投資比率が膨らみすぎないよう定期的に見直す</li>
+<li>回収率ではなく「期待値×投資効率」で買い目を評価する</li>
+</ul>
+<h2>まとめ</h2>
+<p>競馬で長く勝ち続けるには「期待値プラスの馬券だけを買う」「ケリー基準で資金を配分する」「データで予測精度を上げる」の3点が不可欠です。感覚的な予想から卒業し、数理的な優位性を積み上げることが複利の力を味方につける近道です。</p>
+
+
+<h2>券種別の期待値比較</h2>
+<p>同じレースでも券種によって期待値は大きく異なります。単勝・複勝は的中率が高い一方で払戻が低く、三連単・三連複は的中率が低い代わりに高配当が期待できます。ケリー基準を券種ごとに適用すると、「単勝に厚く、三連単に少し」という配分が数学的に導かれるケースが多くあります。</p>
+<p>実践では、まず各券種の的中確率を独自予測で算出し、オッズと掛け合わせて期待値を計算します。その後ケリー数を求め、フラクショナルケリー（0.25〜0.5倍）で現実的な投資比率に落とし込みます。券種をまたいだ期待値の合計が最大になる組み合わせを選ぶのが、プロの資金配分の基本です。</p>
+<h2>5大ファクターの定量化手法</h2>
+<p>馬場状態は「良・稍重・重・不良」の4段階で、速い馬場では先行馬が有利、重馬場では差し・追込馬が浮上しやすいという傾向があります。枠と脚質の相性では、東京・京都のような直線の長いコースでは外枠の差し馬が有利になりやすいなど、コース特性との掛け合わせが重要です。</p>
+<p>血統面では、父系の距離適性と母父のダート/芝適性を確認します。近走ラップタイムは、上がり3ハロンのタイムをコース基準値と比較することで、その馬の瞬発力が相対的に高いかを数値化できます。騎手については、当該コース・距離での騎乗経験と勝率を重視します。</p>
+<h2>回収率の現実と期待値の関係</h2>
+<p>JRAの控除率は約20%（複勝を除く）であり、全買い目の平均回収率は理論上80%です。つまり「適当に買えば20%ずつ資金が減る」構造になっています。期待値プラスの馬券だけを選ぶことで、この控除率を上回る優位性を確保する必要があります。</p>
+<p>多くのファンが陥るのは「回収率」だけを見ることです。ある馬券が的中して高配当が出ても、それが期待値マイナスの買い目なら長期的には損失になります。逆に期待値プラスの馬券は、短期的に外れても長期ではプラスに転じます。数十レース単位のデータで検証し、自分の予測モデルの実力を冷静に評価する姿勢が不可欠です。</p>
+<h2>資金曲線の管理</h2>
+<p>ケリー基準で配分していても、連敗は必ず起こります。1レースの投資額を資金の1〜3%に抑え、最大ドローダウンを想定しておくことが鉄則です。例えば資金100万円で1レース2%なら1回の投資は2万円。5連敗しても資金は約90%残り、そこから複利で回復できます。</p>
+<p>投資額を徐々に増やす「ピラミッティング」や、的中後に一部を取り分ける「利益確定ルール」を設けることで、資金曲線の変動を滑らかにできます。データに基づく投資は一攫千金ではなく、複利の力でじわじわと資産を増やすゲームです。</p>
+<h2>まとめ</h2>
+<p>競馬で長く勝ち続けるには「期待値プラスの馬券だけを買う」「ケリー基準で資金を配分する」「5大ファクターを定量化して予測精度を上げる」の3点が不可欠です。感覚的な予想から卒業し、数理的な優位性を積み上げることが、複利の力を味方につける近道です。</p>
+
+<div class="note">本記事は一般的な分析手法の解説であり、投資・ギャンブル等の成果を保証するものではありません。最終的な判断はご自身の責任で行ってください。</div>
+<p><a class="cta" href="../index.html#panel-columns">← コラム一覧へ戻る</a></p>
+<footer>APEX INSIGHT — データと戦略が交差する次世代インテリジェンス拠点<br>© APEX INSIGHT. All rights reserved.</footer>
+</div>
+</body>
+</html>

@@ -348,9 +348,37 @@
   };
   var CAT_ORDER = ["finance", "net", "it", "ent", "biz"];
 
-  /* カテゴリ文字列＋タイトル等から6大カテゴリIDを推定 */
+  /* ---- 世界観ホワイトリスト：掲載許可ジャンル外・無関係案件の除外フィルタ ----
+   * APEX INSIGHT は「金融・FX・証券・暗号資産」「スポーツ配信・エンタメ・VOD」
+   * 「PC・通信・ネット回線・データ分析ツール」を軸とする分析メディア。
+   * アダルト・チャットレディ・生活インフラ・車/不動産・美容医療・求人副業等の
+   * 無関係案件は自動取り込み分も含めて一切掲載しない。 */
+  var AD_DENY_RE = /(アダルト|adult|18禁|r-?18|チャットレディ|ライブチャット|チャット|マダム|ギャル|出会い|いちゃいちゃ|風俗|オナクラ|オナホ|アダルトグッズ|ガス|プロパン|都市ガス|電気代|電力会社|水道|下水道|介護保険|葬儀|墓|終活|カーリース|車リース|新車|中古車|買取|査定|車検|自動車|バイク|不動産|賃貸|売買|マンション|戸建|土地|空室|リフォーム|外壁|塗装|ダイエット|美容|脱毛|クリニック|医療|病院|サプリ|育毛|\baga\b|婚活|マッチング|恋活|転職|求人|在宅|副業|高収入|占い|悩み相談|ペット|宿泊|ホテル|旅館|グルメ|レストラン|旅行|ダイエット|健康食品|エステ|ネイル|リラクゼーション|整体|接骨院|歯科|矯正|コンタクト|メガネ|保険相談|ガス屋|ガス会社|プロパンガス)/i;
+
+  /* bizカテゴリでも金融・決済・ポイント系の語を含むものだけ掲載許可 */
+  var BIZ_ALLOW_RE = /(決済|プリペイド|pay|ペイ|ポイント|ポイ活|ポイ活|保険|ローン|カード|投資|資産|nisa|ideco|証券|fx|為替|暗号資産|仮想通貨|株|貯金|節約|ふるさと|税|確定申告)/i;
+
+  /* 掲載可否判定：テキストが拒否ジャンルに該当しないこと */
+  function allowedAdText(text) {
+    return !AD_DENY_RE.test(String(text || ""));
+  }
+  /* カテゴリ込みの最終判定（bizは金融・決済系のみ許可） */
+  function allowedAd(ad) {
+    var cat = ad && ad.category ? String(ad.category) : "";
+    var big = bigCategoryOf(cat, (ad && (ad.title || ad.name || "")) + " " + (ad && ad.catch ? ad.catch : ""));
+    if (big === "biz") {
+      var t = [cat, ad.title, ad.name, ad.catch, ad.feature, ad.freebie].join(" ");
+      if (!BIZ_ALLOW_RE.test(t)) return false;
+    }
+    var allText = [cat, ad.title, ad.name, ad.catch, ad.feature, ad.freebie, ad.display].join(" ");
+    return allowedAdText(allText);
+  }
+
+  /* カテゴリ文字列＋タイトル等から6大カテゴリIDを推定
+   * ※カテゴリ名自体はキーワード集計に含めない（旧カテゴリ名の語が
+   *   誤って金融等へ引っ張るのを防ぐ）。ヒット無し時のみ旧カテゴリ対応表を使う */
   function bigCategoryOf(cat, text) {
-    var t = ((cat || "") + " " + (text || "")).toLowerCase();
+    var t = String(text || "").toLowerCase();
     var best = "", bestN = 0;
     CAT_ORDER.forEach(function (id) {
       var n = 0;
@@ -476,7 +504,9 @@
   function catalogAds() {
     var seed = window.ALL_GENRE_ADS || [];
     var ing = window.AFFILIATE_INGESTED || [];
-    var all = seed.concat(ing).filter(function (a) { return a && (a.url || a.tag); });
+    var all = seed.concat(ing).filter(function (a) {
+      return a && (a.url || a.tag) && allowedAd(a);
+    });
     return dedupe(all);
   }
 
@@ -647,7 +677,8 @@
   window.APEX_AD_UI = {
     esc: esc, favicon: favicon, brand: brandHtml, cta: ctaHtml, dedupe: dedupe,
     cleanTitle: cleanTitle, brandKey: brandKey, bigCategoryOf: bigCategoryOf,
-    displayName: displayName, bigCats: BIG_CATS, bigLabel: BIG_LABEL
+    displayName: displayName, bigCats: BIG_CATS, bigLabel: BIG_LABEL,
+    allowedAd: allowedAd, allowedAdText: allowedAdText
   };
 
   function boot() { render(); renderCatalog(); }

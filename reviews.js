@@ -111,6 +111,7 @@
     return state.reviews.filter(function (r) {
       var s = state.services[r.service] || {};
       if (state.svc && r.service !== state.svc) return false;
+      if (!state.services[r.service]) return false;
       var info = svcInfo(r.service);
       if (state.cat !== "all" && info.cat !== state.cat) return false;
       if (q) {
@@ -322,7 +323,19 @@
     parseHash();
     fetchRemote().then(function (data) {
       state.data = data || { services: {}, reviews: [] };
-      state.services = state.data.services || {};
+      /* 掲載ジャンル外（アダルト/生活インフラ/車・不動産/求人副業等）の
+         サービス口コミは非表示にする（affiliate-config.js の allowedAd と連動） */
+      var rawSvcs = state.data.services || {};
+      state.services = {};
+      Object.keys(rawSvcs).forEach(function (k) {
+        var s = rawSvcs[k] || {};
+        var name = s.name || k;
+        var cat = s.cat || "";
+        var ok = UI.allowedAd
+          ? UI.allowedAd({ category: cat, title: name, name: name, catch: "" })
+          : true;
+        if (ok) state.services[k] = s;
+      });
       mergeLocal();
       render();
       decorateCards();

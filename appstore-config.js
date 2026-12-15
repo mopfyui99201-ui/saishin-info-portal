@@ -123,6 +123,10 @@ window.KAIRI_APPS = [
     plan: "VIP 月額480円 / 年額3,980円",
     support: "support.html#kairos-fx",
     privacy: "privacy.html",
+        snsX: "https://x.com/kairos_fx_lab",
+    snsIg: "https://www.instagram.com/boduoxiuzao/",
+    snsLabel: "@kairos_fx_lab",
+    article: "articles/fx-risk-reward-calculation.html",
     partnerId: "dmm_fx",
     partnerCta: "公開までのおすすめ：DMM FXで取引環境を準備"
   },
@@ -142,6 +146,10 @@ window.KAIRI_APPS = [
     plan: "VIP 月額980円 / 年額7,890円",
     support: "support.html#equus-ai",
     privacy: "privacy.html",
+        snsX: "https://x.com/equus_ai_keiba",
+    snsIg: "https://www.instagram.com/equus_ai_keiba/",
+    snsLabel: "@equus_ai_keiba",
+    article: "articles/keiba-expected-value-kelly.html",
     partnerId: "matsui_nisa",
     partnerCta: "公開までのおすすめ：資産運用・投資基礎を無料でチェック"
   },
@@ -161,6 +169,10 @@ window.KAIRI_APPS = [
     plan: "VIP 月額1,280円 / 年額9,800円",
     support: "support.html#striker-terminal",
     privacy: "privacy.html",
+        snsX: "https://x.com/striker_toto_ai",
+    snsIg: "https://www.instagram.com/striker_toto_ai/",
+    snsLabel: "@striker_toto_ai",
+    article: "articles/toto-multi-optimization.html",
     partnerId: "skyperfectv",
     partnerCta: "公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦"
   },
@@ -180,6 +192,10 @@ window.KAIRI_APPS = [
     plan: "広告非表示オプション 480円",
     support: "support.html#crown-counter",
     privacy: "privacy.html",
+        snsX: "https://x.com/crown_slot30",
+    snsIg: "https://www.instagram.com/crown_slot30/",
+    snsLabel: "@crown_slot30",
+    article: "articles/30phi-okisuro-setting-guide.html",
     partnerId: "rakuten_music",
     partnerCta: "公開までのおすすめ：楽天ミュージック60日間無料キャンペーン"
   }

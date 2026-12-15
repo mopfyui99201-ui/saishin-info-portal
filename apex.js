@@ -83,25 +83,37 @@
       /* appstore-config.js の appleId から自動生成（公開中＝直リンク / 審査中＝fallbackUrl） */
       var r = window.resolveAppStore
         ? window.resolveAppStore(app.id)
-        : { href: "", live: false, label: "App Store 審査中（近日公開）" };
+        : { href: "", live: false, label: "App Store 近日公開（現在審査中）" };
       var feats = (app.features || []).map(function (f) {
         return "<li>" + esc(f) + "</li>";
       }).join("");
+      var badge = r.live
+        ? '<span class="cs-badge live">App Store 公開中</span>'
+        : '<span class="cs-badge">App Store 近日公開（Coming Soon）</span>';
+      var preview = app.previewLabel
+        ? '<div class="preview-chip">' + esc(app.previewLabel) + '</div>'
+        : "";
       var dl = r.live
         ? '<a class="dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-' + esc(app.id) + '">' + esc(r.label) + '</a>'
-        : '<a class="dl off" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-' + esc(app.id) + '">' + esc(r.label) + '</a>';
+        : '<a class="dl off" href="' + esc(r.href) + '" data-track="app-' + esc(app.id) + '">' + esc(r.label) + '</a>';
       var sup = app.support
-        ? '<a class="sup" href="' + esc(app.support) + '" target="_blank" rel="noopener">サポートページ</a>'
+        ? '<a class="sup" href="' + esc(app.support) + '">サポート・FAQ ／ ブックマーク案内</a>'
+        : '<a class="sup" href="support.html">サポート・FAQ</a>';
+      var partner = app.partnerCta
+        ? '<a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL(\'ads\');}">' + esc(app.partnerCta) + ' ▸</a>'
         : "";
-      return '<div class="apex-card">' +
+      var anchorId = app.anchor ? ' id="' + esc(app.anchor) + '"' : "";
+      return '<div class="apex-card"' + anchorId + ' data-app-card="' + esc(app.id) + '">' +
         '<div class="shine"></div>' +
+        badge +
         '<img class="icon" src="' + esc(app.icon) + '" alt="' + esc(app.name) + ' アイコン" loading="lazy">' +
         "<h3>" + esc(app.name) + "</h3>" +
         '<p class="tag">' + esc(app.tagline) + "</p>" +
+        preview +
         "<ul class=\"feat\">" + feats + "</ul>" +
         '<p class="price">' + esc(app.pricing) + "</p>" +
         '<p class="plan">' + esc(app.plan) + "</p>" +
-        dl + sup + "</div>";
+        dl + sup + partner + "</div>";
     }).join("");
   }
 
@@ -123,7 +135,7 @@
     var action = r.live
       ? '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeでダウンロード（無料 / 公開中）</a>'
       : '<div class="cp-status"><span class="cp-dot"></span><b>' +
-          esc(p.statusLabel || "App Store 審査中") + '</b><span class="cp-note">' +
+          esc(p.statusLabel || "iOSアプリ版 近日公開（現在 App Store 審査中）") + '</b><span class="cp-note">' +
           esc(p.statusNote || "近日公開") + "</span></div>";
     mount.innerHTML =
       '<div class="cp-card">' +
@@ -148,8 +160,12 @@
     for (var i = 0; i < links.length; i++) {
       var r = window.resolveAppStore(links[i].getAttribute("data-app"));
       links[i].setAttribute("href", r.href);
-      links[i].setAttribute("target", "_blank");
-      links[i].setAttribute("rel", "noopener");
+      if (r.live) {
+        links[i].setAttribute("target", "_blank");
+        links[i].setAttribute("rel", "noopener");
+      } else {
+        links[i].removeAttribute("target");
+      }
     }
   }
 

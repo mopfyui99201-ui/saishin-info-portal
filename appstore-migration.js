@@ -216,10 +216,10 @@
     finale.innerHTML =
       '<div class="fg-in">' +
         '<img class="fg-logo" src="' + esc(CONFIG.ICON_BASE + "hg-kairi-logo.jpg") + '" alt="Hg kairi">' +
-        '<h1>ご愛顧ありがとうございました</h1>' +
-        '<p class="fmsg">これまで KAIRI TERMINAL SERIES Web版をご利用いただき、誠にありがとうございました。<br>' +
-        'Web版の提供はまもなく終了し、本サービスは公式 iOS アプリ（App Store）へ完全移行いたします。</p>' +
-        '<div class="fcount">あと <b id="kt-fg-sec">' + CONFIG.PROMO_SECONDS + '</b> 秒で Web 版を終了し、公式 iOS アプリへ完全移行します</div>' +
+        '<h1>公式 iOS アプリ版へ進化中</h1>' +
+        '<p class="fmsg">Web版からさらに進化し、まもなく App Store で公式 iOS アプリを公開いたします（現在 App Store 審査中）。<br>' +
+        'ブックマークして公開をお待ちください。</p>' +
+        '<div class="fcount">あと <b id="kt-fg-sec">' + CONFIG.PROMO_SECONDS + '</b> 秒で公式 iOS アプリ特設案内へ切り替わります</div>' +
         '<div class="fbar"><i id="kt-fg-bar"></i></div>' +
         '<div class="grid">' + APPS.map(appCard).join("") + '</div>' +
       '</div>';
@@ -300,9 +300,9 @@
     landing.id = "kt-mig-landing";
     landing.innerHTML =
       '<img class="logo" src="' + esc(CONFIG.ICON_BASE + "hg-kairi-logo.jpg") + '" alt="Hg kairi">' +
-      '<h1>本サービスはApp Store公式iOSアプリへ完全移行しました</h1>' +
-      '<p class="lead">Web版の無料ツールは提供を終了しました。' +
-      '以下の公式iOSアプリ（App Store）からご利用ください。</p>' +
+      '<h1>KAIRI TERMINAL SERIES — iOSアプリ版 近日公開</h1>' +
+      '<p class="lead">Web版から進化した公式 iOS アプリ（現在 App Store 審査中）のラインナップです。' +
+      'リリース後は App Store 公式ページからすぐにダウンロードいただけます。</p>' +
       '<div class="grid">' + APPS.map(appCard).join("") + '</div>' +
       '<a class="kt-portal" href="' + esc(CONFIG.PORTAL_URL) + '" target="_blank" rel="noopener">' +
         '<span class="pi">📊</span><span><span class="pt">APEX INSIGHT（全ジャンル総合情報ポータル）はこちら</span>' +
@@ -328,7 +328,7 @@
     var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
     var m = Math.floor((s % 3600) / 60), sec = s % 60;
     bar.querySelector("#kt-mig-count").innerHTML =
-      "🎉 公式iOSアプリ版（App Store）リリース準備中！Web版終了まであと " +
+      "🚀 公式iOSアプリ版 近日公開（現在 App Store 審査中）— 公開準備まであと " +
       "<b>" + d + "</b>日 <b>" + h + "</b>時間 <b>" + m + "</b>分 <b>" + sec + "</b>秒";
   }
 

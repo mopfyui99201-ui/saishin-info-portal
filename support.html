@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サポート・FAQ・お問い合わせ | APEX INSIGHT 公式ポータル</title>
+<meta name="description" content="KAIROS FX・EQUUS AI・STRIKER TERMINAL・CROWN COUNTER・舞台裏のフルレバ芸人 公式サポート、よくある質問（FAQ）、お問い合わせ窓口">
+<link rel="icon" href="https://mopfyui99201-ui.github.io/saishin-info-portal/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" href="https://mopfyui99201-ui.github.io/saishin-info-portal/favicon.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="https://mopfyui99201-ui.github.io/saishin-info-portal/apple-touch-icon.png?v=5">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: #030508; color: #e8e4d8;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.85;
+  }
+  #cityscape { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; position: relative; z-index: 1; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-bottom: 16px; border-bottom: 1px solid rgba(212,175,55,.25); margin-bottom: 28px;
+  }
+  .brand { font-family: Georgia, serif; font-size: .95rem; letter-spacing: .2em; color: #f0d68a; text-decoration: none; }
+  .navlinks { display: flex; gap: 14px; flex-wrap: wrap; }
+  .navlinks a { color: #cbbd97; text-decoration: none; font-size: .8rem; border: 1px solid rgba(212,175,55,.28); padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,.03); }
+  .navlinks a:hover { border-color: #d4af37; color: #f0d68a; }
+  header { text-align: center; margin-bottom: 28px; }
+  h1 { font-family: Georgia, "Hiragino Mincho ProN", serif; font-size: clamp(1.5rem, 3.8vw, 2.2rem); letter-spacing: .12em; color: #f2e7c8; margin: 0 0 8px; }
+  .sub { color: #9aa3b2; font-size: .84rem; }
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .card {
+    background: linear-gradient(165deg, rgba(5,9,18,.92), rgba(8,12,22,.88));
+    border: 1px solid rgba(212,175,55,.32); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 16px;
+    box-shadow: 0 14px 36px rgba(0,0,0,.5);
+  }
+  .app-card {
+    background: linear-gradient(165deg, rgba(5,9,18,.92), rgba(8,12,22,.88));
+    border: 1px solid rgba(212,175,55,.32); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .app-head { display: flex; align-items: center; gap: 12px; }
+  .app-head img { width: 48px; height: 48px; border-radius: 12px; border: 1px solid rgba(212,175,55,.5); }
+  .app-head h3 { margin: 0; font-family: Georgia, serif; font-size: 1rem; color: #f2e7c8; }
+  .app-head span { font-size: .72rem; color: #d4af37; }
+  .app-card p { font-size: .8rem; color: #c4beae; margin: 0; }
+  .app-card a.btn {
+    margin-top: auto; display: inline-block; text-align: center; text-decoration: none;
+    padding: 8px 12px; border-radius: 8px; font-size: .76rem; font-weight: 700;
+    color: #1a1607; background: linear-gradient(180deg, #f0d68a, #c9a233);
+  }
+  h2 {
+    font-size: .96rem; color: #e7cd82; letter-spacing: .06em;
+    border-left: 3px solid #d4af37; padding-left: 10px; margin: 0 0 14px;
+  }
+  details { border-top: 1px solid rgba(212,175,55,.22); padding: 12px 0; }
+  details:first-of-type { border-top: none; padding-top: 4px; }
+  summary { font-size: .88rem; color: #f0d68a; font-weight: 700; cursor: pointer; }
+  details p { font-size: .84rem; color: #cfc9b8; margin: 8px 0 2px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .cbox {
+    border: 1px solid rgba(212,175,55,.35); border-radius: 12px; padding: 14px 16px;
+    background: rgba(255,255,255,.03);
+  }
+  .cbox b { display: block; color: #f0d68a; font-size: .84rem; margin-bottom: 4px; }
+  .cbox a { color: #e7cd82; word-break: break-all; font-size: .82rem; }
+  footer { text-align: center; margin-top: 34px; font-size: .76rem; color: #7c8595; }
+  footer a { color: #d4af37; text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+<canvas id="cityscape" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html">APEX INSIGHT</a>
+    <nav class="navlinks">
+      <a href="index.html">ポータルトップ</a>
+      <a href="support.html">サポート・FAQ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+
+  <header>
+    <h1>公式サポート &amp; FAQ</h1>
+    <div class="sub">APEX INSIGHT シリーズ全アプリ共通サポート窓口（iOS / iPadOS）</div>
+  </header>
+
+  <div class="app-grid">
+    <div class="app-card" id="kairos-fx">
+      <div class="app-head">
+        <img src="assets/series/kairos.png" alt="KAIROS FX">
+        <div><h3>KAIROS FX</h3><span>iOS App Store 審査中（近日公開）</span></div>
+      </div>
+      <p>30+通貨ペア分析・9時間軸チャート・損益シミュレーター。表示レートは参考値となり、実取引は各FX会社画面で行ってください。</p>
+      <a class="btn" href="index.html#kairos-fx">アプリ詳細を見る</a>
+    </div>
+    <div class="app-card" id="equus-ai">
+      <div class="app-head">
+        <img src="assets/series/equus.png" alt="EQUUS AI">
+        <div><h3>EQUUS AI</h3><span>iOS App Store 審査中（近日公開）</span></div>
+      </div>
+      <p>競馬5大ファクター分析＆ケリー基準資金配分シミュレーター。端末内JSONバックアップによるデータ引き継ぎに対応。</p>
+      <a class="btn" href="index.html#equus-ai">アプリ詳細を見る</a>
+    </div>
+    <div class="app-card" id="striker-terminal">
+      <div class="app-head">
+        <img src="assets/series/striker.png" alt="STRIKER TERMINAL">
+        <div><h3>STRIKER TERMINAL</h3><span>iOS App Store 審査中（近日公開）</span></div>
+      </div>
+      <p>toto / mini toto / totoGOAL の勝敗確率＆マルチ買い最適化アプリ。チーム戦績反映と予算内最適構成を支援します。</p>
+      <a class="btn" href="index.html#striker-terminal">アプリ詳細を見る</a>
+    </div>
+    <div class="app-card" id="crown-counter">
+      <div class="app-head">
+        <img src="assets/series/crown.png" alt="CROWN COUNTER">
+        <div><h3>CROWN COUNTER</h3><span>iOS App Store 審査中（近日公開）</span></div>
+      </div>
+      <p>30φ沖スロ特化の設定判別＆小役・差枚数リアルタイムカウンター。日別・月別稼働履歴を端末内に自動保存します。</p>
+      <a class="btn" href="index.html#crown-counter">アプリ詳細を見る</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>よくあるご質問（FAQ）</h2>
+    <details>
+      <summary>Q. iOSアプリはいつダウンロードできますか？</summary>
+      <p>現在すべての公式 iOS アプリは App Store 審査中（近日公開）です。審査完了次第、ポータルトップの各カードおよび「App Storeでダウンロード」ボタンが自動で公開リンクへ切り替わります。</p>
+    </details>
+    <details>
+      <summary>Q. 有料プラン（VIP / 広告非表示）購入後の復元方法を教えてください</summary>
+      <p>機種変更や再インストール後は、アプリ内の設定または購入画面にある「購入を復元（Restore Purchases）」ボタンをタップしてください。同じ Apple ID で購入済みの権利が復元されます。</p>
+    </details>
+    <details>
+      <summary>Q. サブスクリプションの解約・管理はどこから行えますか？</summary>
+      <p>iPhone / iPad の「設定」アプリ → 最上部の「Apple ID（お名前）」→「サブスクリプション」から、更新日の確認や解約手続きをいつでも行えます。</p>
+    </details>
+    <details>
+      <summary>Q. 保存した収支・分析データを新しい端末に移行できますか？</summary>
+      <p>各アプリ内のバックアップ／エクスポート機能（JSON / CSV 書き出し）からファイルを保存し、新しい端末でインポートしてください。プライバシー保護のためデータはサーバーに保存されません。</p>
+    </details>
+    <details>
+      <summary>Q. 通知が届かない／チャートや数値が更新されません</summary>
+      <p>iOS の「設定」→ 対象アプリ →「通知」が許可されているか、およびインターネット接続状況をご確認ください。参考データフィードがメンテナンス中の場合は時間をおいて再読み込みをお試しください。</p>
+    </details>
+    <details>
+      <summary>Q. 推奨動作環境は？</summary>
+      <p>iOS 16.0 以降を搭載した iPhone、または iPadOS 16.0 以降を搭載した iPad を推奨しています。</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>お問い合わせ窓口</h2>
+    <p style="font-size:.84rem;color:#cfc9b8;margin-top:0;">不具合のご報告、操作方法のご質問、App Store 審査に関する確認は以下の窓口にて受け付けております。通常 2〜3 営業日以内に回答いたします。</p>
+    <div class="contact-grid">
+      <div class="cbox">
+        <b>メールサポート</b>
+        <a href="mailto:mipotiver_90868@icloud.com">mipotiver_90868@icloud.com</a>
+      </div>
+      <div class="cbox">
+        <b>GitHub サポート窓口（Issues）</b>
+        <a href="https://github.com/mopfyui99201-ui/saishin-info-portal/issues" target="_blank" rel="noopener">saishin-info-portal / Issues</a>
+      </div>
+      <div class="cbox">
+        <b>公式 X（最新リリース情報）</b>
+        <a href="https://x.com/toppoki_pick" target="_blank" rel="noopener">@toppoki_pick</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    最終更新：2026年12月15日 ／ APEX INSIGHT サポートセンター<br>
+    <a href="index.html">ポータルトップ</a> | <a href="privacy.html">プライバシーポリシー</a>
+  </footer>
+</div>
+<script src="city.js"></script>
+</body>
+</html>

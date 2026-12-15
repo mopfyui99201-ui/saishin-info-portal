@@ -222,9 +222,47 @@
     box-shadow: 0 6px 18px rgba(212,175,55,.3); transition: filter .2s, transform .2s;
   }
   .apex-card a.dl:hover { filter: brightness(1.1); transform: translateY(-1px); }
-  .apex-card a.dl.off { background: #1b1f28; color: #7c8595 !important; box-shadow: none; cursor: default; }
+  .apex-card a.dl.off { background: linear-gradient(180deg, rgba(212,175,55,.16), rgba(212,175,55,.06)); color: #f0d68a !important; border: 1px solid rgba(212,175,55,.45); box-shadow: none; }
   .apex-card a.sup { display: block; text-align: center; margin-top: 8px; font-size: .68rem; color: #8a93a3; text-decoration: none; }
   .apex-card a.sup:hover { color: #d4af37; }
+  .apex-card a.partner-hint { color: #cbbd97; font-size: .67rem; margin-top: 6px; }
+  .apex-card { scroll-margin-top: 82px; }
+  .cs-badge {
+    display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px;
+    font-size: .62rem; font-weight: 700; letter-spacing: .06em;
+    color: #f0d68a; background: rgba(212,175,55,.14); border: 1px solid rgba(212,175,55,.48);
+  }
+  .cs-badge.live { color: #14100a; background: linear-gradient(135deg, #f0d68a, #c9a233); border-color: #f0d68a; }
+  .preview-chip {
+    font-size: .64rem; letter-spacing: .08em; color: #38bdf8; font-weight: 700;
+    background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.28);
+    border-radius: 8px; padding: 4px 8px; margin: 0 auto 12px; display: inline-block;
+  }
+  .apex-card.is-highlighted, .cp-card.is-highlighted {
+    border-color: #f0d68a !important;
+    box-shadow: 0 0 0 2px rgba(240,214,138,.65), 0 0 42px rgba(212,175,55,.42), 0 24px 60px rgba(0,0,0,.7) !important;
+    animation: cardFocusPulse 2.2s ease-in-out 2;
+  }
+  @keyframes cardFocusPulse {
+    0%, 100% { transform: translateY(-4px); }
+    50% { transform: translateY(-8px) scale(1.015); }
+  }
+  .bridge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .bridge-card {
+    border-radius: 16px; padding: 18px 16px;
+    background: linear-gradient(165deg, rgba(5,9,18,.90));
+    border: 1px solid rgba(212,175,55,.32);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .bridge-card .b-kicker { font-size: .62rem; font-weight: 800; letter-spacing: .12em; color: #d4af37; }
+  .bridge-card h3 { margin: 0; font-size: .94rem; color: #f2e7c8; }
+  .bridge-card p { margin: 0; font-size: .76rem; color: #9aa3b2; line-height: 1.65; }
+  .bridge-card .b-ad { display: flex; justify-content: center; margin: 4px 0; }
+  .bridge-card a.b-btn {
+    margin-top: auto; display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(180deg, #f0d68a, #c9a233); color: #1a1607;
+    font-weight: 700; font-size: .76rem; border-radius: 9px; padding: 9px 10px;
+  }
   .series-foot { text-align: center; font-size: .7rem; color: #6f7887; margin-top: 14px; letter-spacing: .04em; }
 
   /* ---- 特設プロモーション（公式エンタメゲーム『舞台裏のフルレバ芸人』） ---- */
@@ -585,17 +623,75 @@
         <h2>公式エンタメゲーム — 舞台裏のフルレバ芸人</h2>
         <p>自社開発の無料シミュレーションゲーム。データ分析で頂点を目指す人生逆転ストーリー。</p>
       </div>
-      <div id="comedian-promo"><div class="cp-card"><div class="cp-shine"></div><div class="cp-badge">公式エンタメゲーム（無料プレイ）</div><img class="cp-icon" src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">舞台裏のフルレバ芸人</h3><p class="cp-catch">感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！</p><ul class="cp-feat"><li>全11話の熱い漫才ストーリー</li><li>放置収益対応（アプリを閉じている間も笑いが貯まる）</li><li>チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載</li></ul><div class="cp-meta"><span>iOS / iPadOS</span><span>無料</span><span>全11話</span></div><div class="cp-status"><span class="cp-dot"></span><b>App Store 審査中</b><span class="cp-note">近日公開・iOS / iPadOS 無料</span></div></div></div></div>
+      <div id="comedian-promo"><div class="cp-card"><div class="cp-shine"></div><div class="cp-badge">公式エンタメゲーム（無料プレイ）</div><img class="cp-icon" src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">舞台裏のフルレバ芸人</h3><p class="cp-catch">感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！</p><ul class="cp-feat"><li>全11話の熱い漫才ストーリー</li><li>放置収益対応（アプリを閉じている間も笑いが貯まる）</li><li>チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載</li></ul><div class="cp-meta"><span>iOS / iPadOS</span><span>無料</span><span>全11話</span></div><div class="cp-status"><span class="cp-dot"></span><b>iOSアプリ版 近日公開（現在 App Store 審査中）</b><span class="cp-note">Web版からさらに進化し、まもなく App Store でリリース予定｜iOS / iPadOS 無料</span></div></div></div></div>
     </section>
 
     <section class="block">
       <div class="sec-head">
         <div class="orn">◆ ◆ ◆</div>
-        <h2>公式プロダクト — AI分析アプリ 4選</h2>
-        <p>自社開発のiOSアプリラインナップ。App Storeにて公開中。</p>
+        <h2>公式プロダクト — iOSアプリ版 近日公開（4選）</h2>
+        <p>Web版から進化し、App Store でまもなくリリース（現在 App Store 審査中）。各アプリカードは専門SNS直通アンカー（#kairos-fx / #equus-ai / #striker-terminal / #crown-counter）に対応しています。</p>
       </div>
-      <div class="apex-grid" id="apex-showcase"><div class="apex-card"><div class="shine"></div><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/" target="_blank" rel="noopener" data-track="app-kairos">App Store 審査中（近日公開）</a></div><div class="apex-card"><div class="shine"></div><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/" target="_blank" rel="noopener" data-track="app-equus">App Store 審査中（近日公開）</a><a class="sup" href="https://mopfyui99201-ui.github.io/equus-ai-legal/support.html" target="_blank" rel="noopener">サポートページ</a></div><div class="apex-card"><div class="shine"></div><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/" target="_blank" rel="noopener" data-track="app-striker">App Store 審査中（近日公開）</a><a class="sup" href="https://mopfyui99201-ui.github.io/striker-terminal-legal/support.html" target="_blank" rel="noopener">サポートページ</a></div><div class="apex-card"><div class="shine"></div><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/" target="_blank" rel="noopener" data-track="app-crown">App Store 審査中（近日公開）</a><a class="sup" href="https://mopfyui99201-ui.github.io/hibiscus-analyzer-legal/support.html" target="_blank" rel="noopener">サポートページ</a></div></div>
-      <div class="series-foot">※ 表示価格は予定です。実際の販売価格・提供内容は App Store の掲載情報が優先されます。</div>
+      <div class="apex-grid" id="apex-showcase"><div class="apex-card" id="kairos-fx" data-app-card="kairos"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><div class="preview-chip">APP PREVIEW // 30+通貨 × 9時間足</div><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" data-track="app-kairos">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#kairos-fx">サポート・FAQ ／ ブックマーク案内</a><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：DMM FXで取引環境を準備 ▸</a></div><div class="apex-card" id="equus-ai" data-app-card="equus"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><div class="preview-chip">APP PREVIEW // 5大ファクター × ケリー配分</div><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" data-track="app-equus">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#equus-ai">サポート・FAQ ／ ブックマーク案内</a><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：資産運用・投資基礎を無料でチェック ▸</a></div><div class="apex-card" id="striker-terminal" data-app-card="striker"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><div class="preview-chip">APP PREVIEW // AI勝敗確率 × マルチ最適化</div><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" data-track="app-striker">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#striker-terminal">サポート・FAQ ／ ブックマーク案内</a><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦 ▸</a></div><div class="apex-card" id="crown-counter" data-app-card="crown"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><div class="preview-chip">APP PREVIEW // 30φ設定推測 × 収支記録</div><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" data-track="app-crown">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#crown-counter">サポート・FAQ ／ ブックマーク案内</a><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：楽天ミュージック60日間無料キャンペーン ▸</a></div></div>
+      <div class="series-foot">※ 表示価格は予定です。審査完了後は上記ボタンが App Store 公式ダウンロードリンクへ自動切替されます。</div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="orn">◆ ◆ ◆</div>
+        <h2>アプリ公開までの間におすすめの公式サービス＆無料ツール</h2>
+        <p>各分析アプリ（FX・競馬/資金管理・サッカー・スロット待ち時間）の実践環境づくりに役立つ厳選提携サービスです（PR）。</p>
+      </div>
+      <div class="bridge-grid">
+        <div class="bridge-card">
+          <span class="b-kicker">FOR KAIROS FX // 口座＆チャート準備</span>
+          <h3>DMM FX（取引手数料無料）</h3>
+          <p>KAIROS FX での30通貨ペア分析を実トレードへ活かすなら、業界最狭水準スプレッドの公式口座を先に用意しておくとスムーズです。</p>
+          <div class="b-ad">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow" target="_blank">
+              <img border="0" width="300" height="250" alt="DMM FX" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1">
+            </a>
+            <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt="">
+          </div>
+          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="nofollow noopener">DMM FX 公式キャンペーンを見る</a>
+        </div>
+        <div class="bridge-card">
+          <span class="b-kicker">FOR EQUUS AI // 長期資金形成・投資</span>
+          <h3>松井証券 新NISA（管理手数料無料）</h3>
+          <p>資金配分（ケリー基準）の考え方を資産形成にも応用。NISA口座管理手数料無料で低コスト投信から堅実に運用を始められます。</p>
+          <div class="b-ad">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" rel="nofollow" target="_blank">
+              <img border="0" width="300" height="250" alt="松井証券 新NISA" src="https://www26.a8.net/svt/bgt?aid=261213625350&wid=002&eno=01&mid=s00000018318001107000&mc=1">
+            </a>
+            <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" alt="">
+          </div>
+          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" target="_blank" rel="nofollow noopener">松井証券 新NISA をチェック</a>
+        </div>
+        <div class="bridge-card">
+          <span class="b-kicker">FOR STRIKER TERMINAL // 試合ライブ観戦</span>
+          <h3>スカパー！（Jリーグ・欧州サッカー）</h3>
+          <p>toto予想や戦術データの精度を高めるなら全試合のライブ観戦が最短ルート。2ヶ月間無料・1chから選べる自由プランも人気です。</p>
+          <div class="b-ad">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" rel="nofollow" target="_blank">
+              <img border="0" width="300" height="250" alt="スカパー！" src="https://www23.a8.net/svt/bgt?aid=261213625689&wid=002&eno=01&mid=s00000019447001089000&mc=1">
+            </a>
+            <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" alt="">
+          </div>
+          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" target="_blank" rel="nofollow noopener">スカパー！詳細・キャンペーンを見る</a>
+        </div>
+        <div class="bridge-card">
+          <span class="b-kicker">FOR ALL USERS // 待機時間・作業BGM</span>
+          <h3>楽天ミュージック（60日間無料特典）</h3>
+          <p>相場監視やデータ分析・移動時間の集中力アップに。7,000万曲以上を60日間無料で試せる期間限定キャンペーン中です。</p>
+          <div class="b-ad">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" rel="nofollow" target="_blank">
+              <img border="0" width="300" height="250" alt="楽天ミュージック" src="https://www21.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001009000&mc=1">
+            </a>
+            <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" alt="">
+          </div>
+          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" target="_blank" rel="nofollow noopener">60日間無料で試してみる</a>
+        </div>
+      </div>
     </section>
 
     <section class="block">
@@ -795,7 +891,10 @@
     </div>
   </section>
 
-  <div class="footer-note">APEX INSIGHT — あらゆるジャンルのデータとお得を、ひとつの拠点に。</div>
+  <div class="footer-note">
+    APEX INSIGHT — あらゆるジャンルのデータとお得を、ひとつの拠点に。<br>
+    <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="support.html">サポート・FAQ・お問い合わせ</a>
+  </div>
   <div class="disclaimer" style="margin-top:18px;">
     <b>【免責事項】</b>当サイト（APEX INSIGHT）は各提携企業・サービスの広告および公開情報を掲載する総合情報ポータルであり、掲載された外部サービスの内容・契約・取引・損害等について当サイト運営者は一切の責任を負いません。お申し込み・ご利用はご自身の判断と責任において各公式サイトをご確認ください。
   </div>
@@ -828,9 +927,42 @@
     a.addEventListener("click", function (ev) { ev.preventDefault(); activate("apps"); });
   });
 
-  /* ハッシュ連動: #reviews / #reviews/<svc> → 04パネル */
+  var APP_ANCHORS = {
+    "#kairos-fx": "kairos-fx",
+    "#equus-ai": "equus-ai",
+    "#striker-terminal": "striker-terminal",
+    "#crown-counter": "crown-counter",
+    "#comedian-promo": "comedian-promo"
+  };
+
+  function highlightAnchor(anchorId) {
+    document.querySelectorAll(".is-highlighted").forEach(function (el) {
+      el.classList.remove("is-highlighted");
+    });
+    var el = document.getElementById(anchorId);
+    if (!el) return;
+    if (anchorId === "comedian-promo" && el.querySelector(".cp-card")) {
+      el.querySelector(".cp-card").classList.add("is-highlighted");
+    } else {
+      el.classList.add("is-highlighted");
+    }
+    setTimeout(function () {
+      try { el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      catch (e) { el.scrollIntoView(true); }
+    }, 80);
+  }
+
+  /* ハッシュ連動: #reviews / #reviews/<svc> / #kairos-fx / #equus-ai / #striker-terminal / #crown-counter */
   function routeFromHash() {
     var h = location.hash || "";
+    var qp = new URLSearchParams(location.search).get("app");
+    var targetAnchor = APP_ANCHORS[h] || (qp ? APP_ANCHORS["#" + qp] : null);
+    if (targetAnchor) {
+      tabs.forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-panel") === "apps"); });
+      panels.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-panel") === "apps"); });
+      highlightAnchor(targetAnchor);
+      return;
+    }
     if (/^#reviews/.test(h)) activate("reviews", false);
     else if (/^#(ads|columns|panel-apps|apps)/.test(h)) activate(h.indexOf("panel-apps") !== -1 || h === "#apps" ? "apps" : h.replace("#", ""), false);
   }

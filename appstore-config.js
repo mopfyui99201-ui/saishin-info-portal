@@ -20,15 +20,15 @@
 /* ★ここ1箇所を書き換えるだけで全5アプリの App Store リンクが一括反映されます★ */
 window.KAIRI_APPS_META = {
   /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.fulllevercomedian2026） */
-  comedian: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  comedian: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
   /* 2. 『KAIROS FX』（FX分析ツール） */
-  kairos:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  kairos:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" },
   /* 3. 『EQUUS AI』（競馬データ分析） */
-  equus:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  equus:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" },
   /* 4. 『STRIKER TERMINAL』（toto・サッカー分析） */
-  striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
+  striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" },
   /* 5. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
-  crown:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/" }
+  crown:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" }
 };
 
 /* =========================================================================
@@ -69,7 +69,7 @@ window.resolveAppStore = function (key) {
     url: url,
     fallbackUrl: fallback,
     href: url || fallback,
-    label: url ? "App Storeでダウンロード（無料 / 公開中）" : "App Store 審査中（近日公開）"
+    label: url ? "App Storeでダウンロード（公開中）" : "App Store 近日公開（現在審査中）"
   };
 };
 
@@ -97,8 +97,9 @@ window.KAIRI_COMEDIAN_PROMO = {
     "チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載"
   ],
   meta: ["iOS / iPadOS", "無料", "全11話"],
-  statusLabel: "App Store 審査中",
-  statusNote: "近日公開・iOS / iPadOS 無料"
+  statusLabel: "iOSアプリ版 近日公開（現在 App Store 審査中）",
+  statusNote: "Web版からさらに進化し、まもなく App Store でリリース予定｜iOS / iPadOS 無料",
+  previewStats: ["全11話・1話3分", "放置収益システム", "4大シミュレーター内蔵"]
 };
 
 /* ブランドロゴ（Hg kairi 星図エンブレム） */
@@ -108,9 +109,11 @@ window.KAIRI_BRAND_LOGO = "assets/series/hg-kairi-logo.jpg";
 window.KAIRI_APPS = [
   {
     id: "kairos",
+    anchor: "kairos-fx",
     name: "KAIROS FX",
     icon: "assets/series/kairos.png",
     tagline: "FX市場分析・マルチ通貨・損益シミュレーター",
+    previewLabel: "APP PREVIEW // 30+通貨 × 9時間足",
     features: [
       "30通貨ペア以上のリアルタイム分析エンジン",
       "9種の時間軸チャート（1分〜月足）",
@@ -118,13 +121,18 @@ window.KAIRI_APPS = [
     ],
     pricing: "基本無料",
     plan: "VIP 月額480円 / 年額3,980円",
-    support: ""
+    support: "support.html#kairos-fx",
+    privacy: "privacy.html",
+    partnerId: "dmm_fx",
+    partnerCta: "公開までのおすすめ：DMM FXで取引環境を準備"
   },
   {
     id: "equus",
+    anchor: "equus-ai",
     name: "EQUUS AI",
     icon: "assets/series/equus.png",
     tagline: "競馬5大ファクター分析・資金配分シミュレーション",
+    previewLabel: "APP PREVIEW // 5大ファクター × ケリー配分",
     features: [
       "5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析",
       "券種別の最適資金配分シミュレーション",
@@ -132,13 +140,18 @@ window.KAIRI_APPS = [
     ],
     pricing: "基本無料",
     plan: "VIP 月額980円 / 年額7,890円",
-    support: "https://mopfyui99201-ui.github.io/equus-ai-legal/support.html"
+    support: "support.html#equus-ai",
+    privacy: "privacy.html",
+    partnerId: "matsui_nisa",
+    partnerCta: "公開までのおすすめ：資産運用・投資基礎を無料でチェック"
   },
   {
     id: "striker",
+    anchor: "striker-terminal",
     name: "STRIKER TERMINAL",
     icon: "assets/series/striker.png",
     tagline: "サッカーAI勝敗予想・totoマルチ買い最適化",
+    previewLabel: "APP PREVIEW // AI勝敗確率 × マルチ最適化",
     features: [
       "toto／mini toto／totoGOAL のAI勝敗・得点予想",
       "マルチ買い最適化オプティマイザー",
@@ -146,13 +159,18 @@ window.KAIRI_APPS = [
     ],
     pricing: "基本無料",
     plan: "VIP 月額1,280円 / 年額9,800円",
-    support: "https://mopfyui99201-ui.github.io/striker-terminal-legal/support.html"
+    support: "support.html#striker-terminal",
+    privacy: "privacy.html",
+    partnerId: "skyperfectv",
+    partnerCta: "公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦"
   },
   {
     id: "crown",
+    anchor: "crown-counter",
     name: "CROWN COUNTER",
     icon: "assets/series/crown.png",
     tagline: "30φ設定判別＆小役カウンター",
+    previewLabel: "APP PREVIEW // 30φ設定推測 × 収支記録",
     features: [
       "30φ対応の高精度設定判別",
       "小役カウント＆差枚数リアルタイム管理",
@@ -160,6 +178,9 @@ window.KAIRI_APPS = [
     ],
     pricing: "本体980円 買い切り",
     plan: "広告非表示オプション 480円",
-    support: "https://mopfyui99201-ui.github.io/hibiscus-analyzer-legal/support.html"
+    support: "support.html#crown-counter",
+    privacy: "privacy.html",
+    partnerId: "rakuten_music",
+    partnerCta: "公開までのおすすめ：楽天ミュージック60日間無料キャンペーン"
   }
 ];

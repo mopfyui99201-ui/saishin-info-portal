@@ -215,14 +215,162 @@
     }
   ];
 
-  /* ---- カテゴリ → タブ対応 ---- */
-  var TABS = [
-    { id: "all", label: "すべて", cats: null },
-    { id: "fx", label: "金融・FX・証券", cats: ["金融・FX・投資"] },
-    { id: "ent", label: "スポーツ・エンタメ", cats: ["動画配信・エンタメ", "ライフ・決済"] },
-    { id: "music", label: "音楽・サブスク", cats: ["音楽・サブスク"] },
-    { id: "pc", label: "PC・通信", cats: ["PC・デジタル"] }
+  /* =========================================================================
+   * 名称正規化・6大カテゴリ分類
+   * 自動取り込み広告（affiliate-ingested.js）の長い広告文タイトルを
+   * 「フレッツ光」「DMM FX」等の正式サービス名へ自動整形し、
+   * 同一ブランドの重複カードを自動統合するための共通ロジック。
+   * ========================================================================= */
+  var PROMO_RE = /キャッシュバック|参加者|受講者|修了者|申し込み|申し込める|申し込む|円|%|最大|最速|限定|還元|無料|キャッシュ|プレゼント|キャンペーン|お得|申込|申請|詳細|特典|no\.?\d|シェア|実績|月額|工事|最短|速度|安心|簡単|比較|おすすめ|募集|参加|教え|完全|日本|初めて|今だけ|期間|ポイント|割引|off|up|down|new|sale|必見|話題|人気|厳選|プロが|達人|専門|高単価|商品|追加中|続々|新着|登場|発売|販売|予約|抽選|買取|査定|見積|相談|診断|体験|レッスン|スクール|養成|求人|在宅|高収入|未経験|副業|稼げ|ママ|主婦|学生|社会人|フリーランス|個人事業|法人|店舗|企業|導入|活用|成功|失敗|秘訣|方法|やり方|コツ|入門|初心者|上級|絶対|徹底|衝撃|驚愕|朗報|緊急|重要|注目|ピックアップ|まとめ|一覧|特集|口コミ|レビュー/i;
+
+  /* 【】内にあってもブランド名ではない汎用語 */
+  var GENERIC_BRAND_RE = /^(ヒカリ回線|光回線|ネット回線|インターネット回線|ブロードバンド|プロバイダ|回線窓口|申込窓口|お申込み窓口|インターネット|ネット|ネット回線|回線|光|ひかり|wifi|wi-fi|スマホ|モバイル|携帯|pc|it|web|ai|サービス|公式|キャンペーン|セール|特典|無料|有料|お試し|期間限定|今だけ|限定|会員|登録|申込|購入|注文|予約|利用|使用|契約|加入|入会|対応|提供|販売|実施|開催|配信|掲載|紹介|取扱|保証|サポート|ヘルプ|相談|窓口|問合せ|お問い合わせ|詳細|こちら|クリック|タップ|今すぐ|はじめる|始める|スタート|トライ|ためす|試す|チェック|確認|検討|選ぶ|選び方|使い方|やり方|方法|コツ|注意|効果|結果|実績|証拠|理由|原因|意味|違い|場合|例|時|日|月|年|分|秒|回|件|人|名|社|店|円|万|億|%|割|倍|位|等|的|感|性|力|心|手|目|耳|口|足|体|顔|髪|声|味|色|形|ポイント|口コミ|レビュー|体験|感想|評判|注目|ピックアップ|おすすめ|比較|ランキング|まとめ|特集|一覧|新着|話題|人気|厳選|プロが|達人|専門|完全|絶対|徹底|日本|国内|世界|最大|最速|激安|格安|高級|高性能|高品質|高機能|低価格|定額|従量|トライアル)$/;
+
+  /* 末尾がこれらの語句ならサービス名ではなく広告コピーとみなす */
+  var BAD_ENDS = ["買える", "もらえる", "始める", "できる", "使える", "選べる", "見れる", "聴ける", "観られる", "楽しめる", "稼げる", "貯められる", "増やせる", "節約できる", "比較できる", "検討できる", "確認できる", "利用できる", "申し込める", "登録できる", "視聴できる", "購入できる", "注文できる", "予約できる", "キャンセルできる", "解約できる", "返金できる", "保証される", "対応している", "提供している", "取り扱っている", "販売している", "実施している", "開催している", "配信している", "掲載している", "紹介している", "届く", "届きます", "送る", "送ります", "来る", "来ます", "行く", "行きます", "見る", "見ます", "読む", "読みます", "聞く", "聞きます", "話す", "話します", "書く", "書きます", "作る", "作ります", "買う", "買います", "売る", "売ります", "払う", "払います", "もらう", "もらいます", "あげる", "あげます", "くれる", "くれます", "おく", "おきます", "いく", "いきます", "くる", "きます", "する", "します", "した", "しました", "して", "しています", "しない", "しません", "される", "されます", "させる", "させます", "れる", "れます", "られる", "られます", "せる", "せます", "たい", "よう", "ため", "など", "こと", "もの", "これ", "それ", "あれ", "どう", "なに", "誰", "何", "高い", "安い", "良い", "悪い", "新しい", "古い", "大きい", "小さい", "早い", "遅い", "強い", "弱い", "難しい", "易しい", "便利", "不便", "安全", "危険", "人気", "有名", "使い方", "選び方", "始め方", "やり方", "方法", "コツ", "注意", "確認", "比較", "検討", "効果", "結果", "実績", "証拠", "理由", "原因", "意味", "違い", "場合", "絞り込み", "込み", "方", "的", "感", "心", "手", "目", "耳", "口", "足", "体", "顔", "髪", "声", "味", "色", "形", "無料", "有料", "お得", "得する", "損する", "割引", "割安", "格安", "激安", "最安", "高級", "高性能", "高品質", "高機能", "低価格", "低コスト", "低料金", "高料金", "定額", "従量", "お試し", "トライアル", "キャンペーン", "セール", "特売", "バーゲン", "福袋", "セット", "単品", "本体", "価格", "料金", "費用", "手数料", "利用料", "月額", "年額", "初期費用", "月々", "毎月", "毎年", "期間", "期限", "締切", "締め切り", "開始", "終了", "受付", "申込", "申込み", "申し込み", "申請", "登録", "入会", "加入", "契約", "購入", "注文", "予約", "利用", "使用", "使う", "使い勝手", "操作", "売上", "利益", "収益", "成果", "経験", "知識", "技術", "スキル", "能力", "才能", "センス", "ノウハウ", "秘訣", "極意", "奥義", "伝説", "神話", "幻想", "夢", "希望", "願い", "祈り", "呪い", "魔法", "錬金"];
+  function badEnd(s) {
+    for (var i = 0; i < BAD_ENDS.length; i++) {
+      if (s.slice(-BAD_ENDS[i].length) === BAD_ENDS[i]) return true;
+    }
+    return false;
+  }
+
+  /* 末尾の広告コピー語句を除去（「動画教材エディター養成コース」→「動画教材エディター」） */
+  var TRAIL_RE = /(養成|コース|参加者|受講者|修了者|募集|スクール|方法|やり方|コツ|比較|おすすめ|ランキング|まとめ|特集|一覧|選び方|始め方|入門|初心者|上級者?|プロが|達人|専門|完全|絶対|徹底|申込|申し込み|申請|登録|契約|加入|入会|キャンペーン|セール|特典|無料|有料|お試し|トライアル|価格|料金|費用|手数料|利用料|月額|年額|期間|期限|開始|終了|受付)+$/;
+  function trimTrail(s) {
+    var p = s, prev;
+    do {
+      prev = p;
+      p = p.replace(TRAIL_RE, "")
+        .replace(/[のをがにはもへと\s　]+$/, "").trim();
+    } while (p !== prev && p);
+    return p;
+  }
+
+  /* 広告タイトル → 洗練された短い正式サービス名 */
+  function cleanTitle(raw) {
+    var t = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+    if (!t) return "サービス";
+    if (t.length <= 18 && !/[【】＜＞!！?？。、（）()]/.test(t)) return t;
+    /* 1) 【】＜＞「」内のブランド名候補（宣伝語を含まない短いもの） */
+    var re = /[【＜<「『]([^】＞>」』]{1,24})[】＞>」』]/g, m, cands = [];
+    while ((m = re.exec(t))) cands.push({ text: m[1].trim(), index: m.index });
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i].text;
+      if (c.length < 2 || c.length > 16 || PROMO_RE.test(c) ||
+          GENERIC_BRAND_RE.test(c)) continue;
+      /* 直前が短いブランド表記なら「松井証券 iDeCo」形式に結合 */
+      var pre = t.slice(0, cands[i].index)
+        .replace(/[【＜<「『\s　、。!！?？〜～\-－ー―]+$/, "")
+        .replace(/(ではじめる|で始める|の|を|が|に|で|は|も|へ|と|から|より|って|とは|について|なら|！|!)+$/, "")
+        .trim();
+      if (pre.length >= 2 && pre.length <= 10 && !PROMO_RE.test(pre) &&
+          !GENERIC_BRAND_RE.test(pre)) {
+        return trimTrail(pre + " " + c);
+      }
+      return trimTrail(c);
+    }
+    /* 2) ブラケットを全除去→短いまとまりはそのまま採用 */
+    var noBr = t
+      .replace(/[【\[［][^】\]］]{0,60}[】\]］]/g, " ")
+      .replace(/[＜<「『][^＞>」』]{0,40}[＞>」』]/g, " ")
+      .replace(/[（(][^）)]{0,60}[）)]/g, " ");
+    var flat = noBr.replace(/\s+/g, " ").trim();
+    if (flat.length >= 2 && flat.length <= 16 && !PROMO_RE.test(flat) &&
+        !badEnd(flat) && !GENERIC_BRAND_RE.test(flat)) {
+      return trimTrail(flat.replace(/^(インターネット|ネット回線|回線|高速|超高速)+/, "") || flat);
+    }
+    /* 末尾の名詞句を採用 */
+    var pieces = [];
+    noBr.split(/[、。,，・:：;；\s　]+/).forEach(function (seg) {
+      seg.split(/の|が|を|に|で|は|も|へ|と/).forEach(function (p) {
+        p = p.replace(/[!！?？。、,，・:：;；()（）\[\]【】＜＞<>「」『』"']/g, "").trim();
+        if (p) pieces.push(p);
+      });
+    });
+    for (var j = pieces.length - 1; j >= 0; j--) {
+      var s = pieces[j];
+      if (s.length >= 2 && s.length <= 16 && !PROMO_RE.test(s) && !badEnd(s) &&
+          !GENERIC_BRAND_RE.test(s)) {
+        return trimTrail(s.replace(/^(インターネット|ネット回線|回線|高速|超高速)+/, "") || s);
+      }
+    }
+    /* 3) 最終手段：数字・宣伝語を除去したテキスト */
+    var s2 = noBr.replace(/[0-9０-９,，]+円?/g, " ").replace(/[0-9,]+%/g, " ")
+      .replace(new RegExp(PROMO_RE.source, "gi"), " ")
+      .replace(/[\s　・、。!！?？()（）\[\]【】＜＞<>「」『』"']/g, " ").trim();
+    if (s2) {
+      var parts = s2.split(/の|が|を|に|で|は|も/);
+      var last = parts[parts.length - 1].trim();
+      var pick = (last.length >= 2 && last.length <= 16 && !badEnd(last)) ? last : s2;
+      pick = trimTrail(pick.replace(/^(インターネット|ネット回線|回線|高速|超高速)+/, "") || pick);
+      return pick.length > 18 ? pick.slice(0, 18) : (pick || "サービス");
+    }
+    return "サービス";
+  }
+
+  /* 同一ブランド統合キー（「NTTフレッツ光」「インターネットフレッツ光」→「フレッツ光」） */
+  function brandKey(raw) {
+    var n = cleanTitle(raw).toLowerCase()
+      .replace(/^(ntt|インターネット|ネット|回線|高速|超高速|the|公式|おすすめ)+/g, "")
+      .replace(/[\s　・、。!！?？~〜ー―\-–—]+/g, "")
+      .replace(/^(の|が|を|に|で|は|も)+/, "");
+    return n.slice(0, 24) || "service";
+  }
+
+  /* ---- 6大カテゴリ ---- */
+  var BIG_CATS = [
+    { id: "all",     label: "すべて" },
+    { id: "finance", label: "金融・FX・証券" },
+    { id: "net",     label: "通信・ネット回線" },
+    { id: "ent",     label: "エンタメ・音楽・VOD" },
+    { id: "it",      label: "PC・サーバー・IT" },
+    { id: "biz",     label: "ビジネス・ライフ" }
   ];
+  var BIG_LABEL = {};
+  BIG_CATS.forEach(function (c) { BIG_LABEL[c.id] = c.label; });
+
+  var LEGACY_CAT = {
+    "金融・FX・投資": "finance", "金融": "finance",
+    "通信・生活インフラ": "net",
+    "音楽・サブスク": "ent", "動画配信・エンタメ": "ent", "スマホアプリ・ゲーム": "ent",
+    "PC・デジタル": "it",
+    "ライフ・決済": "biz", "仕事・スキルアップ": "biz",
+    "婚活・マッチング": "biz", "総合・その他": "biz", "その他": "biz"
+  };
+
+  var CAT_KEYS = {
+    finance: ["金融", "fx", "証券", "nisa", "ideco", "株", "投資", "為替", "保険", "ローン", "カードローン", "factor", "ファクタリング", "資産", "暗号資産", "仮想通貨", "貯金", "節約", "ポイ活", "せどり", "物販", "転売", "競馬", "toto", "パチンコ", "スロット"],
+    net: ["光", "ひかり", "回線", "インターネット", "wi-fi", "wifi", "wi2", "broad", "ネット", "ドコモ", "コミュファ", "biglobe", "フレッツ", "nuro", "mineo", "ソフトバンク", "softbank", "povo", "y!mobile", "ymobile", "楽天モバイル", "ahamo", "linemo", "irumo", "モバイル", "携帯", "スマホ", "bizair", "エア", "bbr", "ipv6", "プロバイダ", "プロバイダー", "j:com", "jcom", "ケーブル", "catv", "5g", "法人", "店舗向け", "工事不要"],
+    ent: ["音楽", "動画", "vod", "配信", "エンタメ", "スカパー", "skyperfect", "dazn", "hulu", "netflix", "プライム", "prime", "spotify", "サブスク", "ライブ", "映画", "ドラマ", "アニメ", "ゲーム", "マンガ", "漫画", "電子書籍", "コミック", "ラジオ", "舞台", "チケット", "k-pop", "kpop", "vtuber", "youtube", "ユーチューブ", "ニコニコ", "abema", "tver", "dアニメ", "music", "ミュージック", "着うた", "カラオケ"],
+    it: ["pc", "パソコン", "サーバー", "ドメイン", "vpn", "セキュリティ", "クラウド", "レンタルサーバー", "wordpress", "chatgpt", "生成ai", "aiツール", "ソフト", "アプリ", "web", "ホームページ", "サイト制作", "コーディング", "プログラミング", "ガジェット", "タブレット", "windows", "ゲーミング", "モニター", "周辺機器", "デジタル"],
+    biz: ["ビジネス", "仕事", "転職", "求人", "スキル", "学習", "資格", "婚活", "マッチング", "保険", "旅行", "グルメ", "暮らし", "生活", "決済", "pay", "プリペイド", "カーリース", "リース", "不動産", "ガス", "電気", "水道", "車", "買取", "査定", "宿", "ホテル", "ダイエット", "美容", "健康", "アンケート", "ポイント", "モニター", "チャットレディ", "在宅", "副業", "スクール", "編集", "体験", "宿泊", "レストラン", "占い", "悩み", "相談", "医療", "クリニック", "サプリ", "育児", "介護", "ペット", "見積", "窓口", "空室", "収益", "借上げ"]
+  };
+  var CAT_ORDER = ["finance", "net", "it", "ent", "biz"];
+
+  /* カテゴリ文字列＋タイトル等から6大カテゴリIDを推定 */
+  function bigCategoryOf(cat, text) {
+    var t = ((cat || "") + " " + (text || "")).toLowerCase();
+    var best = "", bestN = 0;
+    CAT_ORDER.forEach(function (id) {
+      var n = 0;
+      CAT_KEYS[id].forEach(function (k) {
+        if (t.indexOf(k.toLowerCase()) !== -1) n++;
+      });
+      if (n > bestN) { bestN = n; best = id; }
+    });
+    return best || LEGACY_CAT[cat] || "biz";
+  }
+
+  /* カード見出し用の正式サービス名 */
+  function displayName(ad) {
+    if (!ad) return "";
+    if (ad.display) return ad.display;
+    return cleanTitle(ad.title || ad.name || "");
+  }
+
+  /* ---- カテゴリ → タブ対応（互換：旧TABS参照を6大カテゴリへ） ---- */
+  var TABS = BIG_CATS;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -262,7 +410,7 @@
     var order = [], groups = {};
     ads.forEach(function (a) {
       if (!a) return;
-      var key = a.service || a.title;
+      var key = a.service || ("b:" + brandKey(a.title || a.name || ""));
       if (!groups[key]) { groups[key] = { items: [] }; order.push(key); }
       groups[key].items.push(a);
     });
@@ -271,7 +419,7 @@
       for (i = 1; i < items.length; i++) { if (score(items[i]) > score(rep)) rep = items[i]; }
       var merged = {}, k;
       for (k in rep) { if (Object.prototype.hasOwnProperty.call(rep, k)) merged[k] = rep[k]; }
-      merged.campaigns = items.map(function (it) { return { label: it.campaign || it.title, url: it.url }; });
+      merged.campaigns = items.map(function (it) { return { label: it.campaign || displayName(it), url: it.url }; });
       merged.count = items.length;
       return merged;
     });
@@ -316,27 +464,70 @@
       '<span class="pr">PR（広告）</span>' +
       (badges ? '<span class="badges">' + badges + "</span>" : "") +
       '<a class="ad-head" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
-      brandHtml(ad) + "<h4>" + esc(ad.title) + "</h4></a>" +
+      brandHtml(ad) + "<h4>" + esc(displayName(ad)) + "</h4></a>" +
       '<p class="catch">' + esc(ad.catch) + "</p>" +
       body + mcHtml(ad) + campTags(ad) + ctaHtml(ad) + "</div>";
   }
 
-  function gridHtml(tab) {
-    var ads = dedupe(window.ALL_GENRE_ADS || []);
-    var order = [], groups = {};
-    ads.forEach(function (ad) {
-      if (tab.cats && tab.cats.indexOf(ad.category || "その他") === -1) return;
-      var c = ad.category || "その他";
-      if (!groups[c]) { groups[c] = []; order.push(c); }
-      groups[c].push(ad);
+  /* ---- カタログ用の統合案件一覧（seed＋自動取り込み・重複統合済み） ---- */
+  var CAT_PAGE = 6;
+  var catUI = { tab: "all", q: "", visible: CAT_PAGE };
+
+  function catalogAds() {
+    var seed = window.ALL_GENRE_ADS || [];
+    var ing = window.AFFILIATE_INGESTED || [];
+    var all = seed.concat(ing).filter(function (a) { return a && (a.url || a.tag); });
+    return dedupe(all);
+  }
+
+  function adBigCat(ad) {
+    return bigCategoryOf(ad.category,
+      (ad.title || "") + " " + (ad.name || "") + " " + (ad.catch || ""));
+  }
+
+  function matchAd(ad, q) {
+    if (!q) return true;
+    var camps = (ad.campaigns || []).map(function (c) { return c.label || ""; }).join(" ");
+    var hay = [
+      displayName(ad), ad.title, ad.name, ad.catch, ad.category,
+      BIG_LABEL[adBigCat(ad)], ad.feature, ad.freebie, camps
+    ].join(" ").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function gridList(tab, q) {
+    return catalogAds().filter(function (ad) {
+      if (tab.id !== "all" && adBigCat(ad) !== tab.id) return false;
+      return matchAd(ad, q);
+    }).sort(function (a, b) {
+      var ra = typeof a.rank === "number" ? a.rank : 99;
+      var rb = typeof b.rank === "number" ? b.rank : 99;
+      if (ra !== rb) return ra - rb;
+      var ds = score(b) - score(a);
+      if (ds) return ds;
+      return String(a.title || "").localeCompare(String(b.title || ""), "ja");
     });
-    var html = "";
-    order.forEach(function (cat) {
-      html += '<div class="adcat-cat"><h3>' + esc(cat) + '</h3><div class="adcat-grid">';
-      groups[cat].forEach(function (ad) { html += cardHtml(ad); });
-      html += "</div></div>";
-    });
-    return html || '<p class="adcat-none">このカテゴリの掲載案件は現在準備中です。</p>';
+  }
+
+  function gridHtml(tab, q, visible) {
+    var list = gridList(tab, q);
+    var slice = list.slice(0, visible);
+    var html = slice.length
+      ? '<div class="adcat-grid">' + slice.map(cardHtml).join("") + "</div>"
+      : '<p class="adcat-none">条件に一致する案件はありません。</p>';
+    var rest = list.length - slice.length;
+    if (rest > 0) {
+      html += '<button class="gold-more" id="adcat-more">他の提携サービスをさらに見る（残り' +
+        rest + "件）</button>";
+    }
+    return { html: html, total: list.length, shown: slice.length };
+  }
+
+  function currentTab() {
+    for (var i = 0; i < TABS.length; i++) {
+      if (TABS[i].id === catUI.tab) return TABS[i];
+    }
+    return TABS[0];
   }
 
   /* ---- 厳選ピックアップ（TOP3 プレミアムカード） ---- */
@@ -350,7 +541,7 @@
         (ad.service ? ' data-service="' + esc(ad.service) + '"' : "") + ">" +
         '<span class="pick-rank">TOP ' + n + "</span>" +
         '<div class="pick-body">' + brandHtml(ad) +
-        "<div class=\"pick-txt\"><h4>" + esc(ad.title) + '</h4>' +
+        "<div class=\"pick-txt\"><h4>" + esc(displayName(ad)) + '</h4>' +
         '<p class="pick-catch">' + esc(ad.catch) + "</p></div></div>" +
         ctaHtml(ad) + "</div>";
     }).join("");
@@ -373,7 +564,7 @@
         ? '<a class="cta-gold sm" href="' + esc(ad.url) + '" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">\u2192</span></a>'
         : '<span class="mx-off">準備中</span>';
       html += "<tr" + (ad.service ? ' data-service="' + esc(ad.service) + '"' : "") + ">" +
-        '<td class="svc" data-label="サービス">' + rk + esc(ad.title) + '<span class="pr-m">PR（広告）</span></td>' +
+        '<td class="svc" data-label="サービス">' + rk + esc(displayName(ad)) + '<span class="pr-m">PR（広告）</span></td>' +
         '<td data-label="カテゴリ">' + esc(ad.category || "その他") + "</td>" +
         '<td data-label="料金・価格">' + esc(ad.price || "\u2014") + "</td>" +
         '<td data-label="主な特徴">' + esc(ad.feature || "\u2014") + "</td>" +
@@ -402,39 +593,62 @@
   function renderCatalog() {
     var mount = document.getElementById("ad-catalog");
     if (!mount) return;
-    var ads = dedupe(window.ALL_GENRE_ADS || []);
+    var ads = catalogAds();
     if (!ads.length) return;
-
-    var tabsWrap = document.createElement("div");
-    tabsWrap.innerHTML = '<div class="adcat-tabs">' + TABS.map(function (t) {
-      return '<button class="adcat-tab' + (t.id === "all" ? " active" : "") +
-        '" data-tab="' + t.id + '">' + esc(t.label) + "</button>";
-    }).join("") + "</div>";
-
-    var body = document.createElement("div");
-    body.id = "adcat-body";
-    body.innerHTML = gridHtml(TABS[0]);
 
     var head = document.createElement("div");
     head.innerHTML = pickHtml(ads) + matrixHtml(ads);
 
+    var ctrl = document.createElement("div");
+    ctrl.innerHTML =
+      '<div class="adcat-tabs adcat-tabs-top">' + TABS.map(function (t) {
+        return '<button class="adcat-tab' + (t.id === catUI.tab ? " active" : "") +
+          '" data-tab="' + t.id + '">' + esc(t.label) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="adcat-search"><input id="adcat-q" type="search" autocomplete="off"' +
+      ' placeholder="サービス名・キーワードで検索（例：FX・光回線・音楽）" value="' +
+      esc(catUI.q) + '"></div>';
+
+    var body = document.createElement("div");
+    body.id = "adcat-body";
+    function paint() {
+      var r = gridHtml(currentTab(), catUI.q.toLowerCase(), catUI.visible);
+      body.innerHTML = '<p class="adcat-count">全' + r.total + "件中 " + r.shown +
+        "件を表示</p>" + r.html;
+      var mb = body.querySelector("#adcat-more");
+      if (mb) mb.addEventListener("click", function () {
+        catUI.visible += CAT_PAGE; paint();
+      });
+    }
+    paint();
+
     mount.innerHTML = "";
     mount.appendChild(head);
-    mount.appendChild(tabsWrap);
+    mount.appendChild(ctrl);
     mount.appendChild(body);
 
     mount.querySelectorAll(".adcat-tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        mount.querySelectorAll(".adcat-tab").forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        var tab = TABS.filter(function (t) { return t.id === btn.getAttribute("data-tab"); })[0];
-        body.innerHTML = gridHtml(tab);
+        catUI.tab = btn.getAttribute("data-tab");
+        catUI.visible = CAT_PAGE;
+        mount.querySelectorAll(".adcat-tab").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        paint();
       });
+    });
+    var q = mount.querySelector("#adcat-q");
+    if (q) q.addEventListener("input", function () {
+      catUI.q = q.value; catUI.visible = CAT_PAGE; paint();
     });
   }
 
-  /* 他スクリプト（affiliate-auto.js）と共用する描画ヘルパ */
-  window.APEX_AD_UI = { esc: esc, favicon: favicon, brand: brandHtml, cta: ctaHtml, dedupe: dedupe };
+  /* 他スクリプト（affiliate-auto.js / reviews.js）と共用する描画ヘルパ */
+  window.APEX_AD_UI = {
+    esc: esc, favicon: favicon, brand: brandHtml, cta: ctaHtml, dedupe: dedupe,
+    cleanTitle: cleanTitle, brandKey: brandKey, bigCategoryOf: bigCategoryOf,
+    displayName: displayName, bigCats: BIG_CATS, bigLabel: BIG_LABEL
+  };
 
   function boot() { render(); renderCatalog(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

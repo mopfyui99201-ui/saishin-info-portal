@@ -77,7 +77,7 @@
   function cardHtml(ad) {
     var U = window.APEX_AD_UI || {};
     var brand = U.brand ? U.brand(ad) : "";
-    var head = "<b>" + esc(ad.title) + "</b>";
+    var head = "<b>" + esc(U.displayName ? U.displayName(ad) : ad.title) + "</b>";
     var sub = ad.catch ? "<span>" + esc(ad.catch) + "</span>" : "";
     var ctaTxt = ad.cta || "詳しく見る";
     var inner = brand + '<span class="aff-txt">' + head + sub + "</span>" +

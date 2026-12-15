@@ -69,7 +69,8 @@ function load(f) {
 }
 
 /* 読込順は index.html の script 順に合わせる */
-["appstore-config.js", "affiliate-config.js", "reviews.js", "apex.js"].forEach(load);
+["appstore-config.js", "affiliate-ingested.js", "review-meta.js",
+ "affiliate-config.js", "reviews.js", "apex.js"].forEach(load);
 
 /* reviews.js / apex.js は非同期(fetch/DOMContentLoaded)なので少し待つ */
 setTimeout(() => {
@@ -79,12 +80,12 @@ setTimeout(() => {
     reviewApp: els["review-app"] ? els["review-app"].innerHTML : "",
     adSlot: adSlots[0] ? adSlots[0].innerHTML : ""
   };
-  // ad-catalog: renderCatalog は head/tabsWrap/body を appendChild する
+  // ad-catalog: renderCatalog は head/ctrl/body を appendChild する
   const cat = els["ad-catalog"];
   if (cat && cat.children.length >= 3) {
     out.adCatalog =
-      cat.children[0].innerHTML +          // rank + matrix
-      cat.children[1].innerHTML +          // tabs
+      cat.children[0].innerHTML +          // pick + matrix
+      cat.children[1].innerHTML +          // tabs + search
       '<div id="adcat-body">' + cat.children[2].innerHTML + "</div>";
   } else {
     out.adCatalog = "";

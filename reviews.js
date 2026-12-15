@@ -13,7 +13,10 @@
   var NG_WORDS = ["死ね", "殺す", "乞食", "きもい", "キモい", "うざい", "ウザい", "ブス", "バカ", "ばか", "アホ", "あほ", "クズ", "くず", "詐欺確定", "死"];
   var URL_RE = /(https?:\/\/|www\.|[a-z0-9-]+\.(com|jp|net|org|io|co|me|info|xyz|site|top)\b)/i;
 
-  var state = { services: {}, reviews: [], filter: "all", data: null };
+  var PAGE = 6;
+  var state = { services: {}, reviews: [], cat: "all", q: "", svc: null,
+                visible: PAGE, data: null };
+  var UI = window.APEX_AD_UI || {};
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -64,16 +67,28 @@
     return { avg: sum / list.length, count: list.length, dist: dist };
   }
 
+  /* ---- サービス表示名・カテゴリ（長い広告文を正式名へ自動整形） ---- */
+  function svcInfo(key) {
+    var s = state.services[key] || {};
+    var raw = s.name || key;
+    var name = UI.cleanTitle ? UI.cleanTitle(raw) : raw;
+    var cat = UI.bigCategoryOf
+      ? UI.bigCategoryOf(s.cat, raw + " " + name)
+      : "biz";
+    return { name: name, cat: cat, rawCat: s.cat || "" };
+  }
+
   /* ---- レンダリング ---- */
   function reviewCard(r) {
-    var svcName = (state.services[r.service] || {}).name || r.service;
+    var info = svcInfo(r.service);
     var d = r.ts ? new Date(r.ts) : null;
     var dateStr = d ? (d.getFullYear() + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + ("0" + d.getDate()).slice(-2)) : "";
     var pin = r.pin ? '<span class="rv-pin">PIN</span>' : "";
     var local = r.local ? '<span class="rv-local">投稿</span>' : "";
     return '<div class="rv-card" data-svc="' + esc(r.service) + '">' +
       '<div class="rv-head"><span class="rv-nick">' + esc(r.nick || "匿名") + "</span>" +
-      '<span class="rv-svc">' + esc(svcName) + "</span>" + pin + local +
+      '<button type="button" class="rv-svc rv-svc-btn" data-goto="' + esc(r.service) + '">' +
+      esc(info.name) + "</button>" + pin + local +
       '<span class="rv-date">' + dateStr + "</span></div>" +
       '<div class="rv-rate">' + starsHtml(r.rating) + "</div>" +
       '<p class="rv-body">' + esc(r.body) + "</p></div>";
@@ -90,56 +105,83 @@
     return h + "</div>";
   }
 
+  /* ---- 絞り込み ---- */
+  function filteredReviews() {
+    var q = (state.q || "").trim().toLowerCase();
+    return state.reviews.filter(function (r) {
+      var s = state.services[r.service] || {};
+      if (state.svc && r.service !== state.svc) return false;
+      var info = svcInfo(r.service);
+      if (state.cat !== "all" && info.cat !== state.cat) return false;
+      if (q) {
+        var hay = (info.name + " " + (s.name || "") + " " + info.rawCat + " " +
+          (r.body || "") + " " + (r.nick || "")).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
   function render() {
     var mount = document.getElementById("review-app");
     if (!mount || !state.data) return;
 
-    var svcKeys = Object.keys(state.services);
-    /* タブ */
-    var tabs = '<button class="rv-tab' + (state.filter === "all" ? " active" : "") + '" data-f="all">すべて</button>' +
-      svcKeys.map(function (k) {
-        return '<button class="rv-tab' + (state.filter === k ? " active" : "") + '" data-f="' + k + '">' +
-          esc(state.services[k].name) + "</button>";
-      }).join("");
+    var ae = (typeof document !== "undefined") ? document.activeElement : null;
+    var refocus = ae && ae.id === "rv-q";
+    var selS = refocus ? ae.selectionStart : 0;
+    var selE = refocus ? ae.selectionEnd : 0;
 
-    /* サマリーカード */
-    var summaries = svcKeys.map(function (k) {
-      var s = state.services[k], st = stats(k);
-      var active = state.filter === k ? " active" : "";
-      var mc = "";
-      if (s.merit && s.merit.length) {
-        mc += '<div class="rv-mc"><span class="rv-mc-tag merit">MERIT</span>' +
-          s.merit.slice(0, 2).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>";
-      }
-      if (s.caution && s.caution.length) {
-        mc += '<div class="rv-mc"><span class="rv-mc-tag caution">CAUTION</span>' +
-          s.caution.slice(0, 2).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>";
-      }
-      return '<div class="rv-sum' + active + '" data-goto="' + k + '">' +
-        '<div class="rv-sum-name">' + esc(s.name) + '</div>' +
-        '<div class="rv-sum-cat">' + esc(s.cat || "") + "</div>" +
-        '<div class="rv-sum-score"><span class="rv-avg">' + (st.count ? st.avg.toFixed(1) : "—") + "</span>" +
-        starsHtml(st.count ? Math.round(st.avg) : 0) + "</div>" +
-        '<div class="rv-sum-count">' + st.count + "件の口コミ</div>" +
-        distributionBar(st.dist, st.count) + mc + "</div>";
+    /* 大カテゴリタブ（6種） */
+    var cats = UI.bigCats || [{ id: "all", label: "すべて" }];
+    var tabs = cats.map(function (c) {
+      return '<button class="rv-tab' + (state.cat === c.id ? " active" : "") +
+        '" data-cat="' + c.id + '">' + esc(c.label) + "</button>";
     }).join("");
 
-    /* 一覧 */
-    var list = state.filter === "all" ? state.reviews.slice() : svcReviews(state.filter);
-    list.sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.ts || 0) - (a.ts || 0); });
-    var listHtml = list.length
-      ? list.map(reviewCard).join("")
-      : '<p class="rv-empty">このサービスの口コミはまだありません。最初の投稿をお待ちしています。</p>';
+    /* サービス絞り込みチップ */
+    var chip = "";
+    if (state.svc && state.services[state.svc]) {
+      chip = '<button type="button" class="rv-chip" id="rv-chip">' +
+        esc(svcInfo(state.svc).name) + " ×</button>";
+    }
+
+    /* 一覧（ピン留め→評価順→新着順、6件ずつ） */
+    var list = filteredReviews().sort(function (a, b) {
+      return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) ||
+        ((parseInt(b.rating, 10) || 0) - (parseInt(a.rating, 10) || 0)) ||
+        (b.ts || 0) - (a.ts || 0);
+    });
+    var total = list.length;
+    var shown = Math.min(state.visible, total);
+    var slice = list.slice(0, shown);
+    var avg = total ? (list.reduce(function (s, r) {
+      return s + (parseInt(r.rating, 10) || 0);
+    }, 0) / total).toFixed(1) : "—";
+    var meta = '<p class="rv-meta">全' + total + "件中 " + shown +
+      "件を表示 ・ 平均評価 " + avg + "</p>";
+    var listHtml = slice.length
+      ? slice.map(reviewCard).join("")
+      : '<p class="rv-empty">条件に一致する口コミはありません。</p>';
+    var more = (total > shown)
+      ? '<button type="button" class="gold-more" id="rv-more">他の口コミをさらに見る（残り' +
+        (total - shown) + "件）</button>"
+      : "";
 
     /* 投稿フォーム */
+    var svcKeys = Object.keys(state.services);
     var opts = svcKeys.map(function (k) {
-      return '<option value="' + k + '">' + esc(state.services[k].name) + "</option>";
+      return '<option value="' + k + '">' + esc(svcInfo(k).name) + "</option>";
     }).join("");
 
     mount.innerHTML =
-      '<div class="rv-tabs">' + tabs + "</div>" +
-      '<div class="rv-sum-grid">' + summaries + "</div>" +
+      '<div class="rv-controls">' +
+      '<div class="rv-cat-tabs">' + tabs + "</div>" +
+      '<div class="rv-search"><input id="rv-q" type="search" autocomplete="off"' +
+      ' placeholder="サービス名・キーワードで検索（例：FX・光回線・音楽）" value="' +
+      esc(state.q) + '">' + chip + "</div></div>" +
+      meta +
       '<div class="rv-list">' + listHtml + "</div>" +
+      '<div class="rv-more-wrap">' + more + "</div>" +
       '<div class="rv-form-box"><h3 class="rv-form-title">口コミを投稿する</h3>' +
       '<div class="rv-form-row"><label>サービス</label><select id="rvf-svc">' + opts + "</select></div>" +
       '<div class="rv-form-row"><label>ニックネーム（未入力は匿名）</label><input type="text" id="rvf-nick" maxlength="20" placeholder="匿名"></div>' +
@@ -156,12 +198,37 @@
       '<p class="rv-disclaimer">' + esc((state.data && state.data.disclaimer) ||
         "※Web上の利用者の評判・公式サービス仕様をもとに独自集計・要約した参考レビューです。") + "</p>";
 
+    if (refocus) {
+      var qi = mount.querySelector("#rv-q");
+      if (qi) {
+        qi.focus();
+        try { qi.setSelectionRange(selS, selE); } catch (e) {}
+      }
+    }
+
     /* イベント */
-    mount.querySelectorAll(".rv-tab").forEach(function (b) {
-      b.addEventListener("click", function () { state.filter = b.getAttribute("data-f"); render(); });
+    mount.querySelectorAll(".rv-cat-tabs .rv-tab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.cat = b.getAttribute("data-cat"); state.visible = PAGE; render();
+      });
     });
-    mount.querySelectorAll(".rv-sum").forEach(function (c) {
-      c.addEventListener("click", function () { state.filter = c.getAttribute("data-goto"); render(); });
+    var qin = mount.querySelector("#rv-q");
+    if (qin) qin.addEventListener("input", function () {
+      state.q = qin.value; state.visible = PAGE; render();
+    });
+    var chipBtn = mount.querySelector("#rv-chip");
+    if (chipBtn) chipBtn.addEventListener("click", function () {
+      state.svc = null; state.visible = PAGE; render();
+    });
+    var moreBtn = mount.querySelector("#rv-more");
+    if (moreBtn) moreBtn.addEventListener("click", function () {
+      state.visible += PAGE; render();
+    });
+    mount.querySelectorAll(".rv-svc-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.svc = b.getAttribute("data-goto"); state.cat = "all";
+        state.visible = PAGE; render();
+      });
     });
     var picked = 0;
     var starBtns = mount.querySelectorAll(".rv-starbtn");
@@ -195,7 +262,7 @@
       });
       saveLocal(list);
       mergeLocal();
-      state.filter = svc;
+      state.svc = svc; state.cat = "all"; state.visible = PAGE;
       render();
       msg = mount.querySelector("#rvf-msg");
       msg.textContent = "投稿しました。ありがとうございます。"; msg.className = "rv-form-msg ok";
@@ -228,7 +295,7 @@
         '<span class="rv-badge-count">(' + st.count + ")</span>";
       badge.addEventListener("click", function (ev) {
         ev.preventDefault();
-        state.filter = svc;
+        state.svc = svc; state.cat = "all"; state.visible = PAGE;
         render();
         if (window.APEX_SHOW_PANEL) window.APEX_SHOW_PANEL("reviews", false);
         var sec = document.getElementById("reviews");
@@ -248,7 +315,7 @@
   /* ---- ハッシュルーティング: #reviews/<service> ---- */
   function parseHash() {
     var m = /#reviews\/([a-z_]+)/.exec(location.hash || "");
-    if (m && state.services[m[1]]) state.filter = m[1];
+    if (m && state.services[m[1]]) state.svc = m[1];
   }
 
   function boot() {
@@ -261,9 +328,9 @@
       decorateCards();
     });
     window.addEventListener("hashchange", function () {
-      var before = state.filter;
+      var before = state.svc;
       parseHash();
-      if (state.filter !== before) render();
+      if (state.svc !== before) render();
     });
     /* カタログのタブ切替で再描画されるカードにもバッジを再付与 */
     document.addEventListener("click", function (ev) {

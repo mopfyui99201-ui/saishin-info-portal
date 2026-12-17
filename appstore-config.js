@@ -149,7 +149,7 @@ window.KAIRI_APPS = [
     support: "support.html#kairos-fx",
     privacy: "privacy.html",
         snsX: "https://x.com/kairos_fx_lab",
-    snsIg: "https://www.instagram.com/boduoxiuzao/",
+    snsIg: "https://www.instagram.com/kairos_fx_data/",
     snsLabel: "@kairos_fx_lab",
     article: "articles/fx-risk-reward-calculation.html",
     partnerId: "dmm_fx",

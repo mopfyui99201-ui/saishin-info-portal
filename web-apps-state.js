@@ -5,7 +5,7 @@
 window.KAIRI_WEB_TRIAL = {
   "mode": "countdown",
   "closeTargetDate": "2026-12-31T23:59:00+09:00",
-  "updatedAt": "2026-12-18T07:45:00+09:00",
+  "updatedAt": "2026-12-17T22:46:26.107Z",
   "order": [
     "keiba",
     "toto",

@@ -162,7 +162,9 @@
       "件を表示 ・ 平均評価 " + avg + "</p>";
     var listHtml = slice.length
       ? slice.map(reviewCard).join("")
-      : '<p class="rv-empty">条件に一致する口コミはありません。</p>';
+      : '<p class="rv-empty">' + (state.reviews.length
+          ? "条件に一致する口コミはありません。"
+          : "まだ口コミは投稿されていません。実際に利用したサービスの感想をぜひご投稿ください。") + "</p>";
     var more = (total > shown)
       ? '<button type="button" class="gold-more" id="rv-more">他の口コミをさらに見る（残り' +
         (total - shown) + "件）</button>"
@@ -197,7 +199,7 @@
       '<p class="rv-form-note">※ 投稿はこのブラウザに保存され、即時反映されます。URLを含む投稿や不適切な内容は自動的にブロックされます。</p>' +
       "</div>" +
       '<p class="rv-disclaimer">' + esc((state.data && state.data.disclaimer) ||
-        "※Web上の利用者の評判・公式サービス仕様をもとに独自集計・要約した参考レビューです。") + "</p>";
+        "※投稿された口コミは利用者の実際の感想です。URLを含む投稿や不適切な表現は自動的にブロックされます。") + "</p>";
 
     if (refocus) {
       var qi = mount.querySelector("#rv-q");

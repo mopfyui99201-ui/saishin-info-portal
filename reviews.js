@@ -85,10 +85,18 @@
     var dateStr = d ? (d.getFullYear() + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + ("0" + d.getDate()).slice(-2)) : "";
     var pin = r.pin ? '<span class="rv-pin">PIN</span>' : "";
     var local = r.local ? '<span class="rv-local">投稿</span>' : "";
+    var srcTag = "";
+    if (r.source_label) {
+      if (r.source_url && /^https:\/\//.test(r.source_url)) {
+        srcTag = '<a class="rv-src" href="' + esc(r.source_url) + '" target="_blank" rel="noopener noreferrer">出典: ' + esc(r.source_label) + "</a>";
+      } else {
+        srcTag = '<span class="rv-src">出典: ' + esc(r.source_label) + "</span>";
+      }
+    }
     return '<div class="rv-card" data-svc="' + esc(r.service) + '">' +
       '<div class="rv-head"><span class="rv-nick">' + esc(r.nick || "匿名") + "</span>" +
       '<button type="button" class="rv-svc rv-svc-btn" data-goto="' + esc(r.service) + '">' +
-      esc(info.name) + "</button>" + pin + local +
+      esc(info.name) + "</button>" + pin + local + srcTag +
       '<span class="rv-date">' + dateStr + "</span></div>" +
       '<div class="rv-rate">' + starsHtml(r.rating) + "</div>" +
       '<p class="rv-body">' + esc(r.body) + "</p></div>";
@@ -146,10 +154,9 @@
         esc(svcInfo(state.svc).name) + " ×</button>";
     }
 
-    /* 一覧（ピン留め→評価順→新着順、6件ずつ） */
+    /* 一覧（ピン留め→新着順、6件ずつ） */
     var list = filteredReviews().sort(function (a, b) {
       return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) ||
-        ((parseInt(b.rating, 10) || 0) - (parseInt(a.rating, 10) || 0)) ||
         (b.ts || 0) - (a.ts || 0);
     });
     var total = list.length;
@@ -317,7 +324,7 @@
 
   /* ---- ハッシュルーティング: #reviews/<service> ---- */
   function parseHash() {
-    var m = /#reviews\/([a-z_]+)/.exec(location.hash || "");
+    var m = /#reviews\/([a-z0-9_-]+)/i.exec(location.hash || "");
     if (m && state.services[m[1]]) state.svc = m[1];
   }
 

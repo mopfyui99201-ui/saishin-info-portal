@@ -50,7 +50,13 @@
       tagline: "お笑い成長＆期待値シミュレーション（無料）",
       price: "無料プレイ ／ 全11話",
       url: "https://apps.apple.com/jp/iphone/search?term=%E8%88%9E%E5%8F%B0%E8%A3%8F%E3%81%AE%E3%83%95%E3%83%AB%E3%83%AC%E3%83%90%E8%8A%B8%E4%BA%BA",
-      support: "" }
+      support: "" },
+    { id: "luxe", name: "LUXE AVENUE - Tokyo", icon: "luxe-avenue.png",
+      tagline: "超高級セレブ街ドット絵ライフ・シミュレーション",
+      price: "基本プレイ無料（Web版 永久稼働 / macOS審査中）",
+      url: "https://luxe-avenue-tokyo.netlify.app",
+      ctaLabel: "Web版ですぐ遊ぶ（無料）",
+      support: "https://luxe-avenue-tokyo.netlify.app/support.html" }
   ];
 
   var LS_MODE = "kt_migration_mode", LS_TARGET = "kt_close_target", SS_PROMO = "kt_promo_dismissed",
@@ -62,7 +68,7 @@
   var CSS = [
     "#kt-mig-root,#kt-mig-root *{box-sizing:border-box}",
     "#kt-mig-bar{position:relative;z-index:2147483000;background:linear-gradient(90deg,#05070B,#12100a 50%,#05070B);border-bottom:1px solid rgba(212,175,55,.45);color:#F2E7C8;font:600 13px/1.5 -apple-system,'Hiragino Sans',sans-serif;padding:9px 44px 9px 14px;text-align:center;letter-spacing:.02em}#kt-mig-bar b{color:#D4AF37;font-variant-numeric:tabular-nums}#kt-mig-bar .x{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:#8a93a3;font-size:15px;border:0;background:none}",
-    "#kt-mig-promo{position:fixed;right:14px;bottom:14px;z-index:2147482000;background:linear-gradient(160deg,#0b0e14,#05070B);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:10px 12px;box-shadow:0 10px 34px rgba(0,0,0,.6);max-width:min(340px,92vw)}#kt-mig-promo .ttl{color:#D4AF37;font:600 11px/1.4 Georgia,serif;letter-spacing:.12em;margin:0 0 8px}#kt-mig-promo .row{display:flex;gap:8px;align-items:center}#kt-mig-promo .ic{width:38px;height:38px;flex:0 0 auto;border-radius:10px;border:1px solid rgba(212,175,55,.45);cursor:pointer}#kt-mig-promo .go{margin-left:auto;background:linear-gradient(180deg,#E7CD82,#C9A233);color:#1a1607;border:0;border-radius:8px;font:700 11px/1 -apple-system,sans-serif;padding:8px 10px;cursor:pointer}#kt-mig-promo .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#8a93a3;cursor:pointer;font-size:13px}",
+    "#kt-mig-promo{position:fixed;right:14px;bottom:14px;z-index:2147482000;background:linear-gradient(160deg,#0b0e14,#05070B);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:10px 12px;box-shadow:0 10px 34px rgba(0,0,0,.6);max-width:min(390px,94vw)}#kt-mig-promo .ttl{color:#D4AF37;font:600 11px/1.4 Georgia,serif;letter-spacing:.12em;margin:0 0 8px}#kt-mig-promo .row{display:flex;gap:6px;align-items:center}#kt-mig-promo .ic{width:34px;height:34px;flex:0 0 auto;border-radius:9px;border:1px solid rgba(212,175,55,.45);cursor:pointer}#kt-mig-promo .go{margin-left:auto;background:linear-gradient(180deg,#E7CD82,#C9A233);color:#1a1607;border:0;border-radius:8px;font:700 11px/1 -apple-system,sans-serif;padding:8px 10px;cursor:pointer;white-space:nowrap}#kt-mig-promo .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#8a93a3;cursor:pointer;font-size:13px}",
     "#kt-mig-modal{position:fixed;inset:0;z-index:2147483600;background:rgba(3,4,7,.82);display:none;overflow-y:auto;padding:24px 14px}#kt-mig-modal.on{display:block}#kt-mig-modal .box{max-width:760px;margin:24px auto;background:#05070B;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px}#kt-mig-modal h2{font:600 17px/1.4 Georgia,serif;color:#D4AF37;letter-spacing:.14em;margin:0 0 4px}#kt-mig-modal p.sub{color:#9aa3b2;font:400 12px/1.6 sans-serif;margin:0 0 18px}#kt-mig-modal .grid,#kt-mig-landing .grid,#kt-mig-finale .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}",
     ".kt-app{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.22);border-radius:12px;padding:14px}.kt-app img{width:56px;height:56px;border-radius:13px;border:1px solid rgba(212,175,55,.5)}.kt-app h3{font:600 14px/1.4 Georgia,serif;color:#F2E7C8;margin:8px 0 4px}.kt-app .tag{color:#9aa3b2;font-size:11.5px;line-height:1.5;margin:0 0 8px}.kt-app .price{color:#D4AF37;font-size:11px;margin-bottom:10px}.kt-app a.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#E7CD82,#C9A233);color:#1a1607;font:700 12px/1 sans-serif;border-radius:8px;padding:9px}.kt-app a.sup{display:block;text-align:center;margin-top:7px;color:#8a93a3;font-size:11px;text-decoration:none}",
     "#kt-mig-close{position:fixed;top:16px;right:18px;z-index:2147483601;background:none;border:1px solid rgba(212,175,55,.5);color:#D4AF37;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px}",
@@ -112,12 +118,14 @@
   function appCard(a) {
     var sup = a.support
       ? '<a class="sup" href="' + esc(a.support) + '" target="_blank" rel="noopener">サポートページ</a>' : "";
+    var isStore = /^https:\/\/apps\.apple\.com\//i.test(String(a.url || ""));
+    var btnLabel = isStore ? "App Store でダウンロード" : (a.ctaLabel || "Web版ですぐ遊ぶ（無料）");
     return '<div class="kt-app">' +
       '<img src="' + esc(CONFIG.ICON_BASE + a.icon) + '" alt="' + esc(a.name) + '" loading="lazy">' +
       '<h3>' + esc(a.name) + '</h3>' +
       '<p class="tag">' + esc(a.tagline) + '</p>' +
       '<div class="price">' + esc(a.price) + '</div>' +
-      '<a class="btn" href="' + esc(a.url) + '" target="_blank" rel="noopener">App Store でダウンロード</a>' +
+      '<a class="btn" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(btnLabel) + '</a>' +
       sup + '</div>';
   }
 
@@ -280,7 +288,7 @@
       APPS.map(function (a) {
         return '<img class="ic" src="' + esc(CONFIG.ICON_BASE + a.icon) +
           '" alt="' + esc(a.name) + '" title="' + esc(a.name) + '">';
-      }).join("") + '<button class="go">5アプリを見る</button></div>';
+      }).join("") + '<button class="go">6アプリを見る</button></div>';
     promo.querySelector(".x").addEventListener("click", function () {
       promo.style.display = "none"; ssSet(SS_PROMO, "1");
     });
@@ -291,7 +299,7 @@
     modal.id = "kt-mig-modal";
     modal.innerHTML = '<button id="kt-mig-close" title="閉じる">&times;</button><div class="box">' +
       '<h2>KAIRI TERMINAL SERIES</h2>' +
-      '<p class="sub">公式iOSアプリ（App Store）— 5アプリ ラインナップ</p>' +
+      '<p class="sub">公式iOS / macOS / Webアプリ — 6アプリ ラインナップ</p>' +
       '<div class="grid">' + APPS.map(appCard).join("") + '</div></div>';
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     modal.querySelector("#kt-mig-close").addEventListener("click", closeModal);

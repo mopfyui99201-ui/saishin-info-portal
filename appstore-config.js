@@ -1,5 +1,5 @@
 /* =========================================================================
- * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全5アプリ）
+ * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全6アプリ）
  * =========================================================================
  *  ★★★ 審査通過後にやることは、たった1つ ★★★
  *  ─────────────────────────────────────────────
@@ -17,17 +17,19 @@
  *    そちらが優先して使用されます（AETHER COMMAND の一括反映が自動で入稿）。
  * ========================================================================= */
 
-/* ★ここ1箇所を書き換えるだけで全5アプリの App Store リンクが一括反映されます★ */
+/* ★ここ1箇所を書き換えるだけで全6アプリの App Store リンクが一括反映されます★ */
 window.KAIRI_APPS_META = {
   /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.fulllevercomedian2026） */
   comedian: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
-  /* 2. 『KAIROS FX』（FX分析ツール） */
+  /* 2. 『LUXE AVENUE - Tokyo』（超高級セレブ街ドット絵ライフ・シミュレーション / Apple ID: 6848663995 / macOS 1.0 審査待ち） */
+  luxe:     { appleId: "", url: "", pendingAppleId: "6848663995", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#luxe-avenue" },
+  /* 3. 『KAIROS FX』（FX分析ツール） */
   kairos:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" },
-  /* 3. 『EQUUS AI』（競馬データ分析） */
+  /* 4. 『EQUUS AI』（競馬データ分析） */
   equus:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" },
-  /* 4. 『STRIKER TERMINAL』（toto・サッカー分析） */
+  /* 5. 『STRIKER TERMINAL』（toto・サッカー分析） */
   striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" },
-  /* 5. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
+  /* 6. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
   crown:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" }
 };
 
@@ -100,6 +102,29 @@ window.KAIRI_COMEDIAN_PROMO = {
   statusLabel: "iOSアプリ版 近日公開（現在 App Store 審査中）",
   statusNote: "Web版からさらに進化し、まもなく App Store でリリース予定｜iOS / iPadOS 無料",
   previewStats: ["全11話・1話3分", "放置収益システム", "4大シミュレーター内蔵"]
+};
+
+/* =========================================================================
+ * 新作ゲーム『LUXE AVENUE - Tokyo（リュクス・アベニュー）』特設プロモーション設定
+ * ========================================================================= */
+window.KAIRI_LUXE_PROMO = {
+  name: "LUXE AVENUE - Tokyo",
+  jp: "リュクス・アベニュー",
+  label: "新作ドット絵ライフ＆裏街ゲーム（Web版 永久稼働中）",
+  icon: "assets/series/luxe-avenue.png",
+  catch: "表は超高級セレブ街、裏は白熱のサイバー攻防＆遊技場——高精細ドット絵で遊ぶ着せ替え・カプセルガチャ・ZERO-DAY ARENA No.2・PACHINKO PARLOR No.3 を完全収録！",
+  features: [
+    "高精細ドット絵アバター着せ替え＆2種類のテーマ別カプセルガチャ（GALERIE CAPSULE）",
+    "白熱のリアルタイム・ハッカーバトル「ZERO-DAY ARENA No.2」搭載",
+    "88台稼働のネオン遊技場「PACHINKO PARLOR No.3」＆秘密の隠し部屋探索"
+  ],
+  meta: ["Web版（全端末対応・永久稼働）", "Mac App Store（macOS 1.0 審査待ち）", "基本プレイ無料"],
+  webUrl: "https://luxe-avenue-tokyo.netlify.app",
+  supportUrl: "https://luxe-avenue-tokyo.netlify.app/support.html",
+  privacyUrl: "https://luxe-avenue-tokyo.netlify.app/privacy.html",
+  appleId: "6848663995",
+  statusLabel: "Mac App Store（近日公開 / 審査中）",
+  statusNote: "macOS 1.0 審査待ち（公開準備中）｜Apple ID: 6848663995"
 };
 
 /* ブランドロゴ（Hg kairi 星図エンブレム） */

@@ -77,6 +77,7 @@ setTimeout(() => {
   const out = {
     showcase: els["apex-showcase"] ? els["apex-showcase"].innerHTML : "",
     comedian: els["comedian-promo"] ? els["comedian-promo"].innerHTML : "",
+    luxe: els["luxe-avenue"] ? els["luxe-avenue"].innerHTML : "",
     reviewApp: els["review-app"] ? els["review-app"].innerHTML : "",
     adSlot: adSlots[0] ? adSlots[0].innerHTML : ""
   };

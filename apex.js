@@ -163,6 +163,45 @@
       "</div>";
   }
 
+  /* ---- 特設プロモーション（新作ドット絵ゲーム『LUXE AVENUE - Tokyo』） ---- */
+  function renderLuxePromo() {
+    var mount = document.getElementById("luxe-avenue");
+    var p = window.KAIRI_LUXE_PROMO;
+    if (!mount || !p) return;
+    var r = window.resolveAppStore ? window.resolveAppStore("luxe") : { href: "", live: false };
+    var feats = (p.features || []).map(function (f) {
+      return "<li>" + esc(f) + "</li>";
+    }).join("");
+    var meta = (p.meta || []).map(function (m) {
+      return "<span>" + esc(m) + "</span>";
+    }).join("");
+    var macAction = r.live
+      ? '<a class="cp-mac-live" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-luxe-mas">Mac App Storeでダウンロード（公開中）</a>'
+      : '<div class="cp-status luxe-mas-badge"><span class="cp-dot"></span><b>' +
+          esc(p.statusLabel || "Mac App Store（近日公開 / 審査中）") + '</b><span class="cp-note">' +
+          esc(p.statusNote || "macOS 1.0 審査待ち（公開準備中）") + "</span></div>";
+    mount.innerHTML =
+      '<div class="cp-card luxe-card">' +
+        '<div class="cp-shine"></div>' +
+        '<div class="cp-badge">' + esc(p.label || "") + "</div>" +
+        '<img class="cp-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' アイコン" loading="lazy">' +
+        '<div class="cp-body">' +
+          '<h3 class="cp-name">' + esc(p.name) + ' <span class="cp-jp">（' + esc(p.jp || "") + "）</span></h3>" +
+          '<p class="cp-catch">' + esc(p.catch) + "</p>" +
+          '<ul class="cp-feat">' + feats + "</ul>" +
+          '<div class="cp-meta">' + meta + "</div>" +
+          '<div class="cp-actions">' +
+            '<a class="cp-dl" href="' + esc(p.webUrl) + '" target="_blank" rel="noopener" data-track="app-luxe-web">ブラウザですぐ遊ぶ（Web版）</a>' +
+            macAction +
+          "</div>" +
+          '<div class="cp-links">' +
+            '<a href="' + esc(p.supportUrl) + '" target="_blank" rel="noopener">サポート・FAQ</a>' +
+            '<a href="' + esc(p.privacyUrl) + '" target="_blank" rel="noopener">プライバシーポリシー</a>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+  }
+
   /* ---- コラム等の静的アプリリンク（[data-app]）も一元管理に連動 ---- */
   function syncAppLinks() {
     if (!window.resolveAppStore) return;
@@ -182,6 +221,7 @@
   function boot() {
     renderShowcase();
     renderComedianPromo();
+    renderLuxePromo();
     syncAppLinks();
     trackPV();
     trackClicks();

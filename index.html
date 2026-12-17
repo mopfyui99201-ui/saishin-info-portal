@@ -181,7 +181,7 @@
   .sec-head p { font-size: .82rem; color: #8b93a3; margin: 0; letter-spacing: .04em; }
   .sec-head .orn { color: #d4af37; opacity: .7; letter-spacing: .5em; font-size: .8rem; }
 
-  /* ---- 4アプリショーケース（立体ゴールドカード） ---- */
+  /* ---- 6アプリショーケース（立体ゴールドカード） ---- */
   .apex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
   .apex-card {
     position: relative; border-radius: 18px; padding: 22px 18px 18px; text-align: center;
@@ -592,6 +592,27 @@
     text-align: center; font-size: .72rem; color: #8b93a3; letter-spacing: .08em;
     margin: 0 0 14px;
   }
+  .rv-meta-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 14px; margin: 0 0 14px;
+  }
+  .rv-meta-bar .rv-meta { margin: 0; text-align: left; }
+  .rv-sort-wrap {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .72rem; color: #8b93a3; letter-spacing: .05em;
+  }
+  .rv-sort-lbl { white-space: nowrap; }
+  .rv-sort {
+    min-height: 36px; padding: 6px 12px; border-radius: 18px;
+    border: 1px solid rgba(212,175,55,.45); background: rgba(10,14,24,.88);
+    color: #f0d68a; font-family: inherit; font-size: .78rem; font-weight: 600;
+    cursor: pointer; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .rv-sort:focus { border-color: #d4af37; box-shadow: 0 0 12px rgba(212,175,55,.25); }
+  @media (max-width: 560px) {
+    .rv-meta-bar { justify-content: center; }
+    .rv-meta-bar .rv-meta { width: 100%; text-align: center; }
+  }
   .rv-svc-btn {
     cursor: pointer; font-family: inherit; background: none;
     transition: border-color .2s, color .2s;
@@ -787,13 +808,13 @@
   <!-- ================= 項目別ナビゲーション ================= -->
   <nav class="mainnav" id="mainnav">
     <a class="mn-brand" href="#panel-apps" data-panel="apps">APEX INSIGHT</a>
-    <button class="mn-tab active" data-panel="apps"><i>01</i>公式iOSアプリ 4選</button>
+    <button class="mn-tab active" data-panel="apps"><i>01</i>公式iOSアプリ 6選</button>
     <button class="mn-tab" data-panel="ads"><i>02</i>提携サービス比較・広告</button>
     <button class="mn-tab" data-panel="columns"><i>03</i>実践分析コラム</button>
     <button class="mn-tab" data-panel="reviews"><i>04</i>提携サービス口コミ</button>
   </nav>
 
-  <!-- ================= 01. エントランス＋自社4アプリ ================= -->
+  <!-- ================= 01. エントランス＋自社6アプリ ================= -->
   <section class="mpanel active" id="panel-apps" data-panel="apps">
     <header class="hero">
       <div class="brand-row">
@@ -826,7 +847,7 @@
     <section class="block">
       <div class="sec-head">
         <div class="orn">◆ ◆ ◆</div>
-        <h2>公式プロダクト — iOSアプリ版 近日公開（4選）</h2>
+        <h2>公式プロダクト — iOSアプリ版 近日公開（6選）</h2>
         <p>Web版から進化し、App Store でまもなくリリース（現在 App Store 審査中）。各アプリカードは専門SNS直通アンカー（#kairos-fx / #equus-ai / #striker-terminal / #crown-counter）に対応しています。</p>
       </div>
       <div class="apex-grid" id="apex-showcase"><div class="apex-card" id="kairos-fx" data-app-card="kairos"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><div class="preview-chip">APP PREVIEW // 30+通貨 × 9時間足</div><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" data-track="app-kairos">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#kairos-fx">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/kairos_fx_lab" target="_blank" rel="noopener">X @kairos_fx_lab をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/boduoxiuzao/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/fx-risk-reward-calculation.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：DMM FXで取引環境を準備 ▸</a></div><div class="apex-card" id="equus-ai" data-app-card="equus"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><div class="preview-chip">APP PREVIEW // 5大ファクター × ケリー配分</div><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" data-track="app-equus">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#equus-ai">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/equus_ai_keiba" target="_blank" rel="noopener">X @equus_ai_keiba をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/equus_ai_keiba/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/keiba-expected-value-kelly.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：資産運用・投資基礎を無料でチェック ▸</a></div><div class="apex-card" id="striker-terminal" data-app-card="striker"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><div class="preview-chip">APP PREVIEW // AI勝敗確率 × マルチ最適化</div><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" data-track="app-striker">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#striker-terminal">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/striker_toto_ai" target="_blank" rel="noopener">X @striker_toto_ai をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/striker_toto_ai/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/toto-multi-optimization.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦 ▸</a></div><div class="apex-card" id="crown-counter" data-app-card="crown"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><div class="preview-chip">APP PREVIEW // 30φ設定推測 × 収支記録</div><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" data-track="app-crown">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#crown-counter">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/crown_slot30" target="_blank" rel="noopener">X @crown_slot30 をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/crown_slot30/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/30phi-okisuro-setting-guide.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：楽天ミュージック60日間無料キャンペーン ▸</a></div></div>

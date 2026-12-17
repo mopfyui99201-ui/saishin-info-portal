@@ -14,8 +14,14 @@
   var URL_RE = /(https?:\/\/|www\.|[a-z0-9-]+\.(com|jp|net|org|io|co|me|info|xyz|site|top)\b)/i;
 
   var PAGE = 6;
+  var SORT_OPTIONS = [
+    { id: "rating_desc", label: "評価が高い順" },
+    { id: "rating_asc", label: "評価が低い順" },
+    { id: "newest", label: "新しい投稿順" },
+    { id: "oldest", label: "古い投稿順" }
+  ];
   var state = { services: {}, reviews: [], cat: "all", q: "", svc: null,
-                visible: PAGE, data: null };
+                sort: "rating_desc", visible: PAGE, data: null };
   var UI = window.APEX_AD_UI || {};
 
   function esc(s) {
@@ -131,6 +137,19 @@
     });
   }
 
+  function compareReviews(a, b) {
+    var pinDiff = (b.pin ? 1 : 0) - (a.pin ? 1 : 0);
+    if (pinDiff) return pinDiff;
+    var ra = parseInt(a.rating, 10) || 0;
+    var rb = parseInt(b.rating, 10) || 0;
+    var ta = Number(a.ts) || 0;
+    var tb = Number(b.ts) || 0;
+    if (state.sort === "rating_asc") return (ra - rb) || (tb - ta);
+    if (state.sort === "newest") return (tb - ta) || (rb - ra);
+    if (state.sort === "oldest") return (ta - tb) || (rb - ra);
+    return (rb - ra) || (tb - ta);
+  }
+
   function render() {
     var mount = document.getElementById("review-app");
     if (!mount || !state.data) return;
@@ -154,19 +173,22 @@
         esc(svcInfo(state.svc).name) + " ×</button>";
     }
 
-    /* 一覧（ピン留め→新着順、6件ずつ） */
-    var list = filteredReviews().sort(function (a, b) {
-      return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) ||
-        (b.ts || 0) - (a.ts || 0);
-    });
+    /* 一覧（ピン留め優先→選択中の並び替え順、既定は評価が高い順、6件ずつ） */
+    var list = filteredReviews().sort(compareReviews);
     var total = list.length;
     var shown = Math.min(state.visible, total);
     var slice = list.slice(0, shown);
     var avg = total ? (list.reduce(function (s, r) {
       return s + (parseInt(r.rating, 10) || 0);
     }, 0) / total).toFixed(1) : "—";
-    var meta = '<p class="rv-meta">全' + total + "件中 " + shown +
-      "件を表示 ・ 平均評価 " + avg + "</p>";
+    var sortOpts = SORT_OPTIONS.map(function (o) {
+      return '<option value="' + o.id + '"' + (state.sort === o.id ? " selected" : "") + ">" + esc(o.label) + "</option>";
+    }).join("");
+    var meta = '<div class="rv-meta-bar">' +
+      '<p class="rv-meta">全' + total + "件中 " + shown + "件を表示 ・ 平均評価 " + avg + "</p>" +
+      '<label class="rv-sort-wrap"><span class="rv-sort-lbl">並び替え</span>' +
+      '<select id="rv-sort" class="rv-sort" aria-label="口コミの並び替え">' + sortOpts + "</select></label>" +
+      "</div>";
     var listHtml = slice.length
       ? slice.map(reviewCard).join("")
       : '<p class="rv-empty">' + (state.reviews.length
@@ -225,6 +247,12 @@
     var qin = mount.querySelector("#rv-q");
     if (qin) qin.addEventListener("input", function () {
       state.q = qin.value; state.visible = PAGE; render();
+    });
+    var sortSel = mount.querySelector("#rv-sort");
+    if (sortSel) sortSel.addEventListener("change", function () {
+      state.sort = sortSel.value || "rating_desc";
+      state.visible = PAGE;
+      render();
     });
     var chipBtn = mount.querySelector("#rv-chip");
     if (chipBtn) chipBtn.addEventListener("click", function () {

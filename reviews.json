@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18 00:16:49",
+  "generated_at": "2026-12-18 06:31:26",
   "collector": "real_review_collector.py",
   "mode": "real_only",
   "disclaimer": "※掲載されている口コミは、App Store・みん評等の外部レビュー媒体および実際の利用者投稿から検証の上で引用・同期した実在データです。実在口コミが確認できないサービスは無理に掲載せず0件としています。",
   "stats": {
-    "total_services": 38,
+    "total_services": 46,
     "services_with_reviews": 16,
-    "zero_review_services": 22,
+    "zero_review_services": 30,
     "total_reviews": 118,
     "by_source": {
       "minhyo_jp": 65,
@@ -165,6 +165,38 @@
     "gmo_cloud": {
       "name": "GMOクラウド",
       "cat": "PC・デジタル"
+    },
+    "svc_2b8d5e3d": {
+      "name": "PPPoE光回線【BB.excite光 Classic】",
+      "cat": "通信・生活インフラ"
+    },
+    "svc_ea6e969b": {
+      "name": "快適なインターネット生活を送ろう！超高速光回線【Fon光】",
+      "cat": "通信・生活インフラ"
+    },
+    "gmo_tokutokubb": {
+      "name": "GMOとくとくBB",
+      "cat": "通信・生活インフラ"
+    },
+    "svc_2faa6873": {
+      "name": "インターネットを活用した次世代型完全個別指導塾【ネット松陰塾】",
+      "cat": "通信・生活インフラ"
+    },
+    "svc_ca81388f": {
+      "name": "「音楽プロデューサー」が設立【アバロンミュージックスクール】",
+      "cat": "音楽・サブスク"
+    },
+    "svc_1b492971": {
+      "name": "家でも外でも利用可能なWi-Fiルーター【DTI WiMAX 2+】",
+      "cat": "通信・生活インフラ"
+    },
+    "svc_1549f922": {
+      "name": "全国で使える【法人専用ガソリンカード】",
+      "cat": "金融・FX・投資"
+    },
+    "svc_88c01667": {
+      "name": "【一味違うマンガ版】全国で使える【法人専用ガソリンカード】",
+      "cat": "金融・FX・投資"
     }
   },
   "reviews": [
@@ -574,6 +606,17 @@
       "source": "appstore_jp",
       "source_label": "App Store (松井証券 日本株アプリ)",
       "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-mh-softbank-hikari-f36f2a20b5",
+      "service": "softbank_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "最悪なソフトバンク光カスタマーサポート→ソフトバンク光からAu光に変更した。\n新居でソフトバンク光ケーブル工事を依頼したが、施行不良が明らかにあってもソフトバンク光カスタマーサポートは認めようとしない。\n「ソフトバンク光ケーブル設置工事会社の施行不良は全くない」と明らかな虚偽の回答をされた 。\nソフトバンク光カスタマーサポートは無責任集団です。虚偽の回答を平気で行ないます。\n結論として、最悪なソフトバンク光カスタマーサポートの関与する「ソフトバンク光」は使用しない。",
+      "ts": 1791807311000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
     },
     {
       "id": "real-as-1554059905-7ef9224739",
@@ -1124,17 +1167,6 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (auひかり)",
       "source_url": "https://minhyo.jp/au-hikari"
-    },
-    {
-      "id": "real-mh-softbank-hikari-049fcd4155",
-      "service": "softbank_hikari",
-      "nick": "とくめい",
-      "rating": 1,
-      "body": "3年ほど利用しましたが通信品質などは問題ありません。\nただ、一人暮らしから実家ぐらしになるため解約の電話をしたところ以下の問題点がありました。\n・オペレーターのつながるまで30分以上待たされる。\n・解約を申し出るが、そこは自宅か、家電量販店ではないか、周りに人がいるかなど関係ないことを聞いてきて解約まで進まない(乗り換えか確認したい意図がバレバレ)\n・回線解約の理由を聞いてきて実家に帰るため親が加入しているインターネット利用するためと答えると実家の回線は何かなどしつこく聞いてくる。\n・実家回線は不明だと答えると調べてほしい。お得な提案が可能など言ってく…",
-      "ts": 1727741467000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (SoftBank光)",
-      "source_url": "https://minhyo.jp/softbank-hikari"
     },
     {
       "id": "real-as-1574851769-744a22eac8",

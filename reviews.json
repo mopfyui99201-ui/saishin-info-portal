@@ -1,6 +1,18 @@
 {
-  "generated_at": "2026-12-17 21:35:00",
-  "disclaimer": "※投稿された口コミは利用者の実際の感想です。URLを含む投稿や不適切な表現は自動的にブロックされます。",
+  "generated_at": "2026-12-18 00:16:49",
+  "collector": "real_review_collector.py",
+  "mode": "real_only",
+  "disclaimer": "※掲載されている口コミは、App Store・みん評等の外部レビュー媒体および実際の利用者投稿から検証の上で引用・同期した実在データです。実在口コミが確認できないサービスは無理に掲載せず0件としています。",
+  "stats": {
+    "total_services": 38,
+    "services_with_reviews": 16,
+    "zero_review_services": 22,
+    "total_reviews": 118,
+    "by_source": {
+      "minhyo_jp": 65,
+      "appstore_jp": 53
+    }
+  },
   "services": {
     "dmm_fx": {
       "name": "DMM FX",
@@ -19,7 +31,7 @@
       "cat": "金融・FX・投資"
     },
     "rakuten_music": {
-      "name": "楽天ミュージック（スタンダード・基本）",
+      "name": "楽天ミュージック",
       "cat": "音楽・サブスク"
     },
     "pc_wrap": {
@@ -35,181 +47,1424 @@
       "cat": "PC・デジタル"
     },
     "sumaho_prepaid": {
-      "name": "スマホプリペイド（バリエーション1）",
+      "name": "スマホプリペイド",
       "cat": "ライフ・決済"
     },
     "skyperfectv": {
       "name": "スカパー！（スポーツ・サッカー・ライブ中継）",
       "cat": "動画配信・エンタメ"
     },
-    "松井証券ではじめる_iDeCo": {
-      "name": "松井証券ではじめる【iDeCo】",
-      "cat": "金融・FX・投資"
-    },
-    "株式_先物_投資信託など豊富な投資サービスを取り扱う老舗ネット証券_松井証券": {
-      "name": "株式、先物、投資信託など豊富な投資サービスを取り扱う老舗ネット証券【松井証券】",
-      "cat": "金融・FX・投資"
-    },
-    "スカパー_新規加入": {
-      "name": "スカパー!新規加入",
-      "cat": "動画配信・エンタメ"
-    },
-    "VODにも_業界最速_安全・匿名VPNサービス_ExpressVPN": {
-      "name": "VODにも！業界最速、安全・匿名VPNサービス【ExpressVPN】",
-      "cat": "動画配信・エンタメ"
-    },
-    "楽天ポイントが貯まる_音楽を聴くだけでお得なサブスク_楽天ミュージック": {
-      "name": "楽天ポイントが貯まる！音楽を聴くだけでお得なサブスク【楽天ミュージック】",
-      "cat": "音楽・サブスク"
-    },
-    "com_net_1円_独自ドメイン取得は国内シェアNo_1_お名前_com": {
-      "name": "【com/net 1円〜】独自ドメイン取得は国内シェアNo.1＜お名前.com＞",
-      "cat": "PC・デジタル"
-    },
-    "高単価・商品続_追加中_駅メロ制作に文化財貸切_地方の特別な体験が買える": {
+    "svc_4be9964e": {
       "name": "【高単価・商品続々追加中】駅メロ制作に文化財貸切─地方の特別な体験が買える！",
       "cat": "総合・その他"
     },
-    "株式投資のプロが高騰期待銘柄を絞り込み_旬の厳選10銘柄": {
-      "name": "株式投資のプロが高騰期待銘柄を絞り込み【旬の厳選10銘柄】",
+    "shun10_stocks": {
+      "name": "旬の厳選10銘柄",
       "cat": "金融・FX・投資"
     },
-    "資格認定あり・顧客紹介あり・歩合報酬あり_動画教材エディター養成コース参加者募集": {
+    "svc_4cb87bb0": {
       "name": "【資格認定あり・顧客紹介あり・歩合報酬あり】動画教材エディター養成コース参加者募集",
       "cat": "仕事・スキルアップ"
     },
-    "空室対策・収益最大化なら_借上げ実績_万室のクロスハウス": {
-      "name": "空室対策・収益最大化なら、借上げ実績１万室のクロスハウス",
-      "cat": "総合・その他"
+    "cross_house": {
+      "name": "クロスハウス",
+      "cat": "ライフ・決済"
     },
-    "auひかり_初期工事費無料_豪華キャンペーン_知らない人はモッタイナイ": {
-      "name": "【auひかり】初期工事費無料！豪華キャンペーン！知らない人はモッタイナイ！",
-      "cat": "総合・その他"
+    "au_hikari": {
+      "name": "auひかり",
+      "cat": "通信・生活インフラ"
     },
-    "国産_輸入車約300車種_月額1万円台からの新車定額カーリース_サブスク_オリコ": {
-      "name": "国産/輸入車約300車種!月額1万円台からの新車定額カーリース（サブスク）【オリコで乗ーる】",
+    "orico_carlease": {
+      "name": "オリコで乗ーる",
       "cat": "音楽・サブスク"
     },
-    "当サイト限定_最大40_000円還元キャンペーン_BIGLOBE光": {
-      "name": "当サイト限定！最大40,000円還元キャンペーン！【BIGLOBE光】",
-      "cat": "総合・その他"
+    "flets_hikari": {
+      "name": "フレッツ光",
+      "cat": "通信・生活インフラ"
     },
-    "WEB限定_最大79_000円キャッシュバックor豪華人気商品プレゼント_フレッ": {
-      "name": "WEB限定！最大79,000円キャッシュバックor豪華人気商品プレゼント！【フレッツ光 】",
-      "cat": "総合・その他"
-    },
-    "最短1ヶ月で動画編集スキルが身につく_動画編集スクール_クリエイターズジャパン": {
-      "name": "最短1ヶ月で動画編集スキルが身につく！動画編集スクール【クリエイターズジャパン】",
+    "creators_japan": {
+      "name": "クリエイターズジャパン",
       "cat": "仕事・スキルアップ"
     },
-    "キャッシュバック最大7万円_ひかり電話_ヒカリ回線のお申込み窓口": {
-      "name": "【キャッシュバック最大7万円】ひかり電話、ヒカリ回線のお申込み窓口",
-      "cat": "総合・その他"
-    },
-    "高速インターネット回線のNTTフレッツ光_キャッシュバック最大7万円": {
-      "name": "高速インターネット回線のNTTフレッツ光【キャッシュバック最大7万円】",
+    "gasya": {
+      "name": "ガス屋の窓口",
       "cat": "通信・生活インフラ"
     },
-    "インターネット_最大最速キャッシュバック80_000円フレッツ光": {
-      "name": "【インターネット】最大最速キャッシュバック80,000円フレッツ光",
-      "cat": "通信・生活インフラ"
-    },
-    "ガス会社の乗り換えで_ガス料金が安くなる_ガス屋の窓口": {
-      "name": "ガス会社の乗り換えで、ガス料金が安くなる！【ガス屋の窓口】",
-      "cat": "通信・生活インフラ"
-    },
-    "Fin_Techを活用したオンラインファクタリング_Easy_factor": {
-      "name": "Fin Techを活用したオンラインファクタリング【Easy factor】",
-      "cat": "総合・その他"
-    },
-    "超高速インターネットが1年間ずっと月額980円_コミュファ光": {
-      "name": "超高速インターネットが1年間ずっと月額980円〜！【コミュファ光】",
-      "cat": "通信・生活インフラ"
-    },
-    "工事不要でネット使い放題_月_2468円_税込_SoftbankAir": {
-      "name": "工事不要でネット使い放題！月々2468円(税込)〜！【SoftbankAir】",
-      "cat": "総合・その他"
-    },
-    "GMOインターネット株式会社_GMOとくとくBB_ドコモ光はこちら": {
-      "name": "GMOインターネット株式会社【GMOとくとくBB】ドコモ光はこちら",
+    "easy_factor": {
+      "name": "Easy factor",
       "cat": "金融・FX・投資"
     },
-    "フレッツ光より安いソフトバンク光_高額キャッシュバック_SoftBank_光": {
-      "name": "フレッツ光より安いソフトバンク光！【高額キャッシュバック】【SoftBank 光】",
-      "cat": "総合・その他"
-    },
-    "工事不要_最短3日でご利用可能_法人・店舗向けの5G対応Wi_Fi_BizAir": {
-      "name": "工事不要！最短3日でご利用可能！法人・店舗向けの5G対応Wi-Fi【BizAir】",
+    "commufa_hikari": {
+      "name": "コミュファ光",
       "cat": "通信・生活インフラ"
     },
-    "求人_在宅_高収入_マダムライブチャットレディ募集": {
+    "softbank_air": {
+      "name": "SoftBank Air",
+      "cat": "通信・生活インフラ"
+    },
+    "docomo_hikari": {
+      "name": "ドコモ光",
+      "cat": "金融・FX・投資"
+    },
+    "softbank_hikari": {
+      "name": "SoftBank 光",
+      "cat": "通信・生活インフラ"
+    },
+    "biz_air": {
+      "name": "BizAir",
+      "cat": "通信・生活インフラ"
+    },
+    "svc_aa8faf77": {
       "name": "【求人】【在宅】【高収入】マダムライブチャットレディ募集",
       "cat": "仕事・スキルアップ"
     },
-    "相談無料・業界最安水準_厳選探偵をワンストップで紹介_探偵の窓口": {
-      "name": "相談無料・業界最安水準！厳選探偵をワンストップで紹介【探偵の窓口】",
+    "tantei_madoguchi": {
+      "name": "探偵の窓口",
       "cat": "ライフ・決済"
     },
-    "スマホのパケット量が使い放題で工事が不要_SoftbankAir": {
-      "name": "スマホのパケット量が使い放題で工事が不要！【SoftbankAir】",
-      "cat": "総合・その他"
-    },
-    "複雑な条件なし_契約期間しばり無し光回線_おてがる光": {
-      "name": "複雑な条件なし！契約期間しばり無し光回線＋【おてがる光】",
+    "otegaru_hikari": {
+      "name": "おてがる光",
       "cat": "通信・生活インフラ"
     },
-    "スマホで03_0120利用_クラウドPBXでどこでも発信・着信・内線_ナイセンク": {
-      "name": "スマホで03/0120利用！クラウドPBXでどこでも発信・着信・内線【ナイセンクラウド】",
-      "cat": "総合・その他"
+    "naisen_cloud": {
+      "name": "ナイセンクラウド",
+      "cat": "PC・デジタル"
     },
-    "電話加入権0円で電話回線・電話番号の申込みなら_電話加入権_com": {
-      "name": "電話加入権0円で電話回線・電話番号の申込みなら【電話加入権.com】",
-      "cat": "総合・その他"
-    },
-    "光回線のインターネット接続サービス_DTI_光": {
-      "name": "光回線のインターネット接続サービス【DTI 光】",
+    "denwakanyuken": {
+      "name": "電話加入権.com",
       "cat": "通信・生活インフラ"
     },
-    "東証プライム上場グループが運営する_日本最大級_の韓国語教室_株式会社_K_Vi": {
-      "name": "東証プライム上場グループが運営する「日本最大級」の韓国語教室【株式会社 K Village】",
-      "cat": "金融・FX・投資"
-    },
-    "安心できるパートナー_ハローハッピー_フリーローン成約促進": {
-      "name": "安心できるパートナー【ハローハッピー】フリーローン成約促進",
-      "cat": "金融・FX・投資"
-    },
-    "ドコモ光_新規工事費実質無料_当サイト限定_最大100_000円の高額キャッシュ": {
-      "name": "【ドコモ光】新規工事費実質無料！当サイト限定！最大100,000円の高額キャッシュバック！",
-      "cat": "総合・その他"
-    },
-    "新会社でも作れる法人_カード": {
-      "name": "新会社でも作れる法人ＥＴＣカード",
-      "cat": "金融・FX・投資"
-    },
-    "得して走ろう_法人_カード": {
-      "name": "得して走ろう！法人ＥＴＣカード",
-      "cat": "金融・FX・投資"
-    },
-    "法人_専用カードの決定版": {
-      "name": "法人ＥＴＣ専用カードの決定版",
-      "cat": "金融・FX・投資"
-    },
-    "nifty公式_光回線なら_高品質・高速・キャッシュバック実施中_の_nifty": {
-      "name": "【@nifty公式】光回線なら「高品質・高速・キャッシュバック実施中」の@nifty光 ！",
+    "dti_hikari": {
+      "name": "DTI 光",
       "cat": "通信・生活インフラ"
     },
-    "資格を家で簡単に取得できる女性のための通信講座_SARAスクール": {
-      "name": "資格を家で簡単に取得できる女性のための通信講座【SARAスクール】",
+    "k_village": {
+      "name": "K Village 韓国語教室",
+      "cat": "金融・FX・投資"
+    },
+    "hello_happy": {
+      "name": "ハローハッピー",
+      "cat": "金融・FX・投資"
+    },
+    "corp_etc_card": {
+      "name": "法人ETCカード",
+      "cat": "金融・FX・投資"
+    },
+    "nifty_hikari": {
+      "name": "@nifty光",
       "cat": "通信・生活インフラ"
     },
-    "真実の通信講座_諒設計アーキテクトラーニング": {
-      "name": "真実の通信講座【諒設計アーキテクトラーニング】",
+    "sara_school": {
+      "name": "SARAスクール",
       "cat": "通信・生活インフラ"
     },
-    "法人向け_GMOクラウド_のレンタルサーバー": {
-      "name": "法人向け「GMOクラウド」のレンタルサーバー",
+    "ryosekkei": {
+      "name": "諒設計アーキテクトラーニング",
+      "cat": "通信・生活インフラ"
+    },
+    "gmo_cloud": {
+      "name": "GMOクラウド",
       "cat": "PC・デジタル"
     }
   },
-  "reviews": []
+  "reviews": [
+    {
+      "id": "real-as-886492891-5cb23c5193",
+      "service": "expressvpn",
+      "nick": "Iwao999",
+      "rating": 5,
+      "body": "【沢山の接続地点を選べるヨ！】素晴らしい👍\n接続地点が、圧倒的に増えました。\nそれと、アプリが進化してグッド！\n益々信頼性が上がった。\nExpressVPNがオススメ！",
+      "ts": 1797289616000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-mh-softbank-hikari-4dc2ff84d0",
+      "service": "softbank_hikari",
+      "nick": "都内の利用者",
+      "rating": 1,
+      "body": "引っ越しに伴う移転工事（12月8日）で、壁のプレートに内蔵された光コンセントを使わず、壁から出した光ファイバーを外付けの光ローゼットで終端する施工になりました（写真参照）。\n\n12月12日に手直しを申し出たところ、現場の確認も工事会社への確認もなく「サイン済みなので有償、担当者が変わっても判断は同じ」と言われ、電話は1時間以上かかりました。工事会社に直接連絡したら、その場で訪問対応が決まりました。現場では手直しが妥当だったのに、窓口の判断で止められていたことになります。\n\nさらに、折り返しは私の番号へという約束だったのに、契約者である妻の番号に電話があ…",
+      "ts": 1797235886000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-mh-onamae-com-03fc3d7397",
+      "service": "onamae",
+      "nick": "A51",
+      "rating": 1,
+      "body": "メールは３通送ったら１回返ってきます。\nその返信をしたら３通送って１回返ってきます。\n間隔は３〜４営業日空いているので十分に対応できる時間はあります。\n電話での問い合わせは、非常にめんどくさいように設計されており、そのうえで現在は対応できませんなどと一方的に通話が終了するシステムになっています。\nお客様センターはまるで機能していません。\n同じようなユーザーが多くいると思うので、心からおすすめしません。",
+      "ts": 1797227294000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-as-1171004909-74618d26f3",
+      "service": "dmm_fx",
+      "nick": "いすす",
+      "rating": 5,
+      "body": "【長く使っています。】移動平均線の色がある日突然変わって、今までの慣れもあってか、すごく見辛くなりました。\n\nインジケーターに使用される線の色は、カスタム可能な要素として、こちらに選ばせて貰えると助かります。",
+      "ts": 1797132515000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-mh-skyperfectv-d4b52a3d57",
+      "service": "skyperfectv",
+      "nick": "ゆ",
+      "rating": 1,
+      "body": "移行手続きに伴いウェブでサッカーLIVEを解約出来ない為、電話したところ、あちらで解約手続きをします。後日解約完了メールが届きますとのことでしたが1ヶ月経ってもメールはおろか解約すらされておらず請求が来る始末。再度電話を掛けるも全く繋がらないしショートメールも来ない。本当に最低品質の会社だと思います。返金して欲しい。",
+      "ts": 1797127039000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (スカパー！)",
+      "source_url": "https://minhyo.jp/skyperfectv"
+    },
+    {
+      "id": "real-as-1059697991-171fdc316f",
+      "service": "skyperfectv",
+      "nick": "たゆろう",
+      "rating": 1,
+      "body": "【重いしUIも最低】ライブ配信のために入れましたが、重くてタイトル画面から動かない。配信アプリとして最低です。。",
+      "ts": 1797125787000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1073815664-0c063d28d9",
+      "service": "rakuten_music",
+      "nick": "ピグピグピグピグマン",
+      "rating": 1,
+      "body": "【バグ…】最近多すぎる…全然聞けない…",
+      "ts": 1796942481000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-c02944a389",
+      "service": "rakuten_music",
+      "nick": "なぬううん",
+      "rating": 1,
+      "body": "【朝の時間帯聴けない】通勤で使うことを目的に月額加入したが最近は朝の時間帯はほぼ使えない。電波は5Gなのでアプリ側の問題。このまま使えないままなら解約する。お金払って、不便はサービスとしてどうか。",
+      "ts": 1796941181000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-0207d63dbe",
+      "service": "rakuten_music",
+      "nick": "72々€6○28=:×",
+      "rating": 2,
+      "body": "【安いことしか取り柄がない】他のアプリでは滅多に通信エラーなんて出なかったのに、このアプリはアプリ開くたび毎回出る。なんで他責思考なん？\nあと、検索した時に上の方に表示される歌がoffvocalだったり、カバーだったり、海外のよく分からんアーティストの曲が出てくる。検索機能ゴミすぎる。安いから我慢しろってか？？",
+      "ts": 1796940755000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-mh-docomo-hikari-2710a98371",
+      "service": "docomo_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "ドコモ系のサービスは一生使わん\nスマホもドコモにしたが、明確にソフトバンクから通信品質が劣化した\n繋がらない\nとにかく繋がらない\n令和の世に首都圏でネットが使えないとは恐れ入る\nauもソフトバンクも使ってきたが、群を抜いてゴミ",
+      "ts": 1796909869000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-as-886492891-95afa5116e",
+      "service": "expressvpn",
+      "nick": "saorimimona6",
+      "rating": 5,
+      "body": "【ExpressVPN】Good enjoy 安定してますね。簡単早い",
+      "ts": 1796877298000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-1073815664-b46375304a",
+      "service": "rakuten_music",
+      "nick": "4410〆9",
+      "rating": 1,
+      "body": "【通信エラー多すぎて】コスパが良い。だけどさすがに通信エラーや不具合が多すぎる。\n勝手に音楽が再生され出す時があってびっくりします。",
+      "ts": 1796684246000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-8dce0ba38b",
+      "service": "rakuten_music",
+      "nick": "レモンマン、",
+      "rating": 1,
+      "body": "【電波悪すぎる】楽天モバイルを使っています。\n携帯の電波は全て立っているのに、再生できず、オフライン再生を進められます。\nオフライン再生の設定などしていないので急なことで音楽を聴けませんでした。\n携帯を再起動しても直りません。\n月額料金払ってるのに音がかく聴けないとか意味不明です。\n元々楽天モバイル自体回線が弱いからかもしれませんが、このまま再生できなければApple Musicに戻そうと思います。",
+      "ts": 1796683487000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-ddddb9e29a",
+      "service": "rakuten_music",
+      "nick": "しょた729",
+      "rating": 1,
+      "body": "【金払ってこれはやばい】楽天モバイルで電波は4本５Ｇと表示されている状態で本アプリを起動して操作をするとすぐに電波の良いところでやり直せと表示される。\nリトライを繰り返してもかわらない\n曲が聴けない。",
+      "ts": 1796683339000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-mh-pcwrap-b8584fa153",
+      "service": "pc_wrap",
+      "nick": "KAT",
+      "rating": 1,
+      "body": "中古デスクトップパソコンを購入しましたが、ボタン電池の容量が無く、BIOS起動してました。\n注意書きには記載はありませんでした。「出荷前の最終点検をしています。」\nとメールが来ますが、「ほんとに最終確認しているの？」と思いました。",
+      "ts": 1796580347000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (PC WRAP)",
+      "source_url": "https://minhyo.jp/pcwrap"
+    },
+    {
+      "id": "real-mh-docomo-hikari-7130cd4969",
+      "service": "docomo_hikari",
+      "nick": "いっちゃん",
+      "rating": 1,
+      "body": "工事時にテレビ線の前はスペースを空け、私物は部屋の端に避けてあったにも関わらず、勝手に私物を触られ非常に不快。\n\n申し込み等の電話はかなりの時間待たされるのでストレスです。\n\n通信速度は格段に早くなったのでそこは満足しています。",
+      "ts": 1796408662000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-as-1073815664-c3c85dc7a7",
+      "service": "rakuten_music",
+      "nick": "しろぴこまめ",
+      "rating": 1,
+      "body": "ダイヤモンド、プラチナ、ゴールド、シルバーはずっと無料で聴き放題みたいなつりに騙された。一曲目はフルで聴けたけど次の曲はワンフレーズしか聴けない。780円なら安いしと思って登録したら今度は検索をしても聴きたい曲が出ない。出たかと思ったら全く知らない人がカバーして歌っているしショック！！！\nあり得ないです。2度騙された気分になりました。今すぐにでも解約したいですけど、３０日無料とかってやつのせいで来月にならなきゃ解約出来ないのかな？！とにかく残念過ぎた。一つだけ良いところは音質は良いです。",
+      "ts": 1796372198000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-886492891-36ac259f99",
+      "service": "expressvpn",
+      "nick": "kiporuru",
+      "rating": 2,
+      "body": "【使えできなくなった】2026年8月購入した2年PROプラン。\n今中国在住です。\n学校と連絡はGmailしかないので、購入しました。\n8月から10月までは任意のＩＰが使えますが、10月末はＩＰ繋ぐさえ切れてしまい、Googleも訪問できなくなった。\nしたがない、専用ＩＰを日本で設定し、専用ＩＰはまだ使える。\nしかし、11月26日、新しいバージョン更新とともに、専用ＩＰも使えできなくなる。繋ぐとしても、Google訪問さえ、すぐに切れて、訪問もできなくなる。\nアプリ内のサポートは真っ白で、使えない。\nちょっと待ってなら、なおすと思うが、12月4日今現在も…",
+      "ts": 1796364284000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-1554059905-ed4cd82966",
+      "service": "matsui_kabu",
+      "nick": "seesaa",
+      "rating": 4,
+      "body": "楽天証券から移行しました。アプリはまだ慣れませんが悪くないです。ただその日の実現損益が見れないのが残念…他の方も言ってましたが、アプリで確認できるようにして欲しい。それ以外は文句ないです。",
+      "ts": 1796334576000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1073815664-5b16bdeb2c",
+      "service": "rakuten_music",
+      "nick": "dghhcginb",
+      "rating": 2,
+      "body": "毎回ログイン求められてめんどくさいかも。\n楽天ユーザーですがそこまで音楽聞かないので勿体ない感じはありますね。",
+      "ts": 1796283489000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1059697991-e833891fc7",
+      "service": "skyperfectv",
+      "nick": "Ukurosakura",
+      "rating": 1,
+      "body": "【ログインできない時の覚書】AdGuard off、DNS自動でログイン。ログイン出来れば元に戻しても起動する。\n再起動時も同様の操作が必要。",
+      "ts": 1796074389000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1059697991-003842c6c6",
+      "service": "skyperfectv",
+      "nick": "きえいこ",
+      "rating": 5,
+      "body": "【北山宏光のTHE WORLD BEYOND】毎回興味深い内容で、最高の番組でした。\nまた続編を期待してます。",
+      "ts": 1795858607000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1554059905-04222238dc",
+      "service": "matsui_kabu",
+      "nick": "うなじう",
+      "rating": 3,
+      "body": "【過去からの資産の変化をグラフなどで見ることができない】ネットによる取引には概ね満足していますが、資産の変化をグラフなどで見る事ができないことが不満です。",
+      "ts": 1795777366000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-mh-au-hikari-d95c400b23",
+      "service": "au_hikari",
+      "nick": "auだけはやめた方が良いと思いました…。",
+      "rating": 1,
+      "body": "引っ越しを機に「速い回線にしたい」と思い、店舗でauひかり（プロバイダ：ビッグローブ）を契約しましたが、すべてにおいて対応がひどく深く後悔しています。\nまず契約時の店舗スタッフの知識が乏しく、新居の地図を見せて対応エリアか確認した上で「今月中には工事できる」「立ち会いは1回でいい」と説明されて契約しました。しかし、契約後20日間まったく連絡がなく、やっと連絡が来たと思ったら「事前調査の立ち会いも必要」とのこと。結局、開通まで2ヶ月以上待たされることになりました。\nさらに、ビッグローブの窓口に問い合わせても社内でたらい回しにされ、工事日はなかなか決まらず…",
+      "ts": 1795755195000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-as-886492891-c91b25aee5",
+      "service": "expressvpn",
+      "nick": "ぬーふぃー",
+      "rating": 1,
+      "body": "【無償期間の使い方】有料登録後、1ヶ月以内に返金申請しなければ返金はない。",
+      "ts": 1795616964000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-mh-matsui-8b30704bff",
+      "service": "matsui_ideco",
+      "nick": "Xjion",
+      "rating": 1,
+      "body": "社内の都合で担当チーム、電話番号が分かれているだけであるのに、詳細な確認も行わず、おまえから電話の記録自体がないから、対応はしないと言われた。\nオペレーターのスーパーバイザー(ssv)であるにもかかわらず、自分の会社のこと理解してない、レベル低すぎ。\n\nなお、確かに全ての記録は残っている旨、松井証券自体から確認済み。",
+      "ts": 1795508168000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-as-886492891-509c0ad5cd",
+      "service": "expressvpn",
+      "nick": "りうちゃん1",
+      "rating": 5,
+      "body": "まじで最高なぜなら最高だから\nまじで使ってみろお金はかかるけど\n最高だぞまじで！",
+      "ts": 1794569604000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-mh-docomo-hikari-e527aad022",
+      "service": "docomo_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "ドコモ光の工事日程の案内不足と対応に不信感。開通時期も分からず、余計な出費が続いています。\nWiz経由でドコモ光を申し込みましたが、開通までの対応に不満があります。\n\nこれまでの経緯をまとめます。\n【これまでの経緯】\nドコモ光を申し込み、開通工事の日程調整を進める。\n工事に向けて日程を調整していたが、後になって「その日程は工事日ではなく、予約日程だった」と説明される。\nその違いについて事前の連絡はなく、再度予約を取り直すことに。\n\nさらに、次の工事日がいつになるかも分からないとのこと。\n\n【特に納得できない点】\n① 工事日と予約日の違いについて、適切な…",
+      "ts": 1794554970000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-as-886492891-ea545869b4",
+      "service": "expressvpn",
+      "nick": "rika,",
+      "rating": 1,
+      "body": "【一切繋がらなくなった。】中国で使用していますが、２ヶ月くらいは使えていたがその後２ヶ月全く使えません。\nずっと再接続中です。\n一年で契約したのに詐欺にあった気分です。\n\n※追記\nモバイルデータ通信なら、遅いですがたまに使える時もあるようです。\nしかしWi-Fiは一切ダメです。\n\nもちろん最新にアップデートしてますし、サーバーやプロトコルを変えてもダメです。",
+      "ts": 1794234600000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-886492891-527d95346b",
+      "service": "expressvpn",
+      "nick": "日本的一个小岛",
+      "rating": 1,
+      "body": "【完全用不了人】在中国根本用不了，也不退钱，诈骗APP",
+      "ts": 1793881548000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-886492891-6d4ae57b02",
+      "service": "expressvpn",
+      "nick": "maimaimaimaimar",
+      "rating": 2,
+      "body": "【最近中国で使えない】7月から使いはじめて、9月までは時々遅かったり、接続が切れたりがあるものの使えていた。ここ1か月は全く使い物にならない、接続できないし、接続されてもすぐ切れる。",
+      "ts": 1793751745000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-mh-docomo-hikari-d83cb3679b",
+      "service": "docomo_hikari",
+      "nick": "シゲタ",
+      "rating": 1,
+      "body": "元々、ソフトバンク光を使っていたがドコモ光に大手家電量販店で変更して、工事が必要と言われて待機していたが、当日は何の連絡もなく、他の業者から連絡があり工事ができないので、別の日に連絡すると言われました。\nその後も待っても待っても連絡がなく、こちらから連絡したところ、私たちの規定では3回お客様に連絡して、折り返し連絡がない場合は、こちらからは一切、連絡致しません。折り返し電話をしなかったお客様側に落ち度があります。と言われ、謝るどころか、私たちは規定通りの対応をしているので悪くありません。とマニュアル通りの回答しかなく、会話をしていても感情がないロボット…",
+      "ts": 1793602816000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-as-1059697991-370ceba28b",
+      "service": "skyperfectv",
+      "nick": "Lala33koh",
+      "rating": 1,
+      "body": "契約したのに、どの番組も視聴できない。お金だけ取って見れないアプリ。最悪。",
+      "ts": 1793187006000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1059697991-6de41513f1",
+      "service": "skyperfectv",
+      "nick": "ガズト大好き",
+      "rating": 1,
+      "body": "【最悪な😣】激怒して当然だと思う\n観れない",
+      "ts": 1793155510000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1059697991-f46f5b35fc",
+      "service": "skyperfectv",
+      "nick": "8<¥580",
+      "rating": 1,
+      "body": "【番組が見られない】契約しているにもかかわらず、番組に再生ボタンやそれに類するものが表示されない。最悪。金取って視聴させないなら返金して欲しい",
+      "ts": 1792682026000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1059697991-ed3e94ce2e",
+      "service": "skyperfectv",
+      "nick": "ならしらす",
+      "rating": 1,
+      "body": "【使えない】いい加減iOS27に対応してください。もう一ヶ月以上経ってますよ💢",
+      "ts": 1792494240000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1554059905-de9b946d59",
+      "service": "matsui_kabu",
+      "nick": "ぷりん７７７",
+      "rating": 1,
+      "body": "かぶたすの株もらえるキャンペーンで開設\nあれこれ理由つけて結局もらえず",
+      "ts": 1792393648000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1554059905-7ef9224739",
+      "service": "matsui_kabu",
+      "nick": "STR1KEsss",
+      "rating": 5,
+      "body": "【👍】個人的に証券アプリで1番使いやすい！",
+      "ts": 1791737499000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-mh-docomo-hikari-b093212503",
+      "service": "docomo_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "最初は不安でしたが、最終的には現地訪問・機器交換まで対応してもらえたため、結果としては満足しています。但し、契約当初のNTTの時は分かりやすかったが、NTTドコモになって、縦割りで横のつながりが全くない。入口がどこから連絡すればよいのか、有人チャットも知識なさすぎ。スマホの見直しで窓口から伝えたが、もらった番号表ではつながらず。一気通貫の意味がない。\n\n良かった点\n① 151へ電話したら話が早かった\n\nチャットでは解決まで進めませんでしたが、151へ電話すると比較的スムーズに状況を理解してもらえ、訪問点検の手配まで進みました。\n\n② 現地担当者が丁寧だ…",
+      "ts": 1791414120000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-as-1554059905-3b17f48350",
+      "service": "matsui_kabu",
+      "nick": "gakuchinbeaver",
+      "rating": 5,
+      "body": "【松井証券イチバンです】真面目で面白い！",
+      "ts": 1791095125000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1554059905-8aa2a25d17",
+      "service": "matsui_kabu",
+      "nick": "キミこ",
+      "rating": 4,
+      "body": "【パスキーの認証が正確に】パスキーの顔認証、手間が取らなくて、スムーズにかんせできて、たすかります。",
+      "ts": 1790939250000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1171004909-e315b55c56",
+      "service": "dmm_fx",
+      "nick": "take3939",
+      "rating": 1,
+      "body": "【ありえない】急にログイン出来なくなるとか糞すぎるわ",
+      "ts": 1790561022000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-as-1554059905-3b406175e3",
+      "service": "matsui_kabu",
+      "nick": "おおおおなかおたはな",
+      "rating": 2,
+      "body": "せっかく他の機能がいいだけにランキングを100位まで見れるようにしてくれればこのアプリだけで完結できる！",
+      "ts": 1790517234000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1171004909-8725957ad1",
+      "service": "dmm_fx",
+      "nick": "ビションフリーゼ2",
+      "rating": 2,
+      "body": "ログインし辛くて使いにくい。なんとかしてほしい。",
+      "ts": 1790491861000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-as-1554059905-219df14a9e",
+      "service": "matsui_kabu",
+      "nick": "duc02_keyko",
+      "rating": 2,
+      "body": "【フル板が別っていうのがねぇ…】以前はSBIを使っていましたが、1日信用手数料が無料ということで、松井に切り替えました。\nスマホアプリでの直感的な板注文が出来ないのがかなりマイナスです。\n\nスキャルピングで松井を使ってる方が多いと思うので、\nPC版もフル板だったらもっと見やすいのにと思います。\n\nSBIに戻そうかとも考えましたが、もう松井で慣れてしまったので、今更変えるのもどうかなと悩み中です…。",
+      "ts": 1790426535000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-mh-softbank-hikari-77b5b3652e",
+      "service": "softbank_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "解約させないようにたらい回し、担当者が嘘を織り交ぜることもしばしば、保留で1時間以上つながらないといったことがありました\nさらに手続きやサービスによって問い合わせ先が変わるので、手間は何倍にもなります\nこれまで生きてきたサポートセンターの中で一番最悪です。\n携帯もソフトバンクでしたが、もう2度とソフトバンクとは関わりたくないので、こちらも後で解約しようと思います",
+      "ts": 1789289531000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-as-1240758182-5e12314b32",
+      "service": "matsui_nisa",
+      "nick": "こういうとこだよ",
+      "rating": 1,
+      "body": "【みんなの言う通り、初回1分で動かない】インストールして、シミュレーションでお試しをしましたが、ロボアドバイザーの設定の最後で、エラーが出て、そこから抜けられません。インストール後1分足らずで動かなくなった…\nみなさんうまく動かないと言ってましたが、本当でした。\n確かに酷いわ…、再立ち上げしても直っていないし、この動かなくなったアプリ、どうすればいいの？",
+      "ts": 1789147477000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-as-1240758182-917e14e925",
+      "service": "matsui_nisa",
+      "nick": "海のカモ",
+      "rating": 1,
+      "body": "【通信エラーループ】通信エラーが無限ループして、アプリが起動しなくなりました",
+      "ts": 1788974326000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-mh-softbank-hikari-706c69fdfc",
+      "service": "softbank_hikari",
+      "nick": "m",
+      "rating": 1,
+      "body": "サポートが全く繋がりません。\nそもそもサポートページが非常に見づらい。そのうえ電話予約しろと出てくる。予約しても1時間は平気で待たせてくる。たらい回しのたびに待たされる。\n速度も速くない。安定しない。\n引っ越しのための原状回復工事の有無をしつこく聞いてくる。ドコモ光では聞かれなかった。引っ越しのたびに二年縛りが発生する。説明されてない。\nサポートの対応が悪すぎる。工事日程はいつ決まるのか聞いてるのに答えられない。分からないなら、何が分からなくて何なら答えられるのか聞いてるのに話が通じない。人の話にかぶせるように話してくる。サポートの方も臨時バイトかなに…",
+      "ts": 1788850834000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-as-1171004909-137d8e4182",
+      "service": "dmm_fx",
+      "nick": "ice@flac",
+      "rating": 1,
+      "body": "【いちいち】パスキー認証めんどくさい",
+      "ts": 1788269746000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-mh-softbank-hikari-1e20029be8",
+      "service": "softbank_hikari",
+      "nick": "匿名",
+      "rating": 1,
+      "body": "カスタマーセンターに解約の電話をした際、自動音声で「ただいま電話が混み合っているため後日おかけ直しください」というアナウンスが流れました。しかし、そのまま諦めずに生年月日と電話番号を入力したところ、すぐにオペレーターに繋がりました。アナウンスを真に受けて後日に回してしまうと、余計な日割り料金や月額料金が発生してしまう可能性があるので、これから解約する方はアナウンスが流れても入力を進めてみることをおすすめします。\nまた、機器交換（一時的な機器から光BBユニットへの交換）の際、新しい機器の箱に着払い伝票が同封されていました。解約に伴い、古い光BBユニットを…",
+      "ts": 1788152994000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-mh-onamae-com-d5ecc09cb2",
+      "service": "onamae",
+      "nick": "とくめい",
+      "rating": 2,
+      "body": "初年度無料のドメイン契約につられて利用しました。できるだけオプションを回避しようとしたけど、ドメイン契約後に謎のレンタルサーバー契約メールが到着。。。即日に解約申請したら翌月末に解約となる申請が受理されました。初月無料っていう文言もあったので、さすがに請求されないだろうと思ったら、翌月に1ヶ月分のレンタルサーバー利用料が請求されました。2637円です。ドメインなら約2年いける。怒りの問い合わせをしたところ、特例の返金申請フォームを紹介され、無事に満額返金されました。全てのケースで返金されるとは思いませんが、問い合わせる価値はあると思います。",
+      "ts": 1787923537000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-as-1171004909-736ce8d5ac",
+      "service": "dmm_fx",
+      "nick": "あのねうんとねそのね",
+      "rating": 1,
+      "body": "【取引中のレビュー催促がクソ】令和8年8月現在\n取引操作中にレビュー催促が出て操作不能になる。\nレビューを星1にしたら10秒に１回の頻度で出てくる。\n為替介入による急激な変動中だろうが週始めの取引開始時だろうが常に出てくる。\nリアルタイム取引する人は星5レビューにしないとまともに使えないから気をつけて。\n\n令和8年8月20日\n遂に毎秒レビュー催促が出てくるようになり泣く泣く星5を点けます。\n実際には星1です。\n\nAppleはこのアプリみたいな嫌がらせで強制的に高評価付けさせる仕組みのアプリは取り締まって欲しい。",
+      "ts": 1787163126000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-as-1171004909-042972f08a",
+      "service": "dmm_fx",
+      "nick": "abcdefeee",
+      "rating": 2,
+      "body": "【レビュー依頼多い】何度もレビュー依頼通知くるのやめてほしいです",
+      "ts": 1787101217000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-as-1171004909-eb770c039f",
+      "service": "dmm_fx",
+      "nick": "らなまあやはなさつや",
+      "rating": 2,
+      "body": "【レビュー書いての表示が多すぎて取引の邪魔になっている】あああ",
+      "ts": 1786973517000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-as-1171004909-41a93e5042",
+      "service": "dmm_fx",
+      "nick": "野良はさ似た赤",
+      "rating": 1,
+      "body": "【レビュー邪魔】描かないと消えないのこれ?うざすぎます。\n数秒が決め手となるのになぜ?？誰のなんの判断なの?",
+      "ts": 1786725892000,
+      "source": "appstore_jp",
+      "source_label": "App Store (DMM FX公式アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1171004909"
+    },
+    {
+      "id": "real-mh-softbank-air-27df4ccb7c",
+      "service": "softbank_air",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "「デイトレやゲームをしないなら充分です」と担当者におすすめされました。\n\n置き場所を変えることができるし（２部屋をまたぐ窓辺に置いたらどちらの部屋でも使える）、すっきりしたデザインも良いので決定。\n\nが、あまりにひどい。快晴の平日の昼間、スマホもパソコンもクルクル。あちこち置き場所を変えてみたけど、これはひどい。\n\n通信速度を測ろうとするも、計測ページが開くまでに時間がかかりすぎ。出て来た速度、上り1.23、下り0.39て！！\n\nめずらしく物凄い勢いで動きました。８日間の無料返品を利用して解約、本体を返却しました。\n\n使える場所なら良いですけど、使えな…",
+      "ts": 1785850040000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-as-1240758182-b730307acb",
+      "service": "matsui_nisa",
+      "nick": "デブグロール",
+      "rating": 1,
+      "body": "これ投信のアプリですよね？何故ホーム画面に国内株式先進国株式新興国株式国内債券等々無関係な物がズラーッと並んでるのか意味がわからない。肝心の投信はその他という表示なのは何故？\n証券総合アプリじゃなく投信のアプリですよね？\nホーム画面は投信のポートフォリオを表示すべきでしょう？",
+      "ts": 1785548939000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-as-1240758182-2453058209",
+      "service": "matsui_nisa",
+      "nick": "わっぺ23424",
+      "rating": 1,
+      "body": "【UIデザインがゴミ】画面遷移のボタンや操作が分かりにくすぎるし、見づらすぎる、こんなクオリティで同業他社と張り合えると思ってるのか????",
+      "ts": 1784438814000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-mh-au-hikari-065bc07e45",
+      "service": "au_hikari",
+      "nick": "さなえみそ",
+      "rating": 1,
+      "body": "6/27にソフトバンク光から、au光に乗り換えの手続きを、開始しました。\nトラブルを箇条書きにすると、\n*部屋番号違い\n*承諾番号の住所不一致\n*機器の誤発送\n*二重申込み\nになります。\n経緯としましては、KDDI「ソフトバンクの光回線の承諾番号と住所が一致しないので、ソフトバンクに再度問い合わせて下さい」\n承諾番号の住所は、大文字小文字含めて一致させないとだめとのことだったのでKDDIに伝える。ソフトバンク:KDDIが申請を一旦取り下げないと、新しい承諾番号の発行はできないとのこと。\nその旨もKDDIに伝える。\n「では、いったん申請取り下げます」\n7…",
+      "ts": 1783933999000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-as-1240758182-e5981044c2",
+      "service": "matsui_nisa",
+      "nick": "tjmptjt",
+      "rating": 1,
+      "body": "【なにこれ？】今どき、こんなに使いづらいUIは見たことない。星０にしたいぐらい",
+      "ts": 1783584393000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-mh-onamae-com-fb21db68ec",
+      "service": "onamae",
+      "nick": "S",
+      "rating": 1,
+      "body": "どんなに状況を説明しても、窓口の返答は機械的で、まったく話が通じませんでした。\nDNS設定でTXTを追加しただけなのに、ネームサーバーが勝手に変更されました。\nデータが人質のような状態なので、データ保護の方法を何度も尋ねましたが、「入り直してください」という返事しかありませんでした。\n\n1週間粘って技術的な調査を求めたところ、技術担当らしき人から高圧的な電話があり、ネームサーバーを変更されました。しかし、データについては「責任は持てない」と言われました。\n本来は窓口で対応した内容なのに、「自分の出る幕ではなかった」と言い出し、説明も支離滅裂でした。…",
+      "ts": 1783575696000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-mh-softbank-air-72fb8acf1b",
+      "service": "softbank_air",
+      "nick": "y2",
+      "rating": 1,
+      "body": "実家でwifiを使いたくて工事不要のこれを契約、端末はair6。速度も最初は120mbps位は出ていい感じで使えていたのですが、半年経った頃急に10mbps程度にまで速度が急低下。使い物にならないレベルのためサポートに連絡すれど置く場所を変えてみてくれと言われるだけで、それで改善しないと言うとそれでは他に手は無いという誠意もくそもない対応に呆れました。解約しても半年ではまだ端末の残債を6万以上払わなくてはならず途方に暮れています。皆さんはこんな詐欺同然の契約に引っ掛からないようご注意下さい！",
+      "ts": 1783371984000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-as-1240758182-73125fb288",
+      "service": "matsui_nisa",
+      "nick": "ppstr91",
+      "rating": 1,
+      "body": "【操作性が劣悪。】投信ポイントをもらうには毎月いちいちエントリーが必要。エントリーすると意味なく30秒間広告バナーを見させられる。主要な他社ならこんな手間は不要。乗り換え推奨。",
+      "ts": 1782917705000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-mh-au-hikari-502c3a6326",
+      "service": "au_hikari",
+      "nick": "ぼん",
+      "rating": 1,
+      "body": "auひかりの申し込みをしてから1週間おき毎に連絡来て半月後やっと工事の準備整ったと思ったら工事予約出来るのは最短で１ヶ月ちょい。合計1ヶ月半待ってやっと工事来たと思ったら、なんなかんやで出来ないと言われ管理会社等に確認出来次第また連絡するとの事。1ヶ月半も待ってやっと来たと思ったら出来ないはありえない。\n前もって確認出来たであろう内容だし\n流石に遅すぎる。\nこんなに遅いなら最初から違うところにしてました。\n仕事でネット環境が必要で本当に困るから工事の再開の目処聞いたけど、今は分からないとしか言われないし忙しいのかもしれないがこちらもそれなりに待ってるん…",
+      "ts": 1780634828000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-mh-onamae-com-40244442da",
+      "service": "onamae",
+      "nick": "申請から30時間放置の上に初手で煽られた",
+      "rating": 1,
+      "body": "希望ドメインの新規取得のため、キャンペーンで「初年度無料」を謳うお名前.comで深夜に申し込みを完了。しかし、画面には「受付通知（保留）」と表示され処理がストップ。\n不安になり、すぐにAIチャットや問い合わせフォームから連絡を入れるも、「確認中」「回答できません」の自動応答で完全に門前払い。丸一日以上（30時間）放置される事態に。\n痺れを切らし、他社（ムームードメイン）で同じドメインを冗談半分で検索したところ、驚くべきことに**「空き（誰でも取得可能）」の状態**のまま放置されていることが発覚。お名前.comは「保留」のメールを出しておきながら、世界共…",
+      "ts": 1779149992000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-as-1240758182-ce0894de4e",
+      "service": "matsui_nisa",
+      "nick": "Ha486",
+      "rating": 4,
+      "body": "【損益を気にせずに長期投資に集中できる設計】他社の投信アプリは、ホーム画面で評価損益を大きく赤色文字表示するものがほとんどの中、松井証券の投信アプリは、ホーム画面では資産総額やポートフォリオを中心に表示し、損益は1タップ奥に配置されている点が非常に興味深いです。\n\n長期投資では、本来重要なのは「今いくら儲かっているか」よりも、「現在どのような資産配分になっているか」「今後もこのポートフォリオを持ち続けたいか」だと思っています。\n\n評価損益を前面に出しすぎると、どうしても短期的な値動きに一喜一憂しやすくなりますが、このアプリは“資産管理ツール”として落ち…",
+      "ts": 1779111788000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-mh-docomo-hikari-6926d1da68",
+      "service": "docomo_hikari",
+      "nick": "クライン",
+      "rating": 1,
+      "body": "ドコモ光の契約を検討されている方は、工事案内の不正確さに注意してください。\n3月末の契約時に4/12と依頼した工事日が、後日勝手に5/12に変更されていました。さらに困ったことに、工事のわずか3日前になって「事前調査が必要になったため5/12の工事はキャンセルする」と一方的に通告されました。\n\n工事立会いが必要と言われていたので、取得した有給休暇が無駄になり、代替Wi-Fiの延長費用も発生しています。それにもかかわらず、窓口では「NTTの都合」「ミスではない」と一点張りで、こちらの不利益に対する配慮や誠実な謝罪は一切ありませんでした。\n\n結局、事前調査…",
+      "ts": 1778322337000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-mh-softbank-air-7f568c17bb",
+      "service": "softbank_air",
+      "nick": "けいちゃん",
+      "rating": 1,
+      "body": "Air5から6に変える時、料金要らないと言われていたにも関わらず、やっぱり(本体)割賦契約されてた。何度も確認してかかりませんと言っていたのに契約されてた。申し込み確認書なんか一緒に確認されてないけど。\nマジむかつく。支払い終了と同時にソフトバンクは解約する。\n\nスマホの機種変更にする際のアクセサリーやオプションなどでもほんと、何度も何度も確認しないと騙されるので気をつけて。\n\nPayPayも全然お得感感じないし、あと3年数ヵ月我慢だ。",
+      "ts": 1777864609000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-as-1240758182-f46fd9cee7",
+      "service": "matsui_nisa",
+      "nick": "ユーザー0013",
+      "rating": 1,
+      "body": "【カード積立がゴミ】やっとクレカ積立に対応したが、カード積立の他に毎月5万円以上使わないとポイントが付与されない。また、投資信託のポイントも毎月エントリー必須で面倒くさい。",
+      "ts": 1777605569000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-mh-onamae-com-1fa77b9caf",
+      "service": "onamae",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "体験した内容：\nお名前.comからエックスドメインに移管した。当初は「業界最安値」に惹かれて契約したが、実態は「後出しジャンケン」の連続だった。\n\n気になった点（不満点）：\n\nフィッシングサイトのような「ダークパターン」がそこかしこに仕込まれており、またユーザーの不安を煽って搾取しようとする姿勢は、まっとうな企業がやることではない。具体的には以下の通り。\n\nサービス維持調整費という名のステルス値上げ: 決済直前に20％以上の手数料が上乗せされ、結局他社より高くなる。\n\n恐怖心を煽るマーケティング: 「対策しないと加害者になる」「ドメインが危険」といった…",
+      "ts": 1775912497000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-mh-softbank-air-a8296ef593",
+      "service": "softbank_air",
+      "nick": "嫌柔堤",
+      "rating": 1,
+      "body": "解約の連絡を行い、手続きが進んでいるものと認識しておりましたが、後日「来月改めて連絡が必要」と案内を受けました。\nそのため解約は進行しているものと理解しておりましたが、実際には処理が行われておらず、解約されていないとの説明を受けました。\n\nまた、サービスが利用できていない状況にもかかわらず、約6か月分の料金が請求され、当該金額についてはすでに支払い済みです。\n\n消費生活センターにも相談いたしましたが、具体的な解決には至りませんでした。\nさらに、解約窓口へ再度連絡した際には「解約の意思が確認できない」との説明を受け、これまでの経緯との整合性に強い疑問を感…",
+      "ts": 1775020342000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-mh-matsui-468cbf4481",
+      "service": "matsui_ideco",
+      "nick": "Cop7",
+      "rating": 1,
+      "body": "電話がなかなか繋がらなく、繋がっても大したサポートしてくれない。記入の仕方がわからなかったら電話しろとか、そもそもつながらねーし。やることも忘れると困るので、さっき言ってもらった指示を文面で書いて書類と一緒に送って欲しいと言ったら、「やりません」って言われた。ちょっと対応がお高いって感じで腹が立つ。",
+      "ts": 1771570119000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-mh-softbank-hikari-0df72ed74b",
+      "service": "softbank_hikari",
+      "nick": "ソフトバンク光はおすすめしない",
+      "rating": 1,
+      "body": "引越しをするため解約を申し込んだのだが、手続きは全て予約制の電話対応のみで、最終的に2週間以上かかった。ただ「辞める」と伝えるだけで何日待たせるんだよ。\n\n電話口でもオペレーターがポンコツで、解約したいとだけ伝えてるのに、あと何ヶ月契約継続したら安くなるとか、引越し先でも使ってくれれば工賃を値引きするとか、とにかくセールスがしつこい。いらねぇって言ってんだよ。ただでさえ電話待ちで何日も待たせておいて、まだ契約を引き延ばせようとするのか。悪徳セールス並みに必死に食らいついてくる態度に余計信頼を失った。そりゃ10万件も解約されるわけだよね。\n\n解約後も設備…",
+      "ts": 1771045785000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-mh-docomo-hikari-752666ac1e",
+      "service": "docomo_hikari",
+      "nick": "K",
+      "rating": 3,
+      "body": "家電量販店でかなりお得だったのでスマホとネット回線をドコモに変更しました。結果工事も完了して速度も今の所大丈夫なので安心したところです。\nちなみに工事業者の方が少し残念でした。今家の前にいるが家にいますか？と電話が突然っかかってきました。家にいたので対応しましたが、1時間ほど作業をしたところで突然いなくなり、1時間経ったとき流石におかしいのではと思い、先ほどの電話番号に電話すると何ヶ所も線を繋いで来てるのでまだ時間がかかるとのことでした。結果2時間いない状態でした。いなくなったタイミングが11：55だったので1時間は昼休みとっていたのでは？と思われます…",
+      "ts": 1770204387000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-mh-au-hikari-d59ac789e6",
+      "service": "au_hikari",
+      "nick": "けいしゃ",
+      "rating": 1,
+      "body": "プロバイダ契約の時、生年月日を聞かれ答えると復唱せずに「お客様は保証人がいないとご契約になれません。」と言われた。「は？」と言うと「え、1994年生まれですよね？」と高齢者だからと。私は声が高いほうで30代女性なのですがどうやったらガラガラ声のおばあちゃんだと思ったのでしょう？笑　聞き間違えは誰でもありますが、生年月日復唱もせずに決めつけ発言はアウトでしょう。なんか変な人だと思っていたら案の定、2週間以上連絡なく確認したら登録がない。契約者が電話番号を間違って登録したようで再度契約になった。信じられない。上席から謝罪の電話が来たのはみなさんの口コミを見…",
+      "ts": 1770081055000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-mh-softbank-hikari-60affec14d",
+      "service": "softbank_hikari",
+      "nick": "ボミ子",
+      "rating": 1,
+      "body": "2025年に母親のスマホを家電量販店で購入と併せてauひかりからソフトバンク光へ切り替えましたが、動画再生が停止すること多発のため解約サポートへ連絡。しかしながら「速度が遅いなんてあり得ない」との返答。3カ月間割引料金で対応するので様子を見てくれというので、仕方なくそのままにして、その間にauひかりへ乗り換えました。速度は回復し、ソフトバンク光の割引期間も終わったので再度解約サポートへ連絡すると、またまた「速度が遅いなんてあり得ない、速度の対応は他部署なので、そちらへ回します」とのこと。転送先の部署には、解約ではなく、速度改善の相談で話が行っていたらし…",
+      "ts": 1770010848000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-mh-onamae-com-2ca3585655",
+      "service": "onamae",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "ドメインのみを取得したつもりでしたが、気づかないうちにレンタルサーバーまで契約されていました。多くの方が同様の声を上げていらっしゃいますが、私もその一人です。\n\nおそらくですが、申し込み画面の作りが、注意深く確認しないと見落とすような仕様になっており、誤認を招く意図を感じざるを得ません。ドメイン0円という表示に安心して進むと、後から身に覚えのない請求が来ることになります。\n\n私の場合、3ヶ月後に気づいた時には、初月5,274円、その後2,637円ずつ引き落とされており、合計12,000円以上の支払いとなっていました。コントロールパネルへのログインすら一…",
+      "ts": 1766752597000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-mh-softbank-hikari-51d7a3400d",
+      "service": "softbank_hikari",
+      "nick": "adorians",
+      "rating": 1,
+      "body": "回線工事をNTTでしかやれないためか、工事日程確保が困難で、予約日の1か月以上先になるケースが発生。工事希望日については直近の指定ができるが、実際の工事日はそうではないため、ユーザーがこの点理解し、だいぶ前もって対応する事が必要。\n\nこれの何が問題だったのかというと、賃貸住宅からの引越しに伴う回線撤去工事が、契約内の引越し月を跨いで次月に繰り上がってしまい、繰り上がったその日までの日割りの費用が違約金として発生してしまった点。具体的には、引越し月の月初に、回線の引越しに伴う開通及び撤去工事の日程として最短日を希望するも、実際の工事日は当月を跨いで次月初…",
+      "ts": 1760105552000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-mh-au-hikari-ea5d1b7749",
+      "service": "au_hikari",
+      "nick": "UQユーザー",
+      "rating": 1,
+      "body": "以前auひかりを利用していたので、新居の回線にauひかりを選択しました。前回はトラブルがなかったので良かったのですが、今回は工事が申し込みから3ヶ月近く先になり開通センターにクレームを入れました。\n\n別の方の口コミにあるように管理者が最悪です。\n「工事が延期になったり、不可であったとしても前もって説明しました。」とのこと。\nあなたとははじめましてなのになぜ？と思いつつ、管理者の言い分は家電量販店の担当が説明したということのようです。\nエリア検索のときに国道工事の申請が必要かどうかくらいシステム改修すればよいのにと思いましたが、あの感じでは顧客のためにサ…",
+      "ts": 1760105514000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-as-1574851769-b868ee38e3",
+      "service": "k_village",
+      "nick": "_____vuiddtg",
+      "rating": 1,
+      "body": "【なんで】有料会員のキャンセルは90日後からしか無理って何事😅\n大した会員特典ないくせに腹立つわーぼったくり",
+      "ts": 1756561022000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-mh-onamae-com-107997ae20",
+      "service": "onamae",
+      "nick": "なお",
+      "rating": 1,
+      "body": "まずもってサービス料や登録は何処もあまり変わらないのかと他もいますし、料金はどちらかというと低のような気もします。\nしかし、登録後1週間程で、登録した大切なドメインをあちら側の不手際で削除されました。\nドメインが削除されるなんて思いもしなかったですし、ドメインがなくなったら何もできなくなるので直ぐ対応を依頼しました。\nしかし、「完全に回復させる」とメールが来たのに、ドメイン復活後「再設定はそちらでお願いします」とメールが来てこちらでやるようにとの連絡が来ました。あちらの不手際で削除されたのにこちらが対応することには不信感を得たので、「メールでそちらでや…",
+      "ts": 1746631505000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-as-1574851769-f61352cab5",
+      "service": "k_village",
+      "nick": "ゆうゆゆゆー",
+      "rating": 5,
+      "body": "【楽しそう！】韓国語を勉強したくて入れました。毎日ハングルという動画が分かりやすかったので全部見たいと思いました。",
+      "ts": 1744019357000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-as-1574851769-aa3f857e23",
+      "service": "k_village",
+      "nick": "イライラMAX1000",
+      "rating": 1,
+      "body": "【使いづらい、わかりにくい。】ログインがいくつもあって、どこから入っていいかわからない。教師名タップしてもクラスに入れない。\nzoomいちいち立ち上げてパスコードまで入れないと入れない。なので、毎回遅れる。もうやめたい",
+      "ts": 1738763617000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-mh-matsui-9693bd3e06",
+      "service": "matsui_ideco",
+      "nick": "猫好き",
+      "rating": 1,
+      "body": "【商品・サービスを購入、利用したきっかけ】\n以前から松井証券を利用していたから。\n\n【良かった点】\n1）IPOは事前に資金を振り込む必要が無いのはとても良い。\n\n【気になった点】\n1）株式を他の証券会社から移管したのだが・・移管手数料は払い戻しがあると見て知っていたので。\n払い出し証券会社の取引証明書が出来てからで良いかの安易に考えていた。\n移管手数料の払い戻しは移管日から1月以内に申告しないと受け付けれませんと・・トホホ\n・・顧客の取引と預り残高の明細のこと。取引残高報告書は、取引があった場合は、原則、3か月に1度の頻度で顧客に送付される。 取引がな…",
+      "ts": 1732629656000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-mh-softbank-air-45a622ee0d",
+      "service": "softbank_air",
+      "nick": "元 消防団（アスカ）",
+      "rating": 2,
+      "body": "元々ヤフーBBインターネット回線ＡＤＳＬで全く不自由無く格安で、ラジオ視聴と天気予報くらいしか使ってませんが重宝してました。\nところがＡＤＳＬ終了につき止む無く特典で乗換。\nこちらの環境では、これ迄通り不自由無く使えてます。\n料金は特典（おうちの電話）付の為、合計の通信費がこれ迄よりも、ナンバーディスプレイ代金位の五百円位アップしただけなので、（ヤフーＢＢさんの粋な計らいで）助かっております。通常の値段だったら、ネット回線の継続を諦めてパソコン処分して、見づらい携帯のみ使うしかないかと考えてました。\nなので、割引特典の値段や機械の性能だけ比べると、星四…",
+      "ts": 1731375758000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-mh-au-hikari-d716cb17c8",
+      "service": "au_hikari",
+      "nick": "haru",
+      "rating": 3,
+      "body": "au光に文句はありません。　ただ、それを勧誘してくる下請け業者に腹が立っています。色々な会社が下請けをしているようで、『KDDIのカスタマーサポートです。au光回線を使っていない方へおすすめです』と言って始まるから、KDDIからの電話かと思って話を聞いていたけど、家はマンションでau光の対象では無かったため、低調にお断りしました。　すると、半年くらいしてまた営業電話が入りました。家は対象では無いからと断っても『いえ、最近地域が広がってご契約頂けるようになりました」と。でも話を良く良く聞くとやっぱり対象では無かったのです。すると他の光回線を勧めてきて、『…",
+      "ts": 1729517794000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-mh-softbank-hikari-049fcd4155",
+      "service": "softbank_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "3年ほど利用しましたが通信品質などは問題ありません。\nただ、一人暮らしから実家ぐらしになるため解約の電話をしたところ以下の問題点がありました。\n・オペレーターのつながるまで30分以上待たされる。\n・解約を申し出るが、そこは自宅か、家電量販店ではないか、周りに人がいるかなど関係ないことを聞いてきて解約まで進まない(乗り換えか確認したい意図がバレバレ)\n・回線解約の理由を聞いてきて実家に帰るため親が加入しているインターネット利用するためと答えると実家の回線は何かなどしつこく聞いてくる。\n・実家回線は不明だと答えると調べてほしい。お得な提案が可能など言ってく…",
+      "ts": 1727741467000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank光)",
+      "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-as-1574851769-744a22eac8",
+      "service": "k_village",
+      "nick": "ITの青木",
+      "rating": 5,
+      "body": "【楽しくて役に立ちます！】毎日興味ある記事がどんどん更新されていくので、みていて楽しいです。",
+      "ts": 1723350803000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-as-1574851769-8d4a89e32c",
+      "service": "k_village",
+      "nick": "kimimaro160",
+      "rating": 1,
+      "body": "【生徒向けページについて】オンラインで授業を受けているので予約をするのにこのアプリを使わせて頂いてます。来月の予約可能日の開始時間にログインしようとすると何度もログインエラーになります。授業数はアプリの問題ではないですが、ログインエラーの足止めのせいで予約したい時間が埋まってしまうこともありストレスです。生徒向けページの動作がおかしいことも多いので改善されたら嬉しいです。",
+      "ts": 1703067756000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-mh-pcwrap-be3112b6ee",
+      "service": "pc_wrap",
+      "nick": "ショコラ",
+      "rating": 4,
+      "body": "5万円以内という低予算で、満足度の高い中古パソコンを購入できて良かったです。中古のパソコンに対しては、安かろう悪かろうというイメージも少なからずあったのですが、こちらのお店はそういったイメージをいい意味で覆してくれました。14時までの注文で当日発送をしてくれるという極めてスピーディな対応のおかげで、注文した翌日には手元にパソコンが届きました。きちんとメンテナンスされたパソコンで、何の問題もなく快適に使うことができています。予算を抑えてパソコンを買いたいというニーズに応えてくれるお店があって良かったな、と感謝しています。",
+      "ts": 1698295430000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (PC WRAP)",
+      "source_url": "https://minhyo.jp/pcwrap"
+    },
+    {
+      "id": "real-mh-pcwrap-7d3c8ece8e",
+      "service": "pc_wrap",
+      "nick": "ないちゃん",
+      "rating": 4,
+      "body": "3年保証のついた中古パソコンを安く購入できて満足しています。いくつかの中古パソコンの取扱店を比較した結果、取り扱い商品の豊富さや支払い方法の選択肢の充実度に惹かれて、こちらのお店を選びました。メーカー名やサイズ、予算などを指定して的確に検索ができ、自分が欲しいと思っているのに近い状態のパソコンを見つけやすくて良かったです。オフィス搭載済みの仕事に使いやすいパソコンが無事購入できました。支払いは、最近よく使っているPayPay払いを選択しました。PayPayのポイント還元も受けることができ、よりお得にパソコンが購入できてありがたかったです。",
+      "ts": 1698295430000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (PC WRAP)",
+      "source_url": "https://minhyo.jp/pcwrap"
+    },
+    {
+      "id": "real-mh-pcwrap-6601b3b15f",
+      "service": "pc_wrap",
+      "nick": "ピテカントロプスになる日",
+      "rating": 3,
+      "body": "新品のパソコンを買う予算がなかったので、こちらのショップで中古品を選びました。初めて利用してみましたが、品ぞろえが豊富なショップだと思いました。私は中古品のノートパソコンを探していたのですが、有名メーカー品がたくさん揃っていたので選びやすかったです。サイトのナビゲーションが分かりやすかったので、スムーズに買い物を済ませることができました。中古品にもかかわらず、保証サービス付きなのがありがたいと思いました。おかげで安心して購入できました。また機会があったら利用したいと思います。",
+      "ts": 1698295430000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (PC WRAP)",
+      "source_url": "https://minhyo.jp/pcwrap"
+    },
+    {
+      "id": "real-mh-pcwrap-373c7a7d8a",
+      "service": "pc_wrap",
+      "nick": "ネットもサクサク",
+      "rating": 5,
+      "body": "中古PCを買いました。購入したPCにトラブルは起きておらず、快適に利用しています。信頼性の高い商品を手に入れたことに感謝しています。とくに嬉しかったのは、3年間の保証が付いている点です。これにより、長期間にわたって安心してPCを使用することができます。もし何か問題が起きた際にも、専門のサポートチームがしっかりと対応してくれるという安心感があります。保証があることで、中古品の不安要素が大幅に軽減されました。信頼性のある商品と、万が一の場合に備えた充実した保証が、このショップの魅力の一つだと感じます。",
+      "ts": 1698295430000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (PC WRAP)",
+      "source_url": "https://minhyo.jp/pcwrap"
+    },
+    {
+      "id": "real-mh-onamae-com-dcf3c33f65",
+      "service": "onamae",
+      "nick": "名無しのゴンベイ",
+      "rating": 1,
+      "body": "ぜひ最後まで読んでほしい。\nまた、過激な表現を避けろと書いてあったので気は進まないがなるべく角の立たない言い方をする。\nこの文章を読むときは「この100倍はキツい言葉を使いたかったんだろうな」と思ってほしい。\n\n本題に入るとお名前.comは様々な面から見ても問題があり、使いにくい。\n管理ページが使いにくいのは言うまでもなく、値段設定も「国内最安値」では無い。\n\nドメイン登録時にサーバーの契約を進めてくるが、間違えて「はい」を押してしまうと追加確認なくそのまま強制的に最低契約期間付きでサーバー契約を結ばされ、お金を取られるので注意が必要だ。\n\nサポートは…",
+      "ts": 1695614154000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (お名前.com)",
+      "source_url": "https://minhyo.jp/onamae-com"
+    },
+    {
+      "id": "real-mh-matsui-53cdfa64b5",
+      "service": "matsui_ideco",
+      "nick": "猫好き",
+      "rating": 3,
+      "body": "良い点\n1）HPが見やすいです。\n2）IPOで事前の資金が必要ありません・・非常に良い。\n3）一日信用はゼロ円・・他もあるけどね。\n4）アメリカ株の購入でのドル転に片道25銭は少し高い。\n\n悪い点\n1）貸株金利が低い、無いものもある。（松井証券株はありませんでした）\n2）現物は約定金額50万以上は手数料が発生する。\n\n普通の点\nトレードツールは良くも無く悪くも無くといった所で他のNET証券と遜色は無い。\n使い慣れたSBI証券ツールが使いやすいが松井証券も悪くはない。\n\n結果\n松井証券では約定金額50万以上の株式取引には、一日信用で信用買い・現引き決済。…",
+      "ts": 1694559591000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-mh-nifty-hikari-3bf263095b",
+      "service": "nifty_hikari",
+      "nick": "mimi",
+      "rating": 2,
+      "body": "1993年からずっとプロバイダーとして使ってきた。ノジマに変わってからそりゃ、いろいろなオプションは有償に変わるし、今まで保存期間が無期限だったのにメールの保存期間が180日になった！既に3000通もメールボックスに保存されてるのにいまさらどうしろと？ほかの方も書いてるけど、電話サポートは待たされるし、メールで連絡してもらちが明かない。サービス劣化が甚だしいからほかに乗り換えたいけれど、あまねくメールアドレス知らせてるからそれもできない。腹立たしい限りです。消えゆく老舗ってことですかね。",
+      "ts": 1688359170000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-nifty-hikari-cbf1f937c0",
+      "service": "nifty_hikari",
+      "nick": "とくめい",
+      "rating": 2,
+      "body": "カスタマーサービスがダントツで悪いと思います。\n\n・つながるまで非常に時間がかかる\n・しかも通話料は有料で無駄にかかる\n・マニュアル回答しか出来ないので問題が解決出来ない\n・エスカレーションも出来ない謎の対応\n\nその他、今時はIMAPなんて当たり前なのに別料金。\n口振も別料金と何するにも別途料金がかかります。\n\n混雑時間帯は回線種別にかかわらず結構遅い。\n\n何かのメリットが無い限りはオススメしないです。",
+      "ts": 1681193328000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-au-hikari-9962c3867c",
+      "service": "au_hikari",
+      "nick": "ハンドルネーム",
+      "rating": 1,
+      "body": "数年前の出来事です｡ ある日突然､ KDDI (au) から電話が掛かってきました｡ ｢インターネットを auひかり に変更したほうが安くなるので変更してください｣ という営業電話でした｡ 私は KDDI がそんな営業をしているとは思っていなかったので､ 念入りに はなしを聞きましたが､ 間違いなく本物の KDDI (au) でした｡ しかし､ その態度は最悪でした｡ \n\n私 ｢あなたが本物の au だと理解できましたが､ なぜ私のインターネット利用料金が安くなると知っているのですか?｣\n\nau 社員 ｢auひかり が安いサービスを提供しているからです…",
+      "ts": 1672712985000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-mh-au-hikari-87fe910709",
+      "service": "au_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "アパートで使ってた分には別に問題ありませんでした。\n多少は遅くなったりはあるけど、普通のWiFiって感じです。\n\nしかし、マンションに引越しするとなった時の対応が酷すぎました。\nまず、ソネット？だかなんだか知りませんが営業に繋げられ、タイプが違うからルーターの撤去と返却をしてから新しいものを取り付ける工事してって流れです。手続きから2週間くらいですかね。って感じにきいてましたが、解約しないとダメですね！だから違約金10万とりあえず払ってもらって、ソフトバンクエアーにして貰えたらそれを半年後に補填してくれるので〜とのこと。\n引越しで金が飛んでく時にはぁ？…",
+      "ts": 1655276072000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (auひかり)",
+      "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-mh-nifty-hikari-61a1b96581",
+      "service": "nifty_hikari",
+      "nick": "カスタマーサービス最悪",
+      "rating": 1,
+      "body": "カスタマーサービスは非常に劣悪です。問い合わせ先部署間で情報が全く連携されておらず、たらい回しにされ何度も最初から説明をしなければなりません。通話途中で相手側から電話を切った人もいますし、人の話をまったく聞こうとしない態度にも辟易します。なぜ、こんな会社のサービスに申し込んで使用してしまったのか後悔しています。これからプロバイダーを検討される方はサポートが非常に悪いということも込みで検討された方がいいかと思います。",
+      "ts": 1639709752000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-softbank-air-334e6e8925",
+      "service": "softbank_air",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "エアーを使っていて回線に関しては少し遅いなと思っていましたがあまり気にしてはいなかったのですが口座引き落としの口座に入金をするのを1日遅れてしまいカスタマーセンターに電話してコンビニの支払い表を送ってもらって支払いをしたのですが携帯で支払い完了出来たか確認できるので確認したのですが何日か経っても未払いとなっている状態で再度カスタマーセンターに電話したところ繁栄がまだされてないと思うのでもう少しお待ちくださいと言われ待ったのですが未払いの表示が消えなくてまた電話をしたら支払いをした明細書はありますか？と聞かれこんな事になると思っていなかったので明細書はす…",
+      "ts": 1635945017000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-mh-softbank-air-4277c56d5a",
+      "service": "softbank_air",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "「SoftBank光よりも安く、アプリやインターネットを見るくらいであれば十分な速度です。3ヶ月間のお試し期間もあります」と勧められて光からエアーに切り替えました。\n\n※契約時点では「CMの通り工事はいらず、電話番号を変えずにおうちでんわサービスを利用できる」と案内されましたが、マンションで家の電話がある場合は工事を入れられる可能性があります。また我が家では電話番号も引き続き使えず、NTTと工事業者から「番号は引き継げないのでこのまま電話はNTTを引き続き利用するか、もしくは一万払って番号を変えてソフトバンクのサービスを利用するか」と言われました。\n閑…",
+      "ts": 1634517202000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-mh-dti-hikari-be9e5ef744",
+      "service": "dti_hikari",
+      "nick": "pon",
+      "rating": 1,
+      "body": "引越しに伴い、機材の回収キットをなるべく早くでお願いしますと依頼して、承諾されたのに対して3週間経っても音沙汰がない。苦情を入れ、○月☓日に回収キットが\nつきますとのことで、投函されるのを待つも来ない。\nメールでの口だけの謝罪のみ。本当に酷いです。\n\n回線速度はIPV6入れれば早いけど、、、程度。\nいまどき縛りない他社のほうが早いし対応がいいと思います。",
+      "ts": 1627548353000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (DTI光)",
+      "source_url": "https://minhyo.jp/dti-hikari"
+    },
+    {
+      "id": "real-as-1574851769-747cdaf8ca",
+      "service": "k_village",
+      "nick": "ｷﾑﾁｰﾁｬﾝ",
+      "rating": 5,
+      "body": "【韓国の最新情報がチェックできて嬉しいです！】カフェやアイドルや観光地など幅広いジャンルで、韓国の最新情報がチェックできるのが嬉しいです！\nマイページは一度ログインすると、ログイン情報が1ヶ月間記憶されるようで、レッスン予約の時に毎回ログインしなくていいのが便利だと思いました。",
+      "ts": 1627375823000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-mh-dti-hikari-8e333435a4",
+      "service": "dti_hikari",
+      "nick": "チーズ",
+      "rating": 1,
+      "body": "有線接続でも回線速度が異様に遅い。普通のブラウジングですら読み込みが遅い。\nしかもいつも回線速度が遅い。いつの時間帯なら速いの？と思ってしまう程です。\n動画などを観る時は特に酷くHD動画レベルだと非常にストレスが溜まる。\nダウンロード時の速度が1秒当たり100～200KBのことが多い。良くても700KBくらい。\n秒速数MBでダウンロードできたことがない。光回線ってレベルじゃありません。\nマンションタイプですが…前に使ってたプロバイダは遥かに速かったです。\nおすすめできません。",
+      "ts": 1608364087000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (DTI光)",
+      "source_url": "https://minhyo.jp/dti-hikari"
+    },
+    {
+      "id": "real-mh-dti-hikari-9206436a90",
+      "service": "dti_hikari",
+      "nick": "さかな",
+      "rating": 4,
+      "body": "回線速度は問題ないスピードですし料金もまあ普通か安いほうです。ウイルス対策ソフトがついてきてうれしかったです。\nサポートは電話で丁寧にガイドしてくれました。これは安心感があってすごく良かったです。\n以前より早めの、無線ＬＡＮ2.4Ghz帯のもので30Mbps前後でます。安定して出ますし文句ないです。\n有線接続だともっと早いです。遅くなる時間帯でも20は割らないですね。\nあと、申し込んでから１週間ほどで工事に来てくれて早くて助かりました。工事業者さんもなれた感じで、切り替えをささっと済ませてくれました。",
+      "ts": 1603770054000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (DTI光)",
+      "source_url": "https://minhyo.jp/dti-hikari"
+    },
+    {
+      "id": "real-mh-nifty-hikari-8fb6324d2d",
+      "service": "nifty_hikari",
+      "nick": "とくめい",
+      "rating": 1,
+      "body": "当方Ipv4で昼間は100Mbps近くでるが、19時くらいを境に速度が低下して20時には3～5Mbpsになる。\nさすがに遅すぎるのでカスタマーに電話するとIpv6にすると改善すると言われ開通してもらった。\nIpv6を使用するには対応したルータが必要との事で型番調べて購入。(9000円)\n設定も終わりカスタマーに電話して開通をしてもらう。\nしかし何日たっても回線速度は改善されない。\n設定を詳しく見るとIpv4のまま。ニフティのサポートやルータの説明書を見てなんども設定したがIpv6に切り替わらない。\nやりようがないのでサポートに確認するとBBAが「ルータ…",
+      "ts": 1602481512000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-nifty-hikari-30a9d2161f",
+      "service": "nifty_hikari",
+      "nick": "トロ",
+      "rating": 1,
+      "body": "◯19時を過ぎると急激な速度低下 3Mbps\n◯21になると更に降下 一番良い測定結果が1.8Mbpsで基本はそれ以下です。その状態が深夜1時まで続く。\n◯毎回同じ時間(am3時)にWi-Fiが切断される。\n◯オンラインゲームや動画鑑賞なんてまず出来ません。ネット閲覧すらな一苦労な感じです。\n◯契約時にv6プラスに申し込み設定等しましたが、速度が速くなる事はありませんでした。\n本当にADSLより酷いです。我慢の限界なので近々解約します。",
+      "ts": 1602036602000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-nifty-hikari-b267671616",
+      "service": "nifty_hikari",
+      "nick": "あぐあぐ",
+      "rating": 1,
+      "body": "カスタマーの対応がとても悪いです。\n代理店から安くなる、と言われ契約しましたが、結局高くなり、それについての調査をお願いしましたが、回答すると言いつつ請求書だけが送られてきました。\nまた何日の何時に電話すると言っておきながら二回もすっぽかされました。\nびっくりの対応です。\n電話勧誘にひっかかった自分が悪いですが、対応については疑問に思わざるを得ません。\nもう解約したので、いいですが、2度と関係を持ちたくない通信会社です。\nおすすめも一切できません。\n今まで対応して頂いたどの会社より、カスタマーセンターの質が最悪です。",
+      "ts": 1602036553000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-nifty-hikari-cc35f2622e",
+      "service": "nifty_hikari",
+      "nick": "yahho-----!",
+      "rating": 5,
+      "body": "利用し始めて３年目です。\nオンラインゲームが好きで昔からやっているので、安定した回線状況が何より重要視していたのですが、１日通して重くなる時間帯など無く、安定した回線状況で利用できています。\n通信速度ももちろん問題なく出ていますし、目立ったトラブルは一度も経験していません。\nレンタルしている機器も３年間変えていませんが、何のトラブルもなく使用しています。\nサポート面においても充実しており、何の不満も持たず利用できています。",
+      "ts": 1602036510000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-nifty-hikari-ea8a9f11f0",
+      "service": "nifty_hikari",
+      "nick": "グリーンアップル",
+      "rating": 3,
+      "body": "もともと私はインターネット回線として@niftyを利用していました。光回線に切り替える前のADSL時代は、回線料金も含めて@niftyに支払っていました。ある時@niftyから「@nifty光ライフwithフレッツ」への切り替えのセールス電話がかかってきました。最初はあまり興味がなかったのですが、「接続速度が飛躍的に向上します」との触れ込みを信じ、切り替えました。実際に使ってみたところ、正直な感想としては、「確かにADSLよりは速くなったけど、飛躍的というほどではないな」というところです。またプロバイダと通信回線が別建ての請求となったため、支払いが面倒…",
+      "ts": 1602036486000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (@nifty光)",
+      "source_url": "https://minhyo.jp/nifty-hikari"
+    },
+    {
+      "id": "real-mh-softbank-air-b2c051b081",
+      "service": "softbank_air",
+      "nick": "銀インディー",
+      "rating": 1,
+      "body": "もともと電波障害地域といわれるエリアに住んでいるので回線については不安でしたが、しっかり相談し調べてもらった上で勧められたAirを購入しました。\n取り付けは簡単。そんなに場所もとらないし、サクサク進むし良い◎と思っていたら、数日後急に不安定になりました。その後、全く問題ない日もあればすごく遅い日もあり、様子を見ながら毎日不安な気持ちで悩まされ続け、これなら前の方が良かったかも・・と後悔していました。\n購入から２週間後、完全に接続が切れてしまい、ほぼ１日wi-fiが使えない日があり、もう嫌だと思ってサポートダイヤルに解約料金を問い合わせました。そしたら解…",
+      "ts": 1601967679000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (SoftBank Air)",
+      "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-mh-docomo-hikari-986918fbc3",
+      "service": "docomo_hikari",
+      "nick": "ドコモ光ユーザー",
+      "rating": 1,
+      "body": "wifiをしたいと申し出たら月300円のカードが必要と説明され契約。\n提携プロバイダーから無料でレンタルできるルータがあればwifiはできるのに一切説明はなかった。\n\nその後キャンセルしたつもりだったがこちらの勘違いでできていなかったことを工事当日に知る。（電波状態が悪くキャンセルできているか不安だったため、念のため何度も確認の電話をかけるが一切繋がらない）\n\n工事当日に無線lanカードをもってきていたので、受取拒否を申し出るとそれはできないとのこと。\nその時点で電話するも繋がらず。\n\nその後電話がつながった時に意図しない契約だったこと、電話がつながら…",
+      "ts": 1588837680000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-mh-matsui-799c8457cd",
+      "service": "matsui_ideco",
+      "nick": "よるのもの",
+      "rating": 4,
+      "body": "デイトレードをする場合、1日に何回も株式の売買を行う事があります。この時どの証券会社でも手数料が発生しますが、手数料の設定金額は証券会社によって異なります。売買が増えると手数料の負担も大きく感じるため負担を少しでも軽減したいと松井証券で口座を開設しました。松井証券の場合は、10万円未満の売買なら手数料が無料になっていてとてもお得です。しかも老舗の証券会社なので、信用出来ますし、証券会社のサイトの情報量の多さも魅力だと言えます。機能面ではシンプルなので使い勝手がよく、他の証券会社のようにメンテナンスで使用できないという事態にまだ遭遇した事がないので安心感…",
+      "ts": 1550847600000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-mh-matsui-8161b1cd7a",
+      "service": "matsui_ideco",
+      "nick": "ケーケー",
+      "rating": 4,
+      "body": "私がココを選んだ理由の一つ目は、手数料のやすさです。松井証券では10万円以下の取引なら手数料はかかりません！他社ではそうもいきません。手数料も往復ともなると馬鹿にならないのでそれは私にとって大きなメリットです。二つ目は、画面の見易さです。取引画面が緑枠で構成されていて好きです。長時間、取引画面を見る方にはおススメかも知れません。そして、三つ目はPTS取引ができることですね。日中忙しくて取引出来ない時でも夜間に取引ができるのは心強い味方だと思います。突然、株価が上がったり下がったりした時も対応出来るのでとても便利で安心です。",
+      "ts": 1549439663000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-mh-matsui-3d604f8d14",
+      "service": "matsui_ideco",
+      "nick": "南",
+      "rating": 4,
+      "body": "株取り引きを始めたいけれどどこの会社を選んだらいいのか分からないときに友人に相談したら、この証券会社がおすすめというのを聞いたので利用してみました。本当に何もかもが初めてだったので、ウェブサイトを開きながら問い合わせ窓口で一つ一つ聞きつつ着実に進めていって、何とか株取り引きをできるようにしてもらいました。そのときのサポートしてくれたスタッフの方が本当に丁寧に分かりやすく説明してくれたのがありがたく、いまでも分からないことがあるとすぐに電話して聞いています。",
+      "ts": 1549439612000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-mh-matsui-edf4393597",
+      "service": "matsui_ideco",
+      "nick": "ジョンヘンリー",
+      "rating": 4,
+      "body": "FXや株式のデイトレーダーをはじめとする個人投資家に人気の高いのが松井証券です。一番の魅力は１日あたり10万円以下の売買については手数料がかからない点です。資産規模の大きくない個人投資家でも利益を出しやすい証券会社と言えます。パソコンはもちろん、スマートフォンからも取引が可能で、スマートフォン専用のアプリは使い勝手がいいので重宝しています。このほかNISAも手数料無料で利用できるなど、売買以外のコストを極力抑えているので好感が持てます。",
+      "ts": 1549439606000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (松井証券)",
+      "source_url": "https://minhyo.jp/matsui"
+    }
+  ]
 }

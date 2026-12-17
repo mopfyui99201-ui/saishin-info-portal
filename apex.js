@@ -85,6 +85,7 @@
   var webTrialTimer = null;
 
   function isAppTrialClosed(app, globalTrial) {
+    if (globalTrial && (globalTrial.mode === "closed" || globalTrial.mode === "promo")) return true;
     var mode = (app && app.mode) || (globalTrial && globalTrial.mode) || "countdown";
     if (mode === "closed" || mode === "promo") return true;
     var iso = (app && app.closeTargetDate) || (globalTrial && globalTrial.closeTargetDate) || "";

@@ -50,7 +50,8 @@ const documentStub = {
 
 global.window = {
   addEventListener() {},
-  KAIRI_APPS_META: undefined
+  KAIRI_APPS_META: undefined,
+  __APEX_PRERENDER__: true
 };
 global.document = documentStub;
 global.location = { hash: "" };
@@ -69,12 +70,13 @@ function load(f) {
 }
 
 /* 読込順は index.html の script 順に合わせる */
-["appstore-config.js", "affiliate-ingested.js", "review-meta.js",
+["appstore-config.js", "web-apps-state.js", "affiliate-ingested.js", "review-meta.js",
  "affiliate-config.js", "reviews.js", "apex.js"].forEach(load);
 
 /* reviews.js / apex.js は非同期(fetch/DOMContentLoaded)なので少し待つ */
 setTimeout(() => {
   const out = {
+    webTrial: els["web-trial-mount"] ? els["web-trial-mount"].innerHTML : "",
     showcase: els["apex-showcase"] ? els["apex-showcase"].innerHTML : "",
     comedian: els["comedian-promo"] ? els["comedian-promo"].innerHTML : "",
     luxe: els["luxe-avenue"] ? els["luxe-avenue"].innerHTML : "",
@@ -92,7 +94,7 @@ setTimeout(() => {
     out.adCatalog = "";
   }
   fs.writeFileSync(path.join(DIR, "prerender-out.json"), JSON.stringify(out));
-  console.log("showcase:", out.showcase.length, "comedian:", out.comedian.length,
+  console.log("webTrial:", out.webTrial.length, "showcase:", out.showcase.length, "comedian:", out.comedian.length,
     "adCatalog:", out.adCatalog.length, "adSlot:", out.adSlot.length,
     "reviewApp:", out.reviewApp.length);
 }, 300);

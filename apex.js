@@ -75,15 +75,178 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  var APP_TO_WEB_KEY = {
+    equus: "keiba",
+    striker: "toto",
+    crown: "hanahana",
+    kairos: "fx"
+  };
+  var WEB_TRIAL_DEFAULT_ORDER = ["keiba", "toto", "hanahana", "fx"];
+  var webTrialTimer = null;
+
+  function isAppTrialClosed(app, globalTrial) {
+    var mode = (app && app.mode) || (globalTrial && globalTrial.mode) || "countdown";
+    if (mode === "closed" || mode === "promo") return true;
+    var iso = (app && app.closeTargetDate) || (globalTrial && globalTrial.closeTargetDate) || "";
+    var ms = Date.parse(iso);
+    if (!isNaN(ms) && Date.now() >= ms) return true;
+    return false;
+  }
+
+  function formatJstDeadline(iso) {
+    var ms = Date.parse(iso || "");
+    if (isNaN(ms)) return "未設定";
+    var d = new Date(ms + 9 * 3600 * 1000);
+    var z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日 " +
+      z(d.getUTCHours()) + ":" + z(d.getUTCMinutes()) + " JST";
+  }
+
+  function computeRemain(iso) {
+    var ms = Date.parse(iso || "");
+    if (isNaN(ms)) return null;
+    var diff = ms - Date.now();
+    if (diff <= 0) return { expired: true, d: 0, h: 0, m: 0, s: 0 };
+    var sec = Math.floor(diff / 1000);
+    return {
+      expired: false,
+      d: Math.floor(sec / 86400),
+      h: Math.floor((sec % 86400) / 3600),
+      m: Math.floor((sec % 3600) / 60),
+      s: sec % 60
+    };
+  }
+
+  function renderWebTrial() {
+    var mount = document.getElementById("web-trial-mount");
+    var wt = window.KAIRI_WEB_TRIAL;
+    if (!mount || !wt || !wt.apps) return;
+    var order = Array.isArray(wt.order) && wt.order.length ? wt.order : WEB_TRIAL_DEFAULT_ORDER;
+    var appsList = order.map(function (k) {
+      return wt.apps[k] ? { key: k, data: wt.apps[k] } : null;
+    }).filter(Boolean);
+
+    var anyOpen = appsList.some(function (item) { return !isAppTrialClosed(item.data, wt); });
+    var allClosed = !anyOpen;
+    var targetIso = wt.closeTargetDate || "";
+    var rem = computeRemain(targetIso);
+    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+
+    var timerHtml;
+    if (allClosed || !rem || rem.expired) {
+      timerHtml = '<div class="wt-closed-msg">期間限定公開は終了しました — 公式 iOS アプリ（App Store）へ移行中</div>';
+    } else {
+      timerHtml =
+        '<div class="wt-timer" id="wt-countdown">' +
+          '<span class="wt-tlabel">公開終了まで</span>' +
+          '<span class="wt-tcell"><b id="wt-d">' + rem.d + '</b><span>日</span></span>' +
+          '<span class="wt-tcell"><b id="wt-h">' + pad2(rem.h) + '</b><span>時間</span></span>' +
+          '<span class="wt-tcell"><b id="wt-m">' + pad2(rem.m) + '</b><span>分</span></span>' +
+          '<span class="wt-tcell"><b id="wt-s">' + pad2(rem.s) + '</b><span>秒</span></span>' +
+        '</div>';
+    }
+
+    var cardsHtml = appsList.map(function (item) {
+      var k = item.key, a = item.data;
+      var closed = isAppTrialClosed(a, wt);
+      var appStore = window.resolveAppStore ? window.resolveAppStore(a.id) : { href: "#" + (a.anchor || ""), live: false };
+      var stateHtml = closed
+        ? '<span class="wt-state off">● 期間限定公開終了</span>'
+        : '<span class="wt-state">● Web版 公開中</span>';
+      var ctaHtml = closed
+        ? '<a class="wt-btn ended" href="' + esc(appStore.href) + '"' +
+            (appStore.live ? ' target="_blank" rel="noopener"' : "") +
+            ' data-track="web-ended-' + esc(k) + '">期間限定公開終了（App Store版へ誘導） →</a>'
+        : '<a class="wt-btn" href="' + esc(a.url) + '" target="_blank" rel="noopener" data-track="web-trial-' + esc(k) + '">Web版を今すぐ無料体験 ↗</a>';
+      var subHref = a.anchor ? "#" + a.anchor : "#apex-showcase";
+      return '<div class="wt-card" data-web-key="' + esc(k) + '">' +
+        '<div class="wt-top">' +
+          '<span class="wt-genre">' + esc(a.genre) + '</span>' +
+          stateHtml +
+        '</div>' +
+        '<div class="wt-head">' +
+          '<img src="' + esc(a.icon) + '" alt="' + esc(a.name) + ' アイコン" loading="lazy">' +
+          '<div class="wt-titles">' +
+            '<h3>' + esc(a.name) + '</h3>' +
+            '<div class="wt-sub">' + esc(a.webTitle || a.name) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="wt-desc">' + esc(a.tagline) + '</p>' +
+        '<div class="wt-actions">' +
+          ctaHtml +
+          '<a class="wt-subbtn" href="' + esc(subHref) + '">iOSアプリ詳細（#' + esc(a.anchor || "") + '）</a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    mount.innerHTML =
+      '<div class="wt-shell' + (allClosed ? ' is-closed' : '') + '">' +
+        '<div class="wt-banner">' +
+          '<div class="wt-status-col">' +
+            '<span class="wt-pill"><i class="wt-dot"></i>' +
+              (allClosed ? 'LIMITED TRIAL ENDED // 期間限定公開終了' : 'LIMITED TIME // 期間限定 特別公開中') +
+            '</span>' +
+            '<span class="wt-deadline">' +
+              (allClosed
+                ? '終了予定日時：<b>' + esc(formatJstDeadline(targetIso)) + '</b>（現在は App Store 移行案内中）'
+                : '公開終了予定：<b>' + esc(formatJstDeadline(targetIso)) + '</b>（期限後は公式 iOS アプリへ完全移行）') +
+            '</span>' +
+          '</div>' +
+          timerHtml +
+        '</div>' +
+        '<div class="wt-grid">' + cardsHtml + '</div>' +
+        '<p class="wt-foot">※ 公開終了日時・公開状態は司令塔システム「AETHER COMMAND」と完全自動連動しています。</p>' +
+      '</div>';
+  }
+
+  function tickWebTrial() {
+    var wt = window.KAIRI_WEB_TRIAL;
+    if (!wt || !wt.apps) return;
+    var order = Array.isArray(wt.order) && wt.order.length ? wt.order : WEB_TRIAL_DEFAULT_ORDER;
+    var anyOpen = order.some(function (k) { return wt.apps[k] && !isAppTrialClosed(wt.apps[k], wt); });
+    if (!anyOpen) return;
+    var rem = computeRemain(wt.closeTargetDate || "");
+    if (!rem || rem.expired) {
+      renderWebTrial();
+      renderShowcase();
+      return;
+    }
+    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+    var elD = document.getElementById("wt-d");
+    var elH = document.getElementById("wt-h");
+    var elM = document.getElementById("wt-m");
+    var elS = document.getElementById("wt-s");
+    if (!elD || !elH || !elM || !elS) {
+      renderWebTrial();
+      return;
+    }
+    elD.textContent = String(rem.d);
+    elH.textContent = pad2(rem.h);
+    elM.textContent = pad2(rem.m);
+    elS.textContent = pad2(rem.s);
+  }
+  window.APEX_RENDER_WEB_TRIAL = renderWebTrial;
+
   function renderShowcase() {
     var mount = document.getElementById("apex-showcase");
     var apps = window.KAIRI_APPS || [];
     if (!mount || !apps.length) return;
+    var wt = window.KAIRI_WEB_TRIAL;
     mount.innerHTML = apps.map(function (app) {
       /* appstore-config.js の appleId から自動生成（公開中＝直リンク / 審査中＝fallbackUrl） */
       var r = window.resolveAppStore
         ? window.resolveAppStore(app.id)
         : { href: "", live: false, label: "App Store 近日公開（現在審査中）" };
+      var webKey = APP_TO_WEB_KEY[app.id];
+      var webApp = webKey && wt && wt.apps ? wt.apps[webKey] : null;
+      var webBtn = "";
+      if (webApp) {
+        if (!isAppTrialClosed(webApp, wt)) {
+          webBtn = '<a class="apex-web-btn" href="' + esc(webApp.url) + '" target="_blank" rel="noopener" data-track="card-web-' + esc(webKey) + '">期間限定・Web版を今すぐ体験 ↗</a>';
+        } else {
+          webBtn = '<div class="apex-web-ended">Web版 期間限定公開終了（App Store版へ移行）</div>';
+        }
+      }
       var feats = (app.features || []).map(function (f) {
         return "<li>" + esc(f) + "</li>";
       }).join("");
@@ -123,7 +286,7 @@
         "<ul class=\"feat\">" + feats + "</ul>" +
         '<p class="price">' + esc(app.pricing) + "</p>" +
         '<p class="plan">' + esc(app.plan) + "</p>" +
-        dl + sup + notify + partner + "</div>";
+        webBtn + dl + sup + notify + partner + "</div>";
     }).join("");
   }
 
@@ -219,12 +382,16 @@
   }
 
   function boot() {
+    renderWebTrial();
     renderShowcase();
     renderComedianPromo();
     renderLuxePromo();
     syncAppLinks();
     trackPV();
     trackClicks();
+    if (!window.__APEX_PRERENDER__ && !webTrialTimer) {
+      webTrialTimer = setInterval(tickWebTrial, 1000);
+    }
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

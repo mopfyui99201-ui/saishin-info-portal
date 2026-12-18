@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>VIP TERMINAL — CROWN COUNTER</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="../assets/series/crown.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CROWN VIP">
+  <meta name="theme-color" content="#0a0a0c">
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --panel: #14151a;
+      --line: rgba(245, 197, 66, 0.28);
+      --line-soft: rgba(255, 255, 255, 0.1);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --crimson: #c8161e;
+      --text: #f2ead8;
+      --muted: #9a917e;
+      --ok: #4dffb8;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    .gate-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #281014 0%, #0a0a0c 65%);
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(20, 21, 26, 0.97);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    .gate-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .gate-card h1 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      line-height: 1.45;
+    }
+    .gate-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .guide-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #e5decb;
+    }
+    .guide-box strong { color: var(--gold); }
+    .pin-input {
+      width: 100%;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #070709;
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin: 4px 0 12px;
+      outline: none;
+    }
+    .pin-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.2);
+    }
+    .pin-error {
+      color: var(--danger);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      min-height: 1.2em;
+      margin: 0 0 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f5c542, #c48e1a);
+      color: #140c02;
+      width: 100%;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--line-soft);
+    }
+    .btn.sm {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(245, 197, 66, 0.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Shell */
+    #vip-shell {
+      display: none;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    #vip-shell.active {
+      display: flex;
+    }
+    .vip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(env(safe-area-inset-top, 0px) + 7px) 10px 7px;
+      background: linear-gradient(90deg, #1b0b0e, #121318);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .vip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .vip-crown {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--line);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .vip-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vip-transfer-btn {
+      border: 1px solid var(--line-soft);
+      background: rgba(255, 255, 255, 0.05);
+      color: #c7bda8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .vip-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(245, 197, 66, 0.12);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.75rem;
+      color: #ffe9a3;
+      flex-shrink: 0;
+    }
+    .vip-banner.show { display: flex; }
+    .vip-banner button {
+      border: 0;
+      background: transparent;
+      color: #ffe9a3;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+    }
+    .vip-workspace {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+    .app-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0a0a0c;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16, 17, 22, 0.96);
+      color: var(--ok);
+      border: 1px solid rgba(77, 255, 184, 0.4);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Transfer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+    .modal-card textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #070709;
+      color: #f2ead8;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      margin: 8px 0;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .modal-msg {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div id="gate-root" class="gate-screen">
+    <div class="gate-card" id="gate-card">
+      <div class="spinner"></div>
+      <div class="gate-badge">PRIVATE VIP TERMINAL</div>
+      <h1>認証を確認しています…</h1>
+      <p>専用端末キーを照合しています。このままお待ちください。</p>
+    </div>
+  </div>
+
+  <div id="vip-shell">
+    <header class="vip-header">
+      <div class="vip-left">
+        <span class="vip-crown">👑 VIP</span>
+        <span class="vip-title">🌺 CROWN COUNTER</span>
+      </div>
+      <button type="button" class="vip-transfer-btn" id="btn-open-transfer">📦 引継</button>
+    </header>
+    <div class="vip-banner" id="ios-pwa-banner">
+      <span>💡 「共有 → ホーム画面に追加」でワンタップ起動＆データ保護が安定します</span>
+      <button type="button" id="btn-dismiss-pwa" aria-label="閉じる">✕</button>
+    </div>
+    <main class="vip-workspace" id="vip-workspace"></main>
+  </div>
+
+  <div class="toast" id="vip-toast"></div>
+
+  <div class="modal-backdrop" id="transfer-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📦 データ引き継ぎ（バックアップ／移行）</h2>
+        <button type="button" class="btn secondary sm" id="btn-close-transfer">✕ 閉じる</button>
+      </div>
+      <p style="font-size:0.8rem;color:#9a917e;margin:0 0 10px;line-height:1.6;">
+        CROWN COUNTER のカウント履歴・機種設定・収支データをJSON形式で書き出し／読み込みできます。別ブラウザや旧画面からの手動移行にも使えます。
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn sm" id="btn-export-vip">📤 引き継ぎコード出力＆コピー</button>
+        <button type="button" class="btn secondary sm" id="btn-remigrate-legacy">🔄 旧画面データ再検出</button>
+      </div>
+      <textarea id="transfer-textarea" placeholder="ここに引き継ぎJSONコードが出力されます。別端末や旧画面から移行する場合は、出力したコードをここに貼り付けて「📥 読み込んで反映」を押してください。"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn sm" id="btn-import-vip">📥 読み込んで反映</button>
+      </div>
+      <div class="modal-msg" id="transfer-msg"></div>
+    </div>
+  </div>
+
+  <script src="transfer-lib.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DEFAULT_GATE_URL = "https://kairi-vip-gate.vercel.app/api/vip-crown";
+      var ENTRY_URL = "https://mopfyui99201-ui.github.io/saishin-info-portal/vip-crown/";
+      var isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      var GATE_URL = (isLocalHost && window.__KAIRI_VIP_CROWN_GATE_URL) ? window.__KAIRI_VIP_CROWN_GATE_URL : DEFAULT_GATE_URL;
+
+      var DEVICE_KEY_NAME = "kairi_vip_crown_device_key_v1";
+      var COOKIE_NAME = "kairi_vip_crown_dk";
+      var IDB_NAME = "kairi_vip_crown_vault";
+      var PWA_DISMISS_KEY = "kairi_vip_crown_pwa_banner_dismissed";
+      var IN_APP_RE = /\bLine\/|Instagram|FBAN|FBAV|FB_IAB|Twitter|TikTok|BytedanceWebview|Musical_ly|MicroMessenger|YJApp|; wv\b/i;
+
+      var gateRoot = document.getElementById("gate-root");
+      var gateCard = document.getElementById("gate-card");
+      var vipShell = document.getElementById("vip-shell");
+      var workspace = document.getElementById("vip-workspace");
+      var toastEl = document.getElementById("vip-toast");
+
+      function showToast(text, durationMs) {
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, durationMs || 5200);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function normalizePin(val) {
+        return String(val || "")
+          .replace(/[０-９]/g, function (ch) {
+            return String.fromCharCode(ch.charCodeAt(0) - 0xfee0);
+          })
+          .replace(/\D/g, "")
+          .slice(0, 6);
+      }
+
+      function renderInAppBrowserGuide() {
+        var copyUrl = location.origin === "https://mopfyui99201-ui.github.io"
+          ? ENTRY_URL
+          : (location.origin + location.pathname);
+        gateCard.innerHTML =
+          '<div class="gate-badge">外部ブラウザで開いてください</div>' +
+          "<h1>LINE等のアプリ内ブラウザでは開けません</h1>" +
+          "<p><strong>データが引き継がれないため、右下のメニューから『Safari（またはChrome）で開く』を選択してください。</strong></p>" +
+          '<div class="guide-box">' +
+          "<div><strong>iPhone（LINE）の場合：</strong><br>画面右下の「…」または共有アイコン →「<strong>Safariで開く</strong>」を選択</div>" +
+          '<div style="margin-top:8px;"><strong>Android（LINE）の場合：</strong><br>画面右上のメニュー「⋮」→「<strong>他のアプリで開く</strong>」→「Chrome」を選択</div>' +
+          "</div>" +
+          '<p style="font-size:0.78rem;color:#9a917e;">※ Safari / Chrome で開くまでは招待コードは消費されませんのでご安心ください。</p>' +
+          '<button type="button" class="btn secondary" id="btn-copy-invite">📋 このページURLをコピー</button>' +
+          '<p id="copy-status" style="margin-top:8px;font-size:0.8rem;color:#4dffb8;min-height:1.2em;"></p>';
+
+        document.getElementById("btn-copy-invite").onclick = function () {
+          var st = document.getElementById("copy-status");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(copyUrl).then(function () {
+              st.textContent = "✅ コピーしました。Safari または Chrome のアドレスバーに貼り付けて開いてください。";
+            }).catch(function () {
+              st.textContent = "コピーできない場合は右下のメニューから「Safari / Chrome で開く」を選んでください。";
+            });
+          } else {
+            st.textContent = "右下のメニューから「Safari / Chrome で開く」を選んでください。";
+          }
+        };
+      }
+
+      function renderInvalidScreen(customMsg) {
+        gateCard.innerHTML =
+          '<div class="gate-badge" style="color:#f87171;border-color:rgba(248,113,113,0.4);background:rgba(248,113,113,0.12);">ACCESS DENIED</div>' +
+          "<h1>この招待リンクは無効です</h1>" +
+          "<p>" + escapeHtml(customMsg || "この専用ページは1端末限定でロックされています。すでに別の端末で有効化されているか、招待コードが無効です。") + "</p>" +
+          '<div class="guide-box">すでに登録済みのスマホをお使いの場合は、初回に登録したブラウザ（Safari / Chrome、またはホーム画面のアイコン）から直接開いてください。</div>';
+      }
+
+      function renderNetworkError(retryFn) {
+        gateCard.innerHTML =
+          '<div class="gate-badge">CONNECTION ERROR</div>' +
+          "<h1>認証サーバーに接続できませんでした</h1>" +
+          "<p>通信状態をご確認のうえ、もう一度お試しください。</p>" +
+          '<button type="button" class="btn" id="btn-retry-auth">🔄 再試行</button>';
+        document.getElementById("btn-retry-auth").onclick = retryFn;
+      }
+
+      function renderPinEntryScreen(storedKey) {
+        gateCard.innerHTML =
+          '<div class="gate-badge">CROWN COUNTER VIP</div>' +
+          "<h1>6桁の招待コードを入力</h1>" +
+          "<p>初回のみ、お知らせした6桁の数字を入力してください。登録完了後、次回からは入力なしでそのままご利用いただけます（旧無料版のデータも自動で引き継ぎます）。</p>" +
+          '<form id="pin-form" novalidate>' +
+          '<input id="pin-input" class="pin-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="6桁の招待コード">' +
+          '<div class="pin-error" id="pin-error"></div>' +
+          '<button type="submit" class="btn" id="pin-submit-btn">登録して利用開始</button>' +
+          "</form>" +
+          '<div class="guide-box" style="margin-top:14px;margin-bottom:0;font-size:0.78rem;">※ 最初に登録した1台目のスマホだけに永久ロックされ、入力した6桁コードはその瞬間に使用済みになります。</div>';
+
+        var form = document.getElementById("pin-form");
+        var input = document.getElementById("pin-input");
+        var errEl = document.getElementById("pin-error");
+        var submitBtn = document.getElementById("pin-submit-btn");
+
+        input.addEventListener("input", function () {
+          var norm = normalizePin(input.value);
+          if (input.value !== norm) input.value = norm;
+          if (errEl.textContent) errEl.textContent = "";
+        });
+
+        setTimeout(function () {
+          try { input.focus(); } catch (e) { /* noop */ }
+        }, 120);
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var pin = normalizePin(input.value);
+          input.value = pin;
+          if (!/^\d{6}$/.test(pin)) {
+            errEl.textContent = "6桁の数字を入力してください。";
+            input.focus();
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "登録中…";
+          errEl.textContent = "";
+
+          try {
+            var res = await fetch(GATE_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "auth",
+                invite: pin,
+                deviceKey: storedKey || ""
+              })
+            });
+
+            var data = null;
+            try { data = await res.json(); } catch (err) { data = null; }
+
+            if (res.ok && data && data.ok) {
+              await completeUnlock(data, true);
+              return;
+            }
+
+            if (data && data.reason === "invite_used") {
+              renderInvalidScreen(data.message);
+              return;
+            }
+
+            var msg = (data && data.message) || "招待コードが正しくありません。6桁の数字をご確認ください。";
+            if (data && typeof data.remainingAttempts === "number" && data.remainingAttempts > 0) {
+              msg += "（残り試行回数: " + data.remainingAttempts + "回）";
+            }
+            errEl.textContent = msg;
+            submitBtn.disabled = false;
+            submitBtn.textContent = "登録して利用開始";
+          } catch (netErr) {
+            errEl.textContent = "通信エラーが発生しました。電波状況をご確認のうえ再度お試しください。";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "登録して利用開始";
+          }
+        });
+      }
+
+      /* ---- 3-layer DeviceKeyStore (localStorage + IndexedDB + Cookie) ---- */
+      function readCookie(name) {
+        try {
+          var m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
+          return m ? decodeURIComponent(m[1]) : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function writeCookie(name, val) {
+        try {
+          var secure = location.protocol === "https:" ? "; Secure" : "";
+          document.cookie = name + "=" + encodeURIComponent(val) + "; Path=/; Max-Age=31536000; SameSite=Lax" + secure;
+        } catch (e) { /* noop */ }
+      }
+
+      function openIdb() {
+        return new Promise(function (resolve) {
+          if (!window.indexedDB) return resolve(null);
+          try {
+            var req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains("kv")) {
+                db.createObjectStore("kv");
+              }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbGet(key) {
+        return openIdb().then(function (db) {
+          if (!db) return "";
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction("kv", "readonly");
+              var r = tx.objectStore("kv").get(key);
+              r.onsuccess = function () { resolve(r.result || ""); };
+              r.onerror = function () { resolve(""); };
+            } catch (e) {
+              resolve("");
+            }
+          });
+        });
+      }
+
+      function idbSet(key, val) {
+        return openIdb().then(function (db) {
+          if (!db) return;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction("kv", "readwrite");
+              tx.objectStore("kv").put(val, key);
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { resolve(); };
+            } catch (e) {
+              resolve();
+            }
+          });
+        });
+      }
+
+      var DeviceKeyStore = {
+        read: async function () {
+          var lsVal = "";
+          try { lsVal = localStorage.getItem(DEVICE_KEY_NAME) || ""; } catch (e) { /* noop */ }
+          var ckVal = readCookie(COOKIE_NAME) || "";
+          var idbVal = await idbGet(DEVICE_KEY_NAME);
+          var found = lsVal || idbVal || ckVal || "";
+          if (found) {
+            await DeviceKeyStore.write(found);
+          }
+          return found;
+        },
+        write: async function (key) {
+          if (!key) return;
+          try { localStorage.setItem(DEVICE_KEY_NAME, key); } catch (e) { /* noop */ }
+          writeCookie(COOKIE_NAME, key);
+          await idbSet(DEVICE_KEY_NAME, key);
+        }
+      };
+
+      /* ---- Mount VIP Shell & CROWN Iframe ONLY after authorization ---- */
+      var frameCrown = null;
+
+      function reloadAppFrame() {
+        if (frameCrown) {
+          frameCrown.src = "app/index.html?r=" + Date.now();
+        }
+      }
+
+      function mountVipShell() {
+        gateRoot.style.display = "none";
+        vipShell.classList.add("active");
+
+        frameCrown = document.createElement("iframe");
+        frameCrown.className = "app-frame";
+        frameCrown.title = "CROWN COUNTER VIP";
+        frameCrown.src = "app/index.html";
+        workspace.appendChild(frameCrown);
+
+        var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        var isStandalone = !!window.navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        var dismissed = false;
+        try { dismissed = localStorage.getItem(PWA_DISMISS_KEY) === "1"; } catch (e) { /* noop */ }
+        var pwaBanner = document.getElementById("ios-pwa-banner");
+        if (isIos && !isStandalone && !dismissed) {
+          pwaBanner.classList.add("show");
+        }
+        document.getElementById("btn-dismiss-pwa").onclick = function () {
+          pwaBanner.classList.remove("show");
+          try { localStorage.setItem(PWA_DISMISS_KEY, "1"); } catch (e) { /* noop */ }
+        };
+
+        setupTransferModal();
+      }
+
+      function setupTransferModal() {
+        var modal = document.getElementById("transfer-modal");
+        var ta = document.getElementById("transfer-textarea");
+        var msg = document.getElementById("transfer-msg");
+
+        document.getElementById("btn-open-transfer").onclick = function () {
+          msg.textContent = "";
+          modal.classList.add("open");
+        };
+        document.getElementById("btn-close-transfer").onclick = function () {
+          modal.classList.remove("open");
+        };
+        modal.onclick = function (e) {
+          if (e.target === modal) modal.classList.remove("open");
+        };
+
+        document.getElementById("btn-export-vip").onclick = function () {
+          var res = window.KAIRI_VIP_CROWN_TRANSFER.exportTransferPayload("vip");
+          var json = JSON.stringify(res.payload);
+          ta.value = json;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(json).then(function () {
+              msg.style.color = "#4dffb8";
+              msg.textContent = "✅ 出力＆コピーしました（CROWN COUNTER: " + res.count + "件）";
+            }).catch(function () {
+              msg.style.color = "#ffe9a3";
+              msg.textContent = "出力しました。上の欄を全選択してコピーしてください。";
+            });
+          } else {
+            msg.style.color = "#ffe9a3";
+            msg.textContent = "出力しました。上の欄を全選択してコピーしてください。";
+          }
+        };
+
+        document.getElementById("btn-remigrate-legacy").onclick = function () {
+          var m = window.KAIRI_VIP_CROWN_TRANSFER.runAutoMigration({ overwrite: false });
+          if (m.total > 0) {
+            msg.style.color = "#4dffb8";
+            msg.textContent = "✅ 旧画面から " + m.count + "件を取り込みました。画面を再読み込みします…";
+            reloadAppFrame();
+          } else {
+            msg.style.color = "#9a917e";
+            msg.textContent = "未移行の旧画面データは見つかりませんでした（すでに引き継ぎ済み、または別ブラウザです）。";
+          }
+        };
+
+        document.getElementById("btn-import-vip").onclick = function () {
+          var raw = (ta.value || "").trim();
+          if (!raw) {
+            msg.style.color = "#f87171";
+            msg.textContent = "引き継ぎJSONコードを貼り付けてください。";
+            return;
+          }
+          var res = window.KAIRI_VIP_CROWN_TRANSFER.importTransferJson(raw, "vip");
+          if (!res.ok) {
+            msg.style.color = "#f87171";
+            msg.textContent = "❌ " + res.error;
+            return;
+          }
+          msg.style.color = "#4dffb8";
+          msg.textContent = "✅ 読み込み完了（" + res.count + "件）。アプリへ反映しています…";
+          reloadAppFrame();
+          showToast("✅ 引き継ぎデータを反映しました（" + res.count + "件）");
+        };
+      }
+
+      async function completeUnlock(data, isFirstClaim) {
+        if (data.deviceKey) {
+          await DeviceKeyStore.write(data.deviceKey);
+        }
+
+        if (location.search && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", location.pathname + location.hash);
+        }
+
+        window.__KAIRI_VIP_CROWN_AUTHORIZED = true;
+        try { sessionStorage.setItem("kairi_vip_crown_unlocked_v1", "1"); } catch (e) { /* noop */ }
+
+        var migrated = window.KAIRI_VIP_CROWN_TRANSFER.runAutoMigration({ overwrite: false });
+        mountVipShell();
+
+        if (migrated.total > 0) {
+          showToast("✅ 既存データを自動引き継ぎしました（CROWN COUNTER: " + migrated.count + "件）", 7000);
+        } else if (isFirstClaim) {
+          showToast("✅ この端末をVIP専用端末として登録しました", 5000);
+        }
+      }
+
+      async function bootGate() {
+        // 1. LINE / SNS In-App Browser Guard FIRST (ZERO API calls!)
+        if (IN_APP_RE.test(navigator.userAgent || "")) {
+          renderInAppBrowserGuide();
+          return;
+        }
+
+        if (location.search && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", location.pathname + location.hash);
+        }
+
+        var storedKey = await DeviceKeyStore.read();
+
+        try {
+          var res = await fetch(GATE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "auth",
+              deviceKey: storedKey || ""
+            })
+          });
+
+          var data = null;
+          try { data = await res.json(); } catch (e) { data = null; }
+
+          if (res.ok && data && data.ok) {
+            await completeUnlock(data, false);
+            return;
+          }
+
+          if (res.ok && data && data.reason === "needs_pin") {
+            renderPinEntryScreen(storedKey);
+            return;
+          }
+
+          renderInvalidScreen(data && data.message);
+        } catch (err) {
+          renderNetworkError(bootGate);
+        }
+      }
+
+      bootGate();
+    })();
+  </script>
+</body>
+</html>

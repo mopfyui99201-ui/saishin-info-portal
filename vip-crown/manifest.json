@@ -1,0 +1,15 @@
+{
+  "name": "VIP TERMINAL — CROWN COUNTER",
+  "short_name": "CROWN VIP",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#17181d",
+  "icons": [
+    {
+      "src": "../assets/series/crown.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

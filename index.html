@@ -380,6 +380,78 @@
   }
   .footer-app-tag { font-size: .64rem; color: #f0d68a; white-space: nowrap; }
 
+  /* ---- 新作ドット絵ボートレースRPG『水上のSLIT〜賞金王への航跡〜』特設カード ---- */
+  #suijo-no-slit { max-width: 960px; margin: 0 auto; }
+  .cp-card.slit-card {
+    background:
+      radial-gradient(115% 120% at 90% 8%, rgba(18,162,218,.22), transparent 52%),
+      radial-gradient(95% 110% at 8% 92%, rgba(212,175,55,.20), transparent 55%),
+      linear-gradient(155deg, rgba(6,16,34,.98), rgba(4,9,20,.98));
+    border: 1.5px solid rgba(212,175,55,.68);
+    box-shadow: 0 22px 58px rgba(0,0,0,.62), 0 0 38px rgba(18,162,218,.14), inset 0 1px 0 rgba(240,214,138,.28);
+  }
+  .slit-badge-pill {
+    background: linear-gradient(90deg, #0b3c5d, #156594 55%, #b88c24);
+    color: #fff6dc;
+    border: 1px solid rgba(240,214,138,.72);
+    letter-spacing: .09em;
+  }
+  .cp-icon.slit-icon {
+    border-radius: 22px;
+    border: 2px solid rgba(240,214,138,.72);
+    box-shadow: 0 10px 28px rgba(0,0,0,.55), 0 0 24px rgba(212,175,55,.24);
+  }
+  .slit-overview {
+    margin: 0 0 12px;
+    font-size: .82rem;
+    line-height: 1.75;
+    color: #d8e2ee;
+  }
+  .slit-feat li { font-size: .79rem; line-height: 1.68; }
+  .slit-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 14px 0 14px;
+  }
+  .slit-shot {
+    margin: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(2,8,18,.88);
+    border: 1px solid rgba(212,175,55,.38);
+    transition: transform .22s, border-color .22s, box-shadow .22s;
+  }
+  .slit-shot:hover {
+    transform: translateY(-2px);
+    border-color: #f0d68a;
+    box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 16px rgba(18,162,218,.22);
+  }
+  .slit-shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .slit-shot figcaption {
+    padding: 5px 8px;
+    font-size: .64rem;
+    font-weight: 700;
+    color: #f0d68a;
+    text-align: center;
+    letter-spacing: .03em;
+    background: linear-gradient(180deg, rgba(6,16,34,.92), rgba(3,8,18,.98));
+  }
+  .slit-cs-badge { padding: 10px 14px; border-color: rgba(18,162,218,.6); }
+  .release-bar-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .release-bar-cta.slit-new {
+    background: linear-gradient(180deg, #1b4f7a, #0c2c4a);
+    color: #f7ecc7 !important;
+    border: 1px solid rgba(240,214,138,.78);
+    box-shadow: 0 6px 18px rgba(18,162,218,.26);
+  }
+  .release-bar-cta.slit-new:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
   /* ---- 新作ドット絵ゲーム『LUXE AVENUE - Tokyo』特設カード ---- */
   #luxe-avenue { max-width: 960px; margin: 0 auto; }
   .cp-card.luxe-card {
@@ -994,8 +1066,11 @@
       <p class="catch">データと戦略が交差する、次世代デジタル・インテリジェンス拠点</p>
       <p class="sub">あらゆるジャンルの最新データ分析ツール・AI予想・お得情報・人気サービスを一元集約する総合情報ポータル</p>
       <div class="release-bar" id="release-announcement">
-        <a class="release-bar-cta" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="hero-app-comedian">🎉『舞台裏のフルレバ芸人』App Store正式リリース！今すぐダウンロード ↗</a>
-        <p class="release-bar-sub">第1弾『舞台裏のフルレバ芸人』配信開始！他5タイトル（LUXE AVENUE / KAIROS FX / EQUUS AI / STRIKER TERMINAL / CROWN COUNTER）も順次公開予定・期間限定Web版無料体験中</p>
+        <div class="release-bar-actions">
+          <a class="release-bar-cta" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="hero-app-comedian">🎉『舞台裏のフルレバ芸人』App Store正式リリース ↗</a>
+          <a class="release-bar-cta slit-new" href="#suijo-no-slit" data-track="hero-app-slit">🚤 新作『水上のSLIT〜賞金王への航跡〜』近日公開予定！</a>
+        </div>
+        <p class="release-bar-sub">第1弾『舞台裏のフルレバ芸人』配信開始！新作『水上のSLIT〜賞金王への航跡〜』近日公開予定＆他5タイトル（LUXE AVENUE / KAIROS FX / EQUUS AI / STRIKER TERMINAL / CROWN COUNTER）も順次公開・Web版無料体験中</p>
       </div>
       <div class="rule"></div>
     </header>
@@ -1007,6 +1082,15 @@
         <p>自社開発の無料シミュレーションゲーム。データ分析で頂点を目指す人生逆転ストーリー。</p>
       </div>
       <div id="comedian-promo"><div class="cp-card"><div class="cp-shine"></div><div class="cp-badge">🎉 第1弾 App Store 正式リリース（無料公開中）</div><img class="cp-icon" src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">舞台裏のフルレバ芸人</h3><p class="cp-catch">感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！</p><ul class="cp-feat"><li>全11話の熱い漫才ストーリー</li><li>放置収益対応（アプリを閉じている間も笑いが貯まる）</li><li>チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載</li></ul><div class="cp-meta"><span>iOS / iPadOS</span><span>無料</span><span>App Store 公開中</span><span>全11話</span></div><div class="cp-actions"><a class="cp-dl" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="app-comedian">App Storeで入手 ↗</a><a class="cp-web-btn" href="#web-trial-section" data-track="app-comedian-web">他5アプリの期間限定Web版を無料体験 →</a></div><p class="cp-release-note">🎉 Ver 1.0 配信準備完了・無料ダウンロード公開中（他5タイトルも順次リリース予定）</p></div></div></div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="orn">🚤 🚤 🚤</div>
+        <h2>新作タイトル — 水上のSLIT〜賞金王への航跡〜（近日公開予定）</h2>
+        <p>コンマ01秒のスリットに人生を賭けろ！整備・自己学習AI予想・リアル物理レースが融合した超本格ボートレース育成RPG。</p>
+      </div>
+      <div id="suijo-no-slit"><div class="cp-card slit-card"><div class="cp-shine"></div><div class="cp-badge slit-badge-pill">🚤 COMING SOON // App Store 近日公開予定</div><img class="cp-icon slit-icon" src="assets/series/suijo-no-slit.png" alt="水上のSLIT〜賞金王への航跡〜 公式アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">水上のSLIT〜賞金王への航跡〜</h3><p class="cp-catch">コンマ01秒のスリットに人生を賭けろ！整備・予想・リアル物理レースが融合した、超本格ボートレース育成RPG。</p><p class="slit-overview">実際のボートレース（競艇）のルール・物理演算・選手生活をドット絵の世界で徹底再現した本格シミュレーション＆育成RPG。新人レーサーとして頂点の「賞金王（SGグランプリ制覇）」を目指す【レーサーモード】と、自己学習するAI予想屋「辰っちゃん」と共に展開を読み解き舟券で一攫千金を狙う【レース予想モード】の2つの楽しみ方が融合。</p><ul class="cp-feat slit-feat"><li>本物のボートレースを完全再現したリアル物理＆整備システム（気温・水温・風速を読むプロペラ叩き、チルト角度 -0.5°〜+3.0°、部品交換、大時計0.01秒勝負とフライングF休み、イン逃げ・差し・まくり・まくり差し・引き波キャビテーション演算）</li><li>現実レベルの分析＆自己学習する「AI予想屋・辰っちゃん」（展示タイム4種・モーター2連率・平均ST・風向風速・進入予想を多変量解析し、レース結果から学習進化する3連単・期待値ロジック）</li><li>4つの広大なエリアとリアルな選手宿舎ライフ（「選手宿舎」「整備場」「競艇場ピット・水面」「一般スタンド・舟券場」探索、体力・睡眠不足度・入浴経過日数管理＆3日未入浴でハエが湧くリアル仕様）</li><li>半年ごとの級別審査＆グレード制覇ロード（B2→B1→A2→A1昇格、一般戦〜G3〜G2〜G1〜年末頂上決戦「SGグランプリ」制覇）</li></ul><div class="slit-gallery"><figure class="slit-shot"><img src="assets/series/suijo-slit-race.jpg" alt="0.01秒大時計＆リアル物理レース" loading="lazy"><figcaption>0.01秒大時計＆リアル物理レース</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-garage.jpg" alt="プロペラ叩き＆チルト整備場" loading="lazy"><figcaption>プロペラ叩き＆チルト整備場</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-tatsu.jpg" alt="自己学習型AI予想屋・辰っちゃん" loading="lazy"><figcaption>自己学習型AI予想屋・辰っちゃん</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-dorm.jpg" alt="4大エリア＆リアル選手宿舎ライフ" loading="lazy"><figcaption>4大エリア＆リアル選手宿舎ライフ</figcaption></figure></div><div class="cp-meta"><span>iOS / macOS（予定）</span><span>基本プレイ無料（予定）</span><span>Coming Soon</span><span>レーサー育成 × AI舟券予想</span></div><div class="cp-actions"><div class="cp-status slit-cs-badge"><span class="cp-dot"></span><b>COMING SOON // App Store 近日公開予定</b><span class="cp-note">App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします</span></div><a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-slit-x">公式X @toppoki_pick で公開速報を受け取る ↗</a></div></div></div>
     </section>
 
     <section class="block">
@@ -1311,9 +1395,10 @@
   </section>
 
   <nav class="footer-apps" aria-label="APEX INSIGHT アプリ一覧">
-    <p class="footer-apps-title">APEX INSIGHT シリーズ 全6タイトル一覧</p>
+    <p class="footer-apps-title">APEX INSIGHT シリーズ 全7タイトル一覧</p>
     <div class="footer-apps-grid">
       <a class="footer-app-link live" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="footer-app-comedian"><span>🎉 舞台裏のフルレバ芸人</span><span class="footer-app-tag">App Store公開中 ↗</span></a>
+      <a class="footer-app-link" href="#suijo-no-slit"><span>🚤 水上のSLIT〜賞金王への航跡〜</span><span class="footer-app-tag">近日公開予定</span></a>
       <a class="footer-app-link" href="#luxe-avenue"><span>LUXE AVENUE - Tokyo</span><span class="footer-app-tag">審査待ち・Web版稼働中</span></a>
       <a class="footer-app-link" href="#kairos-fx"><span>KAIROS FX</span><span class="footer-app-tag">審査中・Web版体験</span></a>
       <a class="footer-app-link" href="#equus-ai"><span>EQUUS AI</span><span class="footer-app-tag">審査中・Web版体験</span></a>
@@ -1370,6 +1455,7 @@
     "#striker-terminal": "striker-terminal",
     "#crown-counter": "crown-counter",
     "#comedian-promo": "comedian-promo",
+    "#suijo-no-slit": "suijo-no-slit",
     "#luxe-avenue": "luxe-avenue"
   };
 
@@ -1379,7 +1465,7 @@
     });
     var el = document.getElementById(anchorId);
     if (!el) return;
-    if ((anchorId === "comedian-promo" || anchorId === "luxe-avenue") && el.querySelector(".cp-card")) {
+    if ((anchorId === "comedian-promo" || anchorId === "luxe-avenue" || anchorId === "suijo-no-slit") && el.querySelector(".cp-card")) {
       el.querySelector(".cp-card").classList.add("is-highlighted");
     } else {
       el.classList.add("is-highlighted");

@@ -79,6 +79,7 @@ setTimeout(() => {
     webTrial: els["web-trial-mount"] ? els["web-trial-mount"].innerHTML : "",
     showcase: els["apex-showcase"] ? els["apex-showcase"].innerHTML : "",
     comedian: els["comedian-promo"] ? els["comedian-promo"].innerHTML : "",
+    suijoSlit: els["suijo-no-slit"] ? els["suijo-no-slit"].innerHTML : "",
     luxe: els["luxe-avenue"] ? els["luxe-avenue"].innerHTML : "",
     reviewApp: els["review-app"] ? els["review-app"].innerHTML : "",
     adSlot: adSlots[0] ? adSlots[0].innerHTML : ""
@@ -95,6 +96,6 @@ setTimeout(() => {
   }
   fs.writeFileSync(path.join(DIR, "prerender-out.json"), JSON.stringify(out));
   console.log("webTrial:", out.webTrial.length, "showcase:", out.showcase.length, "comedian:", out.comedian.length,
-    "adCatalog:", out.adCatalog.length, "adSlot:", out.adSlot.length,
+    "suijoSlit:", out.suijoSlit.length, "adCatalog:", out.adCatalog.length, "adSlot:", out.adSlot.length,
     "reviewApp:", out.reviewApp.length);
 }, 300);

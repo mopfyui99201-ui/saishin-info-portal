@@ -1,5 +1,5 @@
 /* =========================================================================
- * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全6アプリ）
+ * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全7アプリ）
  * =========================================================================
  *  ★★★ 審査通過後にやることは、たった1つ ★★★
  *  ─────────────────────────────────────────────
@@ -17,7 +17,7 @@
  *    そちらが優先して使用されます（AETHER COMMAND の一括反映が自動で入稿）。
  * ========================================================================= */
 
-/* ★ここ1箇所を書き換えるだけで全6アプリの App Store リンクが一括反映されます★ */
+/* ★ここ1箇所を書き換えるだけで全7アプリの App Store リンクが一括反映されます★ */
 window.KAIRI_APPS_META = {
   /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.comedianprobability / Apple ID: 6846773171） */
   comedian: { appleId: "6846773171", url: "https://apps.apple.com/jp/app/id6846773171", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
@@ -30,7 +30,9 @@ window.KAIRI_APPS_META = {
   /* 5. 『STRIKER TERMINAL』（toto・サッカー分析） */
   striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" },
   /* 6. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
-  crown:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" }
+  crown:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" },
+  /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Coming Soon） */
+  slit:     { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#suijo-no-slit" }
 };
 
 /* =========================================================================
@@ -125,6 +127,32 @@ window.KAIRI_LUXE_PROMO = {
   appleId: "6848663995",
   statusLabel: "Mac App Store（近日公開 / 審査中）",
   statusNote: "macOS 1.0 審査待ち（公開準備中）｜Apple ID: 6848663995"
+};
+
+/* =========================================================================
+ * 新作アプリ『水上のSLIT〜賞金王への航跡〜』特設プロモーション設定
+ * ========================================================================= */
+window.KAIRI_SLIT_PROMO = {
+  name: "水上のSLIT〜賞金王への航跡〜",
+  label: "COMING SOON // App Store 近日公開予定",
+  icon: "assets/series/suijo-no-slit.png",
+  catch: "コンマ01秒のスリットに人生を賭けろ！整備・予想・リアル物理レースが融合した、超本格ボートレース育成RPG。",
+  overview: "実際のボートレース（競艇）のルール・物理演算・選手生活をドット絵の世界で徹底再現した本格シミュレーション＆育成RPG。新人レーサーとして頂点の「賞金王（SGグランプリ制覇）」を目指す【レーサーモード】と、自己学習するAI予想屋「辰っちゃん」と共に展開を読み解き舟券で一攫千金を狙う【レース予想モード】の2つの楽しみ方が融合。",
+  features: [
+    "本物のボートレースを完全再現したリアル物理＆整備システム（気温・水温・風速を読むプロペラ叩き、チルト角度 -0.5°〜+3.0°、部品交換、大時計0.01秒勝負とフライングF休み、イン逃げ・差し・まくり・まくり差し・引き波キャビテーション演算）",
+    "現実レベルの分析＆自己学習する「AI予想屋・辰っちゃん」（展示タイム4種・モーター2連率・平均ST・風向風速・進入予想を多変量解析し、レース結果から学習進化する3連単・期待値ロジック）",
+    "4つの広大なエリアとリアルな選手宿舎ライフ（「選手宿舎」「整備場」「競艇場ピット・水面」「一般スタンド・舟券場」探索、体力・睡眠不足度・入浴経過日数管理＆3日未入浴でハエが湧くリアル仕様）",
+    "半年ごとの級別審査＆グレード制覇ロード（B2→B1→A2→A1昇格、一般戦〜G3〜G2〜G1〜年末頂上決戦「SGグランプリ」制覇）"
+  ],
+  meta: ["iOS / macOS（予定）", "基本プレイ無料（予定）", "Coming Soon", "レーサー育成 × AI舟券予想"],
+  previews: [
+    { src: "assets/series/suijo-slit-race.jpg", cap: "0.01秒大時計＆リアル物理レース" },
+    { src: "assets/series/suijo-slit-garage.jpg", cap: "プロペラ叩き＆チルト整備場" },
+    { src: "assets/series/suijo-slit-tatsu.jpg", cap: "自己学習型AI予想屋・辰っちゃん" },
+    { src: "assets/series/suijo-slit-dorm.jpg", cap: "4大エリア＆リアル選手宿舎ライフ" }
+  ],
+  statusLabel: "COMING SOON // App Store 近日公開予定",
+  statusNote: "App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします"
 };
 
 /* ブランドロゴ（Hg kairi 星図エンブレム） */

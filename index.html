@@ -83,6 +83,9 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&display=swap">
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -764,59 +767,104 @@
   .adcat-none { color: #6f7887; font-size: .8rem; text-align: center; padding: 18px 0; }
   .mx-off { font-size: .7rem; color: #6f7887; }
 
-  /* ---- 期間限定・Web版4アプリ特別公開 カウントダウンバー（黒×シャンパンゴールド統合版） ---- */
-  #web-trial-section { scroll-margin-top: 82px; margin-bottom: 20px; }
+  /* ---- 期間限定・Web版4アプリ特別公開 カウントダウンバー（ラグジュアリー・クロノグラフ＆フリップ仕様） ---- */
+  #web-trial-section { scroll-margin-top: 82px; margin-bottom: 24px; }
   .wt-shell {
-    position: relative; overflow: hidden; border-radius: 18px; padding: 16px 20px 14px;
+    position: relative; overflow: hidden; border-radius: 18px; padding: 24px 26px 18px;
     background:
-      radial-gradient(120% 90% at 50% 0%, rgba(212,175,55,.16), transparent 62%),
-      linear-gradient(165deg, rgba(8,10,16,.97), rgba(4,6,11,.98));
-    border: 1px solid rgba(212,175,55,.55);
-    box-shadow: 0 18px 46px rgba(0,0,0,.65), 0 0 34px rgba(212,175,55,.14), inset 0 1px 0 rgba(255,244,210,.1);
+      radial-gradient(90% 80% at 50% 0%, rgba(212,175,55,.13), transparent 62%),
+      linear-gradient(180deg, #090a0f, #050609);
+    border: 1px solid rgba(212,175,55,.42);
+    box-shadow: 0 22px 54px rgba(0,0,0,.72), 0 0 38px rgba(212,175,55,.1), inset 0 1px 0 rgba(255,244,210,.09);
   }
   .wt-shell::before {
-    content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(240,214,138,.95), transparent);
+    content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(240,214,138,.92), transparent);
   }
   .wt-shell.is-closed {
     border-color: rgba(225,29,72,.5);
     background:
-      radial-gradient(120% 90% at 50% 0%, rgba(225,29,72,.12), transparent 62%),
-      linear-gradient(165deg, rgba(12,8,12,.97), rgba(4,6,11,.98));
+      radial-gradient(90% 80% at 50% 0%, rgba(225,29,72,.12), transparent 62%),
+      linear-gradient(180deg, #0c080c, #050609);
   }
   .wt-banner {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px 18px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 16px;
   }
-  .wt-status-col { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+  .wt-status-col { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
   .wt-pill {
     display: inline-flex; align-items: center; gap: 8px; width: fit-content;
-    padding: 4px 12px; border-radius: 999px; font-size: .64rem; font-weight: 800; letter-spacing: .14em;
-    color: #14100a; background: linear-gradient(135deg, #f6e7b8, #d4af37);
-    box-shadow: 0 0 16px rgba(212,175,55,.35);
+    padding: 4px 14px; border-radius: 999px; font-size: .62rem; font-weight: 600; letter-spacing: .16em;
+    color: #f3dfad; background: linear-gradient(180deg, rgba(212,175,55,.16), rgba(212,175,55,.05));
+    border: 1px solid rgba(212,175,55,.48);
+    box-shadow: inset 0 1px 0 rgba(255,248,225,.12), 0 0 18px rgba(212,175,55,.14);
   }
-  .wt-pill .wt-dot { width: 7px; height: 7px; border-radius: 50%; background: #14100a; animation: cp-pulse 1.6s infinite; }
-  .wt-shell.is-closed .wt-pill { background: linear-gradient(135deg, #fb7185, #be123c); color: #fff; box-shadow: 0 0 16px rgba(225,29,72,.35); }
-  .wt-shell.is-closed .wt-pill .wt-dot { background: #fff; animation: none; }
-  .wt-deadline { font-size: .78rem; color: #cbbd97; letter-spacing: .04em; }
-  .wt-deadline b { color: #f0d68a; }
+  .wt-pill .wt-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #e7cd82;
+    box-shadow: 0 0 8px rgba(231,205,130,.85); animation: cp-pulse 1.6s infinite;
+  }
+  .wt-shell.is-closed .wt-pill {
+    background: linear-gradient(135deg, rgba(225,29,72,.35), rgba(190,18,60,.25));
+    border-color: rgba(251,113,133,.55); color: #ffe4e6;
+    box-shadow: 0 0 16px rgba(225,29,72,.28);
+  }
+  .wt-shell.is-closed .wt-pill .wt-dot { background: #fda4af; box-shadow: none; animation: none; }
+  .wt-deadline { font-size: .78rem; color: rgba(203,189,151,.88); letter-spacing: .06em; }
+  .wt-deadline b { color: #f3dfad; font-weight: 600; }
+  .wt-timer-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  .wt-tlabel {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: "Cinzel", Georgia, serif; font-size: .64rem; letter-spacing: .24em;
+    color: rgba(231,205,130,.86); font-weight: 500; text-indent: .24em;
+  }
+  .wt-tlabel::before, .wt-tlabel::after {
+    content: ""; width: 28px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,.6));
+  }
+  .wt-tlabel::after { background: linear-gradient(90deg, rgba(212,175,55,.6), transparent); }
   .wt-timer {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    font-variant-numeric: tabular-nums;
+    display: flex; align-items: flex-start; justify-content: center; gap: 14px; flex-wrap: nowrap;
   }
-  .wt-tlabel { font-size: .74rem; color: #e7cd82; letter-spacing: .08em; font-weight: 700; margin-right: 4px; }
-  .wt-tcell {
-    display: inline-flex; align-items: baseline; gap: 3px;
-    padding: 6px 10px; border-radius: 10px; min-width: 58px; justify-content: center;
-    background: rgba(3,5,9,.9); border: 1px solid rgba(212,175,55,.48);
-    box-shadow: inset 0 1px 0 rgba(255,244,210,.08);
+  .wt-unit { display: flex; flex-direction: column; align-items: center; }
+  .wt-flip {
+    position: relative; width: 88px; height: 84px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    background: linear-gradient(180deg, #0e0f15 0%, #070709 49.4%, #030305 50.6%, #0a0b10 100%);
+    border: 1px solid rgba(212,175,55,.42);
+    box-shadow: inset 0 1px 0 rgba(255,246,218,.14), inset 0 -1px 0 rgba(212,175,55,.1), inset 0 0 22px rgba(212,175,55,.06), 0 12px 28px rgba(0,0,0,.72);
   }
-  .wt-tcell b { font-family: Georgia, serif; font-size: 1.18rem; color: #f6e7b8; text-shadow: 0 0 16px rgba(212,175,55,.45); }
-  .wt-tcell span { font-size: .64rem; color: #9aa3b2; }
-  .wt-closed-msg { font-size: .82rem; font-weight: 700; color: #fda4af; letter-spacing: .03em; }
+  .wt-flip::before {
+    content: ""; position: absolute; inset: 0 0 50% 0;
+    background: linear-gradient(180deg, rgba(255,248,225,.055), transparent);
+    pointer-events: none;
+  }
+  .wt-flip::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+    background: linear-gradient(90deg, transparent 3%, rgba(0,0,0,.92) 15%, rgba(212,175,55,.22) 50%, rgba(0,0,0,.92) 85%, transparent 97%);
+    box-shadow: 0 1px 0 rgba(255,244,210,.06); pointer-events: none;
+  }
+  .wt-flip b {
+    position: relative; z-index: 1; transform: translateY(-2px);
+    font-family: "Cormorant Garamond", "Didot", "Bodoni MT", "Times New Roman", Georgia, serif;
+    font-size: 2.85rem; font-weight: 300; line-height: 1; letter-spacing: .04em;
+    font-variant-numeric: tabular-nums lining-nums;
+    background: linear-gradient(180deg, #fffbf0 0%, #f3dfad 42%, #d4af37 76%, #9f7c2d 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(212,175,55,.22));
+  }
+  .wt-ulabel {
+    margin-top: 8px; font-family: "Cinzel", Georgia, serif;
+    font-size: .58rem; font-weight: 400; letter-spacing: .24em; text-indent: .24em;
+    color: rgba(231,205,130,.78);
+  }
+  .wt-sep {
+    width: 1px; height: 46px; margin-top: 19px; flex: 0 0 1px;
+    background: linear-gradient(180deg, transparent, rgba(212,175,55,.48) 50%, transparent);
+  }
+  .wt-closed-msg { font-size: .82rem; font-weight: 700; color: #fda4af; letter-spacing: .04em; padding: 6px 0; }
   .wt-bar-note {
-    margin: 10px 0 0; padding-top: 9px; border-top: 1px dashed rgba(212,175,55,.22);
-    font-size: .7rem; color: #9aa3b2; text-align: center; letter-spacing: .03em;
+    margin: 14px 0 0; padding-top: 10px; border-top: 1px solid rgba(212,175,55,.16);
+    font-size: .69rem; color: #8f98a8; text-align: center; letter-spacing: .04em;
   }
   .apex-web-btn {
     display: block; text-align: center; text-decoration: none; margin-bottom: 8px;
@@ -831,8 +879,14 @@
   }
 
   @media (max-width: 640px) {
-    .wt-shell { padding: 14px; }
-    .wt-tcell { min-width: 50px; padding: 5px 7px; }
+    .wt-shell { padding: 18px 12px 14px; }
+    .wt-tlabel { font-size: .56rem; letter-spacing: .16em; text-indent: .16em; gap: 8px; }
+    .wt-tlabel::before, .wt-tlabel::after { width: 16px; }
+    .wt-timer { gap: 8px; }
+    .wt-flip { width: 66px; height: 66px; border-radius: 7px; }
+    .wt-flip b { font-size: 2.15rem; }
+    .wt-ulabel { font-size: .5rem; letter-spacing: .18em; text-indent: .18em; margin-top: 6px; }
+    .wt-sep { height: 34px; margin-top: 16px; }
     .hero { padding: 30px 0 6px; }
     .apex-card { padding: 18px 14px 14px; }
     .genre-grid { grid-template-columns: 1fr; }
@@ -918,7 +972,7 @@
         <h2>公式プロダクト — iOSアプリ版 近日公開（6選）</h2>
         <p>Web版から進化し、App Store でまもなくリリース（現在 App Store 審査中）。各アプリカードは専門SNS直通アンカー（#kairos-fx / #equus-ai / #striker-terminal / #crown-counter）に対応しています。</p>
       </div>
-      <div id="web-trial-section"><div id="web-trial-mount"><div class="wt-shell"><div class="wt-banner"><div class="wt-status-col"><span class="wt-pill"><i class="wt-dot"></i>LIMITED TIME // 期間限定 Web版4アプリ特別公開中</span><span class="wt-deadline">公開終了予定：<b>2026年12月31日 23:59 JST</b>（期限後は公式 iOS アプリへ完全移行）</span></div><div class="wt-timer" id="wt-countdown"><span class="wt-tlabel">公開終了まで</span><span class="wt-tcell"><b id="wt-d">13</b><span>日</span></span><span class="wt-tcell"><b id="wt-h">08</b><span>時間</span></span><span class="wt-tcell"><b id="wt-m">57</b><span>分</span></span><span class="wt-tcell"><b id="wt-s">47</b><span>秒</span></span></div></div><p class="wt-bar-note">※ 下の各アプリカード内の「期間限定・Web版を今すぐ体験 ↗」ボタンから今すぐブラウザ体験できます（AETHER COMMAND 連動）。</p></div></div></div>
+      <div id="web-trial-section"><div id="web-trial-mount"><div class="wt-shell"><div class="wt-banner"><div class="wt-status-col"><span class="wt-pill"><i class="wt-dot"></i>LIMITED TIME // 期間限定 Web版4アプリ特別公開中</span><span class="wt-deadline">公開終了予定：<b>2026年12月31日 23:59 JST</b>（期限後は公式 iOS アプリへ完全移行）</span></div><div class="wt-timer-wrap"><div class="wt-tlabel">TIME REMAINING // 公開終了まで</div><div class="wt-timer" id="wt-countdown"><div class="wt-unit"><div class="wt-flip"><b id="wt-d">13</b></div><span class="wt-ulabel">DAYS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-h">08</b></div><span class="wt-ulabel">HOURS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-m">23</b></div><span class="wt-ulabel">MINS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-s">22</b></div><span class="wt-ulabel">SECS</span></div></div></div></div><p class="wt-bar-note">※ 下の各アプリカード内の「期間限定・Web版を今すぐ体験 ↗」ボタンから今すぐブラウザ体験できます（AETHER COMMAND 連動）。</p></div></div></div>
       <div class="apex-grid" id="apex-showcase"><div class="apex-card" id="kairos-fx" data-app-card="kairos"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><div class="preview-chip">APP PREVIEW // 30+通貨 × 9時間足</div><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="apex-web-btn" href="https://sbjct-arise-impression-trim.trycloudflare.com" target="_blank" rel="noopener" data-track="card-web-fx">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" data-track="app-kairos">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#kairos-fx">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/kairos_fx_lab" target="_blank" rel="noopener">X @kairos_fx_lab をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/kairos_fx_data/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/fx-risk-reward-calculation.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：DMM FXで取引環境を準備 ▸</a></div><div class="apex-card" id="equus-ai" data-app-card="equus"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><div class="preview-chip">APP PREVIEW // 5大ファクター × ケリー配分</div><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" target="_blank" rel="noopener" data-track="card-web-keiba">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" data-track="app-equus">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#equus-ai">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/equus_ai_keiba" target="_blank" rel="noopener">X @equus_ai_keiba をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/equus_ai_keiba/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/keiba-expected-value-kelly.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：資産運用・投資基礎を無料でチェック ▸</a></div><div class="apex-card" id="striker-terminal" data-app-card="striker"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><div class="preview-chip">APP PREVIEW // AI勝敗確率 × マルチ最適化</div><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" target="_blank" rel="noopener" data-track="card-web-toto">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" data-track="app-striker">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#striker-terminal">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/striker_toto_ai" target="_blank" rel="noopener">X @striker_toto_ai をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/striker_toto_ai/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/toto-multi-optimization.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦 ▸</a></div><div class="apex-card" id="crown-counter" data-app-card="crown"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><div class="preview-chip">APP PREVIEW // 30φ設定推測 × 収支記録</div><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" target="_blank" rel="noopener" data-track="card-web-hanahana">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" data-track="app-crown">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#crown-counter">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/crown_slot30" target="_blank" rel="noopener">X @crown_slot30 をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/crown_slot30/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/30phi-okisuro-setting-guide.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：楽天ミュージック60日間無料キャンペーン ▸</a></div></div>
       <div class="series-foot">※ 表示価格は予定です。審査完了後は上記ボタンが App Store 公式ダウンロードリンクへ自動切替されます。</div>
     </section>

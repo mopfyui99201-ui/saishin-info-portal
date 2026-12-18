@@ -140,12 +140,17 @@
       noteHtml = '※ Web版の期間限定公開は終了しました。各カードから公式 iOS アプリ版へお進みいただけます（AETHER COMMAND 連動）。';
     } else {
       timerHtml =
-        '<div class="wt-timer" id="wt-countdown">' +
-          '<span class="wt-tlabel">公開終了まで</span>' +
-          '<span class="wt-tcell"><b id="wt-d">' + rem.d + '</b><span>日</span></span>' +
-          '<span class="wt-tcell"><b id="wt-h">' + pad2(rem.h) + '</b><span>時間</span></span>' +
-          '<span class="wt-tcell"><b id="wt-m">' + pad2(rem.m) + '</b><span>分</span></span>' +
-          '<span class="wt-tcell"><b id="wt-s">' + pad2(rem.s) + '</b><span>秒</span></span>' +
+        '<div class="wt-timer-wrap">' +
+          '<div class="wt-tlabel">TIME REMAINING // 公開終了まで</div>' +
+          '<div class="wt-timer" id="wt-countdown">' +
+            '<div class="wt-unit"><div class="wt-flip"><b id="wt-d">' + pad2(rem.d) + '</b></div><span class="wt-ulabel">DAYS</span></div>' +
+            '<span class="wt-sep" aria-hidden="true"></span>' +
+            '<div class="wt-unit"><div class="wt-flip"><b id="wt-h">' + pad2(rem.h) + '</b></div><span class="wt-ulabel">HOURS</span></div>' +
+            '<span class="wt-sep" aria-hidden="true"></span>' +
+            '<div class="wt-unit"><div class="wt-flip"><b id="wt-m">' + pad2(rem.m) + '</b></div><span class="wt-ulabel">MINS</span></div>' +
+            '<span class="wt-sep" aria-hidden="true"></span>' +
+            '<div class="wt-unit"><div class="wt-flip"><b id="wt-s">' + pad2(rem.s) + '</b></div><span class="wt-ulabel">SECS</span></div>' +
+          '</div>' +
         '</div>';
       noteHtml = '※ 下の各アプリカード内の「期間限定・Web版を今すぐ体験 ↗」ボタンから今すぐブラウザ体験できます（AETHER COMMAND 連動）。';
     }
@@ -190,7 +195,7 @@
       renderWebTrial();
       return;
     }
-    elD.textContent = String(rem.d);
+    elD.textContent = pad2(rem.d);
     elH.textContent = pad2(rem.h);
     elM.textContent = pad2(rem.m);
     elS.textContent = pad2(rem.s);

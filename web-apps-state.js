@@ -5,7 +5,7 @@
 window.KAIRI_WEB_TRIAL = {
   "mode": "countdown",
   "closeTargetDate": "2026-12-31T23:59:00+09:00",
-  "updatedAt": "2026-12-18T06:14:14.622Z",
+  "updatedAt": "2026-12-18T07:58:21.201Z",
   "order": [
     "keiba",
     "toto",
@@ -57,7 +57,7 @@ window.KAIRI_WEB_TRIAL = {
       "webTitle": "FX MONITOR",
       "icon": "assets/series/kairos.png",
       "tagline": "30+通貨ペア分析・チャート監視・損益シミュレーターをブラウザで即体験",
-      "url": "https://sbjct-arise-impression-trim.trycloudflare.com",
+      "url": "https://heaven-declined-roses-applies.trycloudflare.com",
       "mode": "countdown",
       "closeTargetDate": "2026-12-31T23:59:00+09:00"
     }

@@ -87,6 +87,32 @@
       color: #cbd5e1;
     }
     .guide-box strong { color: var(--gold); }
+    .pin-input {
+      width: 100%;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #070b12;
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-align: center;
+      margin: 4px 0 12px;
+      outline: none;
+    }
+    .pin-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.2);
+    }
+    .pin-error {
+      color: var(--danger);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      min-height: 1.2em;
+      margin: 0 0 12px;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -94,13 +120,17 @@
       gap: 6px;
       border: 0;
       border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.9rem;
+      padding: 12px 16px;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
       background: linear-gradient(135deg, #e5c158, #c59b27);
       color: #0b0f17;
       width: 100%;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
     }
     .btn.secondary {
       background: rgba(255, 255, 255, 0.08);
@@ -372,6 +402,7 @@
       "use strict";
 
       var DEFAULT_GATE_URL = "https://kairi-vip-gate.vercel.app/api/vip-gate";
+      var ENTRY_URL = "https://mopfyui99201-ui.github.io/saishin-info-portal/vip-suite/";
       var isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
       var GATE_URL = (isLocalHost && window.__KAIRI_VIP_GATE_URL) ? window.__KAIRI_VIP_GATE_URL : DEFAULT_GATE_URL;
 
@@ -400,8 +431,19 @@
         });
       }
 
+      function normalizePin(val) {
+        return String(val || "")
+          .replace(/[０-９]/g, function (ch) {
+            return String.fromCharCode(ch.charCodeAt(0) - 0xfee0);
+          })
+          .replace(/\D/g, "")
+          .slice(0, 6);
+      }
+
       function renderInAppBrowserGuide() {
-        var currentUrl = location.href;
+        var copyUrl = location.origin === "https://mopfyui99201-ui.github.io"
+          ? ENTRY_URL
+          : (location.origin + location.pathname);
         gateCard.innerHTML =
           '<div class="gate-badge">外部ブラウザで開いてください</div>' +
           "<h1>LINE等のアプリ内ブラウザでは開けません</h1>" +
@@ -410,14 +452,14 @@
           "<div><strong>iPhone（LINE）の場合：</strong><br>画面右下の「…」または共有アイコン →「<strong>Safariで開く</strong>」を選択</div>" +
           '<div style="margin-top:8px;"><strong>Android（LINE）の場合：</strong><br>画面右上のメニュー「⋮」→「<strong>他のアプリで開く</strong>」→「Chrome」を選択</div>' +
           "</div>" +
-          '<p style="font-size:0.78rem;color:#94a3b8;">※ Safari / Chrome で開くまでは招待リンクは消費されませんのでご安心ください。</p>' +
-          '<button type="button" class="btn secondary" id="btn-copy-invite">📋 この招待URLをコピー</button>' +
+          '<p style="font-size:0.78rem;color:#94a3b8;">※ Safari / Chrome で開くまでは招待コードは消費されませんのでご安心ください。</p>' +
+          '<button type="button" class="btn secondary" id="btn-copy-invite">📋 このページURLをコピー</button>' +
           '<p id="copy-status" style="margin-top:8px;font-size:0.8rem;color:#34d399;min-height:1.2em;"></p>';
 
         document.getElementById("btn-copy-invite").onclick = function () {
           var st = document.getElementById("copy-status");
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(currentUrl).then(function () {
+            navigator.clipboard.writeText(copyUrl).then(function () {
               st.textContent = "✅ コピーしました。Safari または Chrome のアドレスバーに貼り付けて開いてください。";
             }).catch(function () {
               st.textContent = "コピーできない場合は右下のメニューから「Safari / Chrome で開く」を選んでください。";
@@ -432,7 +474,7 @@
         gateCard.innerHTML =
           '<div class="gate-badge" style="color:#f87171;border-color:rgba(248,113,113,0.4);background:rgba(248,113,113,0.12);">ACCESS DENIED</div>' +
           "<h1>この招待リンクは無効です</h1>" +
-          "<p>" + escapeHtml(customMsg || "この専用ページは1端末限定でロックされています。すでに別の端末で有効化されているか、招待リンクが無効です。") + "</p>" +
+          "<p>" + escapeHtml(customMsg || "この専用ページは1端末限定でロックされています。すでに別の端末で有効化されているか、招待コードが無効です。") + "</p>" +
           '<div class="guide-box">すでに登録済みのスマホをお使いの場合は、初回に登録したブラウザ（Safari / Chrome、またはホーム画面のアイコン）から直接開いてください。</div>';
       }
 
@@ -443,6 +485,86 @@
           "<p>通信状態をご確認のうえ、もう一度お試しください。</p>" +
           '<button type="button" class="btn" id="btn-retry-auth">🔄 再試行</button>';
         document.getElementById("btn-retry-auth").onclick = retryFn;
+      }
+
+      function renderPinEntryScreen(storedKey) {
+        gateCard.innerHTML =
+          '<div class="gate-badge">PRIVATE VIP TERMINAL</div>' +
+          "<h1>6桁の招待コードを入力</h1>" +
+          "<p>初回のみ、お知らせした6桁の数字を入力してください。登録完了後、次回からは入力なしでそのままご利用いただけます（旧無料版のデータも自動で引き継ぎます）。</p>" +
+          '<form id="pin-form" novalidate>' +
+          '<input id="pin-input" class="pin-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="6桁の招待コード">' +
+          '<div class="pin-error" id="pin-error"></div>' +
+          '<button type="submit" class="btn" id="pin-submit-btn">登録して利用開始</button>' +
+          "</form>" +
+          '<div class="guide-box" style="margin-top:14px;margin-bottom:0;font-size:0.78rem;">※ 最初に登録した1台目のスマホだけに永久ロックされ、入力した6桁コードはその瞬間に使用済みになります。</div>';
+
+        var form = document.getElementById("pin-form");
+        var input = document.getElementById("pin-input");
+        var errEl = document.getElementById("pin-error");
+        var submitBtn = document.getElementById("pin-submit-btn");
+
+        input.addEventListener("input", function () {
+          var norm = normalizePin(input.value);
+          if (input.value !== norm) input.value = norm;
+          if (errEl.textContent) errEl.textContent = "";
+        });
+
+        setTimeout(function () {
+          try { input.focus(); } catch (e) { /* noop */ }
+        }, 120);
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var pin = normalizePin(input.value);
+          input.value = pin;
+          if (!/^\d{6}$/.test(pin)) {
+            errEl.textContent = "6桁の数字を入力してください。";
+            input.focus();
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "登録中…";
+          errEl.textContent = "";
+
+          try {
+            var res = await fetch(GATE_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "auth",
+                invite: pin,
+                deviceKey: storedKey || ""
+              })
+            });
+
+            var data = null;
+            try { data = await res.json(); } catch (err) { data = null; }
+
+            if (res.ok && data && data.ok) {
+              await completeUnlock(data, true);
+              return;
+            }
+
+            if (data && data.reason === "invite_used") {
+              renderInvalidScreen(data.message);
+              return;
+            }
+
+            var msg = (data && data.message) || "招待コードが正しくありません。6桁の数字をご確認ください。";
+            if (data && typeof data.remainingAttempts === "number" && data.remainingAttempts > 0) {
+              msg += "（残り試行回数: " + data.remainingAttempts + "回）";
+            }
+            errEl.textContent = msg;
+            submitBtn.disabled = false;
+            submitBtn.textContent = "登録して利用開始";
+          } catch (netErr) {
+            errEl.textContent = "通信エラーが発生しました。電波状況をご確認のうえ再度お試しください。";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "登録して利用開始";
+          }
+        });
       }
 
       /* ---- 3-layer DeviceKeyStore (localStorage + IndexedDB + Cookie) ---- */
@@ -576,7 +698,6 @@
         try { savedTab = localStorage.getItem(ACTIVE_TAB_KEY) || "equus"; } catch (e) { /* noop */ }
         switchApp(savedTab);
 
-        // iOS Safari PWA hint banner
         var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
         var isStandalone = !!window.navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
         var dismissed = false;
@@ -659,6 +780,28 @@
         };
       }
 
+      async function completeUnlock(data, isFirstClaim) {
+        if (data.deviceKey) {
+          await DeviceKeyStore.write(data.deviceKey);
+        }
+
+        if (location.search && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", location.pathname + location.hash);
+        }
+
+        window.__KAIRI_VIP_AUTHORIZED = true;
+        try { sessionStorage.setItem("kairi_vip_unlocked_v1", "1"); } catch (e) { /* noop */ }
+
+        var migrated = window.KAIRI_VIP_TRANSFER.runAutoMigration({ overwrite: false });
+        mountVipShell();
+
+        if (migrated.total > 0) {
+          showToast("✅ 既存データを自動引き継ぎしました（EQUUS AI: " + migrated.equusCount + "件 / STRIKER TERMINAL: " + migrated.strikerCount + "件）", 7000);
+        } else if (isFirstClaim) {
+          showToast("✅ この端末をVIP専用端末として登録しました", 5000);
+        }
+      }
+
       async function bootGate() {
         // 1. LINE / SNS In-App Browser Guard FIRST (ZERO API calls!)
         if (IN_APP_RE.test(navigator.userAgent || "")) {
@@ -666,14 +809,12 @@
           return;
         }
 
-        var params = new URLSearchParams(location.search);
-        var invite = (params.get("invite") || "").trim();
-        var storedKey = await DeviceKeyStore.read();
-
-        if (!invite && !storedKey) {
-          renderInvalidScreen();
-          return;
+        // Keep entry URL clean if any query parameter was appended
+        if (location.search && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", location.pathname + location.hash);
         }
+
+        var storedKey = await DeviceKeyStore.read();
 
         try {
           var res = await fetch(GATE_URL, {
@@ -681,38 +822,24 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action: "auth",
-              invite: invite,
-              deviceKey: storedKey
+              deviceKey: storedKey || ""
             })
           });
 
           var data = null;
           try { data = await res.json(); } catch (e) { data = null; }
 
-          if (!res.ok || !data || !data.ok) {
-            renderInvalidScreen(data && data.message);
+          if (res.ok && data && data.ok) {
+            await completeUnlock(data, false);
             return;
           }
 
-          if (data.deviceKey) {
-            await DeviceKeyStore.write(data.deviceKey);
+          if (res.ok && data && data.reason === "needs_pin") {
+            renderPinEntryScreen(storedKey);
+            return;
           }
 
-          // Strip ?invite=... from address bar immediately
-          if (invite && window.history && window.history.replaceState) {
-            window.history.replaceState(null, "", location.pathname + location.hash);
-          }
-
-          window.__KAIRI_VIP_AUTHORIZED = true;
-          try { sessionStorage.setItem("kairi_vip_unlocked_v1", "1"); } catch (e) { /* noop */ }
-
-          // Auto-migrate legacy localStorage data into VIP namespaces
-          var migrated = window.KAIRI_VIP_TRANSFER.runAutoMigration({ overwrite: false });
-          mountVipShell();
-
-          if (migrated.total > 0) {
-            showToast("✅ 既存データを自動引き継ぎしました（EQUUS AI: " + migrated.equusCount + "件 / STRIKER TERMINAL: " + migrated.strikerCount + "件）", 7000);
-          }
+          renderInvalidScreen(data && data.message);
         } catch (err) {
           renderNetworkError(bootGate);
         }

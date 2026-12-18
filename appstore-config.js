@@ -19,8 +19,8 @@
 
 /* ★ここ1箇所を書き換えるだけで全6アプリの App Store リンクが一括反映されます★ */
 window.KAIRI_APPS_META = {
-  /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.fulllevercomedian2026） */
-  comedian: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
+  /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.comedianprobability / Apple ID: 6846773171） */
+  comedian: { appleId: "6846773171", url: "https://apps.apple.com/jp/app/id6846773171", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
   /* 2. 『LUXE AVENUE - Tokyo』（超高級セレブ街ドット絵ライフ・シミュレーション / Apple ID: 6848663995 / macOS 1.0 審査待ち） */
   luxe:     { appleId: "", url: "", pendingAppleId: "6848663995", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#luxe-avenue" },
   /* 3. 『KAIROS FX』（FX分析ツール） */
@@ -90,7 +90,7 @@ window.APP_STORE_URLS = (function () {
  * ========================================================================= */
 window.KAIRI_COMEDIAN_PROMO = {
   name: "舞台裏のフルレバ芸人",
-  label: "公式エンタメゲーム（無料プレイ）",
+  label: "🎉 第1弾 App Store 正式リリース（無料公開中）",
   icon: "assets/series/comedian-icon.png",
   catch: "感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！",
   features: [
@@ -98,9 +98,9 @@ window.KAIRI_COMEDIAN_PROMO = {
     "放置収益対応（アプリを閉じている間も笑いが貯まる）",
     "チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載"
   ],
-  meta: ["iOS / iPadOS", "無料", "全11話"],
-  statusLabel: "iOSアプリ版 近日公開（現在 App Store 審査中）",
-  statusNote: "Web版からさらに進化し、まもなく App Store でリリース予定｜iOS / iPadOS 無料",
+  meta: ["iOS / iPadOS", "無料", "App Store 公開中", "全11話"],
+  statusLabel: "App Store 正式配信中（Ver 1.0 公開中）",
+  statusNote: "iOS / iPadOS 向け無料配信中（Apple ID: 6846773171）｜他5タイトルも順次公開予定",
   previewStats: ["全11話・1話3分", "放置収益システム", "4大シミュレーター内蔵"]
 };
 

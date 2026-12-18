@@ -331,6 +331,54 @@
     box-shadow: 0 8px 22px rgba(212,175,55,.3); transition: filter .2s, transform .2s;
   }
   .cp-dl:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .cp-web-btn {
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+    background: linear-gradient(180deg, #1b2236, #0d1220); color: #f6ecc9 !important;
+    border: 1px solid rgba(212,175,55,.65); font-weight: 700; font-size: .82rem;
+    letter-spacing: .03em; border-radius: 11px; padding: 11px 18px;
+    transition: border-color .2s, transform .2s;
+  }
+  .cp-web-btn:hover { border-color: #f0d68a; transform: translateY(-1px); }
+  .cp-release-note { font-size: .72rem; color: #e7cd82; margin: 6px 0 0; letter-spacing: .03em; }
+  .release-bar {
+    max-width: 880px; margin: 18px auto 6px; padding: 14px 18px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(212,175,55,.20), rgba(14,18,32,.92));
+    border: 1px solid rgba(212,175,55,.65);
+    box-shadow: 0 10px 28px rgba(0,0,0,.45), 0 0 22px rgba(212,175,55,.16);
+    text-align: center;
+  }
+  .release-bar-cta {
+    display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+    text-decoration: none; background: linear-gradient(180deg, #f6e7b8, #d4af37);
+    color: #161207 !important; font-weight: 800; font-size: .88rem; letter-spacing: .04em;
+    border-radius: 999px; padding: 9px 20px; box-shadow: 0 6px 18px rgba(212,175,55,.32);
+    transition: filter .2s, transform .2s;
+  }
+  .release-bar-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .release-bar-sub { margin: 9px 0 0; font-size: .74rem; color: #e4decb; line-height: 1.65; }
+  .footer-apps {
+    max-width: 960px; margin: 34px auto 0; padding: 18px 20px; border-radius: 14px;
+    background: rgba(7,10,19,.86); border: 1px solid rgba(212,175,55,.28);
+  }
+  .footer-apps-title {
+    text-align: center; font-size: .78rem; font-weight: 700; color: #f0d68a;
+    letter-spacing: .08em; margin: 0 0 12px;
+  }
+  .footer-apps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;
+  }
+  .footer-app-link {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    text-decoration: none; padding: 8px 12px; border-radius: 9px;
+    background: rgba(255,255,255,.03); border: 1px solid rgba(212,175,55,.22);
+    color: #e7e2d4; font-size: .74rem; transition: border-color .2s;
+  }
+  .footer-app-link:hover { border-color: #d4af37; }
+  .footer-app-link.live {
+    background: linear-gradient(135deg, rgba(212,175,55,.16), rgba(16,20,34,.92));
+    border-color: rgba(212,175,55,.65); color: #f6ecc9; font-weight: 700;
+  }
+  .footer-app-tag { font-size: .64rem; color: #f0d68a; white-space: nowrap; }
 
   /* ---- 新作ドット絵ゲーム『LUXE AVENUE - Tokyo』特設カード ---- */
   #luxe-avenue { max-width: 960px; margin: 0 auto; }
@@ -945,6 +993,10 @@
       </div>
       <p class="catch">データと戦略が交差する、次世代デジタル・インテリジェンス拠点</p>
       <p class="sub">あらゆるジャンルの最新データ分析ツール・AI予想・お得情報・人気サービスを一元集約する総合情報ポータル</p>
+      <div class="release-bar" id="release-announcement">
+        <a class="release-bar-cta" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="hero-app-comedian">🎉『舞台裏のフルレバ芸人』App Store正式リリース！今すぐダウンロード ↗</a>
+        <p class="release-bar-sub">第1弾『舞台裏のフルレバ芸人』配信開始！他5タイトル（LUXE AVENUE / KAIROS FX / EQUUS AI / STRIKER TERMINAL / CROWN COUNTER）も順次公開予定・期間限定Web版無料体験中</p>
+      </div>
       <div class="rule"></div>
     </header>
 
@@ -954,7 +1006,7 @@
         <h2>公式エンタメゲーム — 舞台裏のフルレバ芸人</h2>
         <p>自社開発の無料シミュレーションゲーム。データ分析で頂点を目指す人生逆転ストーリー。</p>
       </div>
-      <div id="comedian-promo"><div class="cp-card"><div class="cp-shine"></div><div class="cp-badge">公式エンタメゲーム（無料プレイ）</div><img class="cp-icon" src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">舞台裏のフルレバ芸人</h3><p class="cp-catch">感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！</p><ul class="cp-feat"><li>全11話の熱い漫才ストーリー</li><li>放置収益対応（アプリを閉じている間も笑いが貯まる）</li><li>チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載</li></ul><div class="cp-meta"><span>iOS / iPadOS</span><span>無料</span><span>全11話</span></div><div class="cp-status"><span class="cp-dot"></span><b>iOSアプリ版 近日公開（現在 App Store 審査中）</b><span class="cp-note">Web版からさらに進化し、まもなく App Store でリリース予定｜iOS / iPadOS 無料</span></div></div></div></div>
+      <div id="comedian-promo"><div class="cp-card"><div class="cp-shine"></div><div class="cp-badge">🎉 第1弾 App Store 正式リリース（無料公開中）</div><img class="cp-icon" src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">舞台裏のフルレバ芸人</h3><p class="cp-catch">感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！</p><ul class="cp-feat"><li>全11話の熱い漫才ストーリー</li><li>放置収益対応（アプリを閉じている間も笑いが貯まる）</li><li>チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載</li></ul><div class="cp-meta"><span>iOS / iPadOS</span><span>無料</span><span>App Store 公開中</span><span>全11話</span></div><div class="cp-actions"><a class="cp-dl" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="app-comedian">App Storeで入手 ↗</a><a class="cp-web-btn" href="#web-trial-section" data-track="app-comedian-web">他5アプリの期間限定Web版を無料体験 →</a></div><p class="cp-release-note">🎉 Ver 1.0 配信準備完了・無料ダウンロード公開中（他5タイトルも順次リリース予定）</p></div></div></div>
     </section>
 
     <section class="block">
@@ -969,8 +1021,8 @@
     <section class="block">
       <div class="sec-head">
         <div class="orn">◆ ◆ ◆</div>
-        <h2>公式プロダクト — iOSアプリ版 近日公開（6選）</h2>
-        <p>Web版から進化し、App Store でまもなくリリース（現在 App Store 審査中）。各アプリカードは専門SNS直通アンカー（#kairos-fx / #equus-ai / #striker-terminal / #crown-counter）に対応しています。</p>
+        <h2>公式プロダクト — 審査中アプリ＆期間限定Web版体験</h2>
+        <p>第1弾『舞台裏のフルレバ芸人』配信開始！他5タイトルも順次公開予定（現在 App Store 審査中・期間限定Web版無料体験中）。各アプリカードは専門SNS直通アンカー（#kairos-fx / #equus-ai / #striker-terminal / #crown-counter）に対応しています。</p>
       </div>
       <div id="web-trial-section"><div id="web-trial-mount"><div class="wt-shell"><div class="wt-banner"><div class="wt-status-col"><span class="wt-pill"><i class="wt-dot"></i>LIMITED TIME // 期間限定 Web版4アプリ特別公開中</span><span class="wt-deadline">公開終了予定：<b>2026年12月31日 23:59 JST</b>（期限後は公式 iOS アプリへ完全移行）</span></div><div class="wt-timer-wrap"><div class="wt-tlabel">TIME REMAINING // 公開終了まで</div><div class="wt-timer" id="wt-countdown"><div class="wt-unit"><div class="wt-flip"><b id="wt-d">13</b></div><span class="wt-ulabel">DAYS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-h">08</b></div><span class="wt-ulabel">HOURS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-m">23</b></div><span class="wt-ulabel">MINS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-s">22</b></div><span class="wt-ulabel">SECS</span></div></div></div></div><p class="wt-bar-note">※ 下の各アプリカード内の「期間限定・Web版を今すぐ体験 ↗」ボタンから今すぐブラウザ体験できます（AETHER COMMAND 連動）。</p></div></div></div>
       <div class="apex-grid" id="apex-showcase"><div class="apex-card" id="kairos-fx" data-app-card="kairos"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><div class="preview-chip">APP PREVIEW // 30+通貨 × 9時間足</div><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="apex-web-btn" href="https://sbjct-arise-impression-trim.trycloudflare.com" target="_blank" rel="noopener" data-track="card-web-fx">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" data-track="app-kairos">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#kairos-fx">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/kairos_fx_lab" target="_blank" rel="noopener">X @kairos_fx_lab をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/kairos_fx_data/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/fx-risk-reward-calculation.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：DMM FXで取引環境を準備 ▸</a></div><div class="apex-card" id="equus-ai" data-app-card="equus"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><div class="preview-chip">APP PREVIEW // 5大ファクター × ケリー配分</div><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" target="_blank" rel="noopener" data-track="card-web-keiba">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" data-track="app-equus">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#equus-ai">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/equus_ai_keiba" target="_blank" rel="noopener">X @equus_ai_keiba をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/equus_ai_keiba/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/keiba-expected-value-kelly.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：資産運用・投資基礎を無料でチェック ▸</a></div><div class="apex-card" id="striker-terminal" data-app-card="striker"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><div class="preview-chip">APP PREVIEW // AI勝敗確率 × マルチ最適化</div><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" target="_blank" rel="noopener" data-track="card-web-toto">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" data-track="app-striker">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#striker-terminal">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/striker_toto_ai" target="_blank" rel="noopener">X @striker_toto_ai をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/striker_toto_ai/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/toto-multi-optimization.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦 ▸</a></div><div class="apex-card" id="crown-counter" data-app-card="crown"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><div class="preview-chip">APP PREVIEW // 30φ設定推測 × 収支記録</div><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" target="_blank" rel="noopener" data-track="card-web-hanahana">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" data-track="app-crown">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#crown-counter">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/crown_slot30" target="_blank" rel="noopener">X @crown_slot30 をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/crown_slot30/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/30phi-okisuro-setting-guide.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：楽天ミュージック60日間無料キャンペーン ▸</a></div></div>
@@ -1257,6 +1309,18 @@
       <b>【免責事項】</b>口コミは投稿者個人の感想であり、当サイトが内容の正確性・効果を保証するものではありません。各サービスの利用判断はご自身の責任でお願いします。
     </div>
   </section>
+
+  <nav class="footer-apps" aria-label="APEX INSIGHT アプリ一覧">
+    <p class="footer-apps-title">APEX INSIGHT シリーズ 全6タイトル一覧</p>
+    <div class="footer-apps-grid">
+      <a class="footer-app-link live" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="footer-app-comedian"><span>🎉 舞台裏のフルレバ芸人</span><span class="footer-app-tag">App Store公開中 ↗</span></a>
+      <a class="footer-app-link" href="#luxe-avenue"><span>LUXE AVENUE - Tokyo</span><span class="footer-app-tag">審査待ち・Web版稼働中</span></a>
+      <a class="footer-app-link" href="#kairos-fx"><span>KAIROS FX</span><span class="footer-app-tag">審査中・Web版体験</span></a>
+      <a class="footer-app-link" href="#equus-ai"><span>EQUUS AI</span><span class="footer-app-tag">審査中・Web版体験</span></a>
+      <a class="footer-app-link" href="#striker-terminal"><span>STRIKER TERMINAL</span><span class="footer-app-tag">審査中・Web版体験</span></a>
+      <a class="footer-app-link" href="#crown-counter"><span>CROWN COUNTER</span><span class="footer-app-tag">審査中・Web版体験</span></a>
+    </div>
+  </nav>
 
   <div class="footer-note">
     APEX INSIGHT — あらゆるジャンルのデータとお得を、ひとつの拠点に。<br>

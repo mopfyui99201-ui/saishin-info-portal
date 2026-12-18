@@ -284,7 +284,11 @@
       return "<span>" + esc(m) + "</span>";
     }).join("");
     var action = r.live
-      ? '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeでダウンロード（無料 / 公開中）</a>'
+      ? '<div class="cp-actions">' +
+          '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeで入手 ↗</a>' +
+          '<a class="cp-web-btn" href="#web-trial-section" data-track="app-comedian-web">他5アプリの期間限定Web版を無料体験 →</a>' +
+        '</div>' +
+        '<p class="cp-release-note">🎉 Ver 1.0 配信準備完了・無料ダウンロード公開中（他5タイトルも順次リリース予定）</p>'
       : '<div class="cp-status"><span class="cp-dot"></span><b>' +
           esc(p.statusLabel || "iOSアプリ版 近日公開（現在 App Store 審査中）") + '</b><span class="cp-note">' +
           esc(p.statusNote || "近日公開") + "</span></div>";

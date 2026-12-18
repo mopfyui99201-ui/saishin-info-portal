@@ -1,0 +1,20 @@
+{
+  "name": "VIP TERMINAL — EQUUS AI & STRIKER",
+  "short_name": "VIP AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#0d1522",
+  "icons": [
+    {
+      "src": "equus/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "equus/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

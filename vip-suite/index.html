@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>VIP TERMINAL — EQUUS AI &amp; STRIKER</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="equus/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VIP AI">
+  <meta name="theme-color" content="#070b12">
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0e1624;
+      --panel2: #121d30;
+      --line: rgba(212, 175, 55, 0.24);
+      --line-soft: rgba(255, 255, 255, 0.1);
+      --gold: #e5c158;
+      --gold-dim: rgba(229, 193, 88, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #34d399;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    .gate-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #132036 0%, #070b12 65%);
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(14, 22, 36, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    .gate-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .gate-card h1 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      line-height: 1.45;
+    }
+    .gate-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .guide-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+    .guide-box strong { color: var(--gold); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e5c158, #c59b27);
+      color: #0b0f17;
+      width: 100%;
+    }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--line-soft);
+    }
+    .btn.sm {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(229, 193, 88, 0.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Shell */
+    #vip-shell {
+      display: none;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    #vip-shell.active {
+      display: flex;
+    }
+    .vip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(env(safe-area-inset-top, 0px) + 7px) 10px 7px;
+      background: #0b121e;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .vip-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .vip-crown {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tab-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .tab-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-switch button.active {
+      background: linear-gradient(135deg, #e5c158, #c59b27);
+      color: #0b0f17;
+    }
+    .vip-transfer-btn {
+      border: 1px solid var(--line-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .vip-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(229, 193, 88, 0.12);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.75rem;
+      color: #fde68a;
+      flex-shrink: 0;
+    }
+    .vip-banner.show { display: flex; }
+    .vip-banner button {
+      border: 0;
+      background: transparent;
+      color: #fde68a;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+    }
+    .vip-workspace {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+    .app-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #070b12;
+      display: none;
+    }
+    .app-frame.active {
+      display: block;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Transfer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 16, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+    .modal-card textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #070b12;
+      color: #e2e8f0;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      margin: 8px 0;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .modal-msg {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div id="gate-root" class="gate-screen">
+    <div class="gate-card" id="gate-card">
+      <div class="spinner"></div>
+      <div class="gate-badge">PRIVATE VIP TERMINAL</div>
+      <h1>認証を確認しています…</h1>
+      <p>専用端末キーを照合しています。このままお待ちください。</p>
+    </div>
+  </div>
+
+  <div id="vip-shell">
+    <header class="vip-header">
+      <div class="vip-left">
+        <span class="vip-crown">👑 VIP</span>
+        <div class="tab-switch" role="tablist">
+          <button type="button" id="tab-equus" data-app="equus">🏇 EQUUS AI</button>
+          <button type="button" id="tab-striker" data-app="striker">⚽ STRIKER</button>
+        </div>
+      </div>
+      <button type="button" class="vip-transfer-btn" id="btn-open-transfer">📦 引継</button>
+    </header>
+    <div class="vip-banner" id="ios-pwa-banner">
+      <span>💡 「共有 → ホーム画面に追加」でワンタップ起動＆データ保護が安定します</span>
+      <button type="button" id="btn-dismiss-pwa" aria-label="閉じる">✕</button>
+    </div>
+    <main class="vip-workspace" id="vip-workspace"></main>
+  </div>
+
+  <div class="toast" id="vip-toast"></div>
+
+  <div class="modal-backdrop" id="transfer-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📦 データ引き継ぎ（バックアップ／移行）</h2>
+        <button type="button" class="btn secondary sm" id="btn-close-transfer">✕ 閉じる</button>
+      </div>
+      <p style="font-size:0.8rem;color:#94a3b8;margin:0 0 10px;line-height:1.6;">
+        EQUUS AI・STRIKER TERMINAL の学習・履歴・設定データをまとめてJSON形式で書き出し／読み込みできます。別ブラウザや旧画面からの手動移行にも使えます。
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn sm" id="btn-export-vip">📤 引き継ぎコード出力＆コピー</button>
+        <button type="button" class="btn secondary sm" id="btn-remigrate-legacy">🔄 旧画面データ再検出</button>
+      </div>
+      <textarea id="transfer-textarea" placeholder="ここに引き継ぎJSONコードが出力されます。別端末や旧画面から移行する場合は、出力したコードをここに貼り付けて「📥 読み込んで反映」を押してください。"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn sm" id="btn-import-vip">📥 読み込んで反映</button>
+      </div>
+      <div class="modal-msg" id="transfer-msg"></div>
+    </div>
+  </div>
+
+  <script src="transfer-lib.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DEFAULT_GATE_URL = "https://kairi-vip-gate.vercel.app/api/vip-gate";
+      var isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      var GATE_URL = (isLocalHost && window.__KAIRI_VIP_GATE_URL) ? window.__KAIRI_VIP_GATE_URL : DEFAULT_GATE_URL;
+
+      var DEVICE_KEY_NAME = "kairi_vip_device_key_v1";
+      var ACTIVE_TAB_KEY = "kairi_vip_active_tab";
+      var PWA_DISMISS_KEY = "kairi_vip_pwa_banner_dismissed";
+      var IN_APP_RE = /\bLine\/|Instagram|FBAN|FBAV|FB_IAB|Twitter|TikTok|BytedanceWebview|Musical_ly|MicroMessenger|YJApp|; wv\b/i;
+
+      var gateRoot = document.getElementById("gate-root");
+      var gateCard = document.getElementById("gate-card");
+      var vipShell = document.getElementById("vip-shell");
+      var workspace = document.getElementById("vip-workspace");
+      var toastEl = document.getElementById("vip-toast");
+
+      function showToast(text, durationMs) {
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, durationMs || 5200);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function renderInAppBrowserGuide() {
+        var currentUrl = location.href;
+        gateCard.innerHTML =
+          '<div class="gate-badge">外部ブラウザで開いてください</div>' +
+          "<h1>LINE等のアプリ内ブラウザでは開けません</h1>" +
+          "<p><strong>データが引き継がれないため、右下のメニューから『Safari（またはChrome）で開く』を選択してください。</strong></p>" +
+          '<div class="guide-box">' +
+          "<div><strong>iPhone（LINE）の場合：</strong><br>画面右下の「…」または共有アイコン →「<strong>Safariで開く</strong>」を選択</div>" +
+          '<div style="margin-top:8px;"><strong>Android（LINE）の場合：</strong><br>画面右上のメニュー「⋮」→「<strong>他のアプリで開く</strong>」→「Chrome」を選択</div>' +
+          "</div>" +
+          '<p style="font-size:0.78rem;color:#94a3b8;">※ Safari / Chrome で開くまでは招待リンクは消費されませんのでご安心ください。</p>' +
+          '<button type="button" class="btn secondary" id="btn-copy-invite">📋 この招待URLをコピー</button>' +
+          '<p id="copy-status" style="margin-top:8px;font-size:0.8rem;color:#34d399;min-height:1.2em;"></p>';
+
+        document.getElementById("btn-copy-invite").onclick = function () {
+          var st = document.getElementById("copy-status");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentUrl).then(function () {
+              st.textContent = "✅ コピーしました。Safari または Chrome のアドレスバーに貼り付けて開いてください。";
+            }).catch(function () {
+              st.textContent = "コピーできない場合は右下のメニューから「Safari / Chrome で開く」を選んでください。";
+            });
+          } else {
+            st.textContent = "右下のメニューから「Safari / Chrome で開く」を選んでください。";
+          }
+        };
+      }
+
+      function renderInvalidScreen(customMsg) {
+        gateCard.innerHTML =
+          '<div class="gate-badge" style="color:#f87171;border-color:rgba(248,113,113,0.4);background:rgba(248,113,113,0.12);">ACCESS DENIED</div>' +
+          "<h1>この招待リンクは無効です</h1>" +
+          "<p>" + escapeHtml(customMsg || "この専用ページは1端末限定でロックされています。すでに別の端末で有効化されているか、招待リンクが無効です。") + "</p>" +
+          '<div class="guide-box">すでに登録済みのスマホをお使いの場合は、初回に登録したブラウザ（Safari / Chrome、またはホーム画面のアイコン）から直接開いてください。</div>';
+      }
+
+      function renderNetworkError(retryFn) {
+        gateCard.innerHTML =
+          '<div class="gate-badge">CONNECTION ERROR</div>' +
+          "<h1>認証サーバーに接続できませんでした</h1>" +
+          "<p>通信状態をご確認のうえ、もう一度お試しください。</p>" +
+          '<button type="button" class="btn" id="btn-retry-auth">🔄 再試行</button>';
+        document.getElementById("btn-retry-auth").onclick = retryFn;
+      }
+
+      /* ---- 3-layer DeviceKeyStore (localStorage + IndexedDB + Cookie) ---- */
+      function readCookie(name) {
+        try {
+          var m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
+          return m ? decodeURIComponent(m[1]) : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function writeCookie(name, val) {
+        try {
+          var secure = location.protocol === "https:" ? "; Secure" : "";
+          document.cookie = name + "=" + encodeURIComponent(val) + "; Path=/; Max-Age=31536000; SameSite=Lax" + secure;
+        } catch (e) { /* noop */ }
+      }
+
+      function openIdb() {
+        return new Promise(function (resolve) {
+          if (!window.indexedDB) return resolve(null);
+          try {
+            var req = indexedDB.open("kairi_vip_vault", 1);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains("kv")) {
+                db.createObjectStore("kv");
+              }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbGet(key) {
+        return openIdb().then(function (db) {
+          if (!db) return "";
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction("kv", "readonly");
+              var r = tx.objectStore("kv").get(key);
+              r.onsuccess = function () { resolve(r.result || ""); };
+              r.onerror = function () { resolve(""); };
+            } catch (e) {
+              resolve("");
+            }
+          });
+        });
+      }
+
+      function idbSet(key, val) {
+        return openIdb().then(function (db) {
+          if (!db) return;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction("kv", "readwrite");
+              tx.objectStore("kv").put(val, key);
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { resolve(); };
+            } catch (e) {
+              resolve();
+            }
+          });
+        });
+      }
+
+      var DeviceKeyStore = {
+        read: async function () {
+          var lsVal = "";
+          try { lsVal = localStorage.getItem(DEVICE_KEY_NAME) || ""; } catch (e) { /* noop */ }
+          var ckVal = readCookie("kairi_vip_dk") || "";
+          var idbVal = await idbGet(DEVICE_KEY_NAME);
+          var found = lsVal || idbVal || ckVal || "";
+          if (found) {
+            await DeviceKeyStore.write(found);
+          }
+          return found;
+        },
+        write: async function (key) {
+          if (!key) return;
+          try { localStorage.setItem(DEVICE_KEY_NAME, key); } catch (e) { /* noop */ }
+          writeCookie("kairi_vip_dk", key);
+          await idbSet(DEVICE_KEY_NAME, key);
+        }
+      };
+
+      /* ---- Mount VIP Shell & App Iframes ONLY after authorization ---- */
+      var frameEquus = null;
+      var frameStriker = null;
+
+      function switchApp(appName) {
+        var target = appName === "striker" ? "striker" : "equus";
+        try { localStorage.setItem(ACTIVE_TAB_KEY, target); } catch (e) { /* noop */ }
+        document.getElementById("tab-equus").classList.toggle("active", target === "equus");
+        document.getElementById("tab-striker").classList.toggle("active", target === "striker");
+        if (frameEquus) frameEquus.classList.toggle("active", target === "equus");
+        if (frameStriker) frameStriker.classList.toggle("active", target === "striker");
+      }
+
+      function reloadAppFrames() {
+        var ts = Date.now();
+        if (frameEquus) frameEquus.src = "equus/index.html?r=" + ts;
+        if (frameStriker) frameStriker.src = "striker/index.html?r=" + ts;
+      }
+
+      function mountVipShell() {
+        gateRoot.style.display = "none";
+        vipShell.classList.add("active");
+
+        frameEquus = document.createElement("iframe");
+        frameEquus.className = "app-frame";
+        frameEquus.title = "EQUUS AI VIP";
+        frameEquus.src = "equus/index.html";
+
+        frameStriker = document.createElement("iframe");
+        frameStriker.className = "app-frame";
+        frameStriker.title = "STRIKER TERMINAL VIP";
+        frameStriker.src = "striker/index.html";
+
+        workspace.appendChild(frameEquus);
+        workspace.appendChild(frameStriker);
+
+        document.getElementById("tab-equus").onclick = function () { switchApp("equus"); };
+        document.getElementById("tab-striker").onclick = function () { switchApp("striker"); };
+
+        var savedTab = "equus";
+        try { savedTab = localStorage.getItem(ACTIVE_TAB_KEY) || "equus"; } catch (e) { /* noop */ }
+        switchApp(savedTab);
+
+        // iOS Safari PWA hint banner
+        var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        var isStandalone = !!window.navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        var dismissed = false;
+        try { dismissed = localStorage.getItem(PWA_DISMISS_KEY) === "1"; } catch (e) { /* noop */ }
+        var pwaBanner = document.getElementById("ios-pwa-banner");
+        if (isIos && !isStandalone && !dismissed) {
+          pwaBanner.classList.add("show");
+        }
+        document.getElementById("btn-dismiss-pwa").onclick = function () {
+          pwaBanner.classList.remove("show");
+          try { localStorage.setItem(PWA_DISMISS_KEY, "1"); } catch (e) { /* noop */ }
+        };
+
+        setupTransferModal();
+      }
+
+      function setupTransferModal() {
+        var modal = document.getElementById("transfer-modal");
+        var ta = document.getElementById("transfer-textarea");
+        var msg = document.getElementById("transfer-msg");
+
+        document.getElementById("btn-open-transfer").onclick = function () {
+          msg.textContent = "";
+          modal.classList.add("open");
+        };
+        document.getElementById("btn-close-transfer").onclick = function () {
+          modal.classList.remove("open");
+        };
+        modal.onclick = function (e) {
+          if (e.target === modal) modal.classList.remove("open");
+        };
+
+        document.getElementById("btn-export-vip").onclick = function () {
+          var res = window.KAIRI_VIP_TRANSFER.exportTransferPayload("vip");
+          var json = JSON.stringify(res.payload);
+          ta.value = json;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(json).then(function () {
+              msg.style.color = "#34d399";
+              msg.textContent = "✅ 出力＆コピーしました（EQUUS AI: " + res.equusCount + "件 / STRIKER: " + res.strikerCount + "件）";
+            }).catch(function () {
+              msg.style.color = "#fde68a";
+              msg.textContent = "出力しました。上の欄を全選択してコピーしてください。";
+            });
+          } else {
+            msg.style.color = "#fde68a";
+            msg.textContent = "出力しました。上の欄を全選択してコピーしてください。";
+          }
+        };
+
+        document.getElementById("btn-remigrate-legacy").onclick = function () {
+          var m = window.KAIRI_VIP_TRANSFER.runAutoMigration({ overwrite: false });
+          if (m.total > 0) {
+            msg.style.color = "#34d399";
+            msg.textContent = "✅ 旧画面から " + m.total + "件（EQUUS: " + m.equusCount + " / STRIKER: " + m.strikerCount + "）を取り込みました。画面を再読み込みします…";
+            reloadAppFrames();
+          } else {
+            msg.style.color = "#94a3b8";
+            msg.textContent = "未移行の旧画面データは見つかりませんでした（すでに引き継ぎ済み、または別ブラウザです）。";
+          }
+        };
+
+        document.getElementById("btn-import-vip").onclick = function () {
+          var raw = (ta.value || "").trim();
+          if (!raw) {
+            msg.style.color = "#f87171";
+            msg.textContent = "引き継ぎJSONコードを貼り付けてください。";
+            return;
+          }
+          var res = window.KAIRI_VIP_TRANSFER.importTransferJson(raw, "vip");
+          if (!res.ok) {
+            msg.style.color = "#f87171";
+            msg.textContent = "❌ " + res.error;
+            return;
+          }
+          msg.style.color = "#34d399";
+          msg.textContent = "✅ 読み込み完了（EQUUS AI: " + res.equusCount + "件 / STRIKER: " + res.strikerCount + "件）。アプリへ反映しています…";
+          reloadAppFrames();
+          showToast("✅ 引き継ぎデータを反映しました（EQUUS: " + res.equusCount + "件 / STRIKER: " + res.strikerCount + "件）");
+        };
+      }
+
+      async function bootGate() {
+        // 1. LINE / SNS In-App Browser Guard FIRST (ZERO API calls!)
+        if (IN_APP_RE.test(navigator.userAgent || "")) {
+          renderInAppBrowserGuide();
+          return;
+        }
+
+        var params = new URLSearchParams(location.search);
+        var invite = (params.get("invite") || "").trim();
+        var storedKey = await DeviceKeyStore.read();
+
+        if (!invite && !storedKey) {
+          renderInvalidScreen();
+          return;
+        }
+
+        try {
+          var res = await fetch(GATE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "auth",
+              invite: invite,
+              deviceKey: storedKey
+            })
+          });
+
+          var data = null;
+          try { data = await res.json(); } catch (e) { data = null; }
+
+          if (!res.ok || !data || !data.ok) {
+            renderInvalidScreen(data && data.message);
+            return;
+          }
+
+          if (data.deviceKey) {
+            await DeviceKeyStore.write(data.deviceKey);
+          }
+
+          // Strip ?invite=... from address bar immediately
+          if (invite && window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", location.pathname + location.hash);
+          }
+
+          window.__KAIRI_VIP_AUTHORIZED = true;
+          try { sessionStorage.setItem("kairi_vip_unlocked_v1", "1"); } catch (e) { /* noop */ }
+
+          // Auto-migrate legacy localStorage data into VIP namespaces
+          var migrated = window.KAIRI_VIP_TRANSFER.runAutoMigration({ overwrite: false });
+          mountVipShell();
+
+          if (migrated.total > 0) {
+            showToast("✅ 既存データを自動引き継ぎしました（EQUUS AI: " + migrated.equusCount + "件 / STRIKER TERMINAL: " + migrated.strikerCount + "件）", 7000);
+          }
+        } catch (err) {
+          renderNetworkError(bootGate);
+        }
+      }
+
+      bootGate();
+    })();
+  </script>
+</body>
+</html>

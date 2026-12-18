@@ -134,8 +134,10 @@
     var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
 
     var timerHtml;
+    var noteHtml;
     if (allClosed || !rem || rem.expired) {
-      timerHtml = '<div class="wt-closed-msg">期間限定公開は終了しました — 公式 iOS アプリ（App Store）へ移行中</div>';
+      timerHtml = '<div class="wt-closed-msg">期間限定公開は終了しました — 下の各カードより公式 iOS アプリ（App Store）をご利用ください</div>';
+      noteHtml = '※ Web版の期間限定公開は終了しました。各カードから公式 iOS アプリ版へお進みいただけます（AETHER COMMAND 連動）。';
     } else {
       timerHtml =
         '<div class="wt-timer" id="wt-countdown">' +
@@ -145,47 +147,15 @@
           '<span class="wt-tcell"><b id="wt-m">' + pad2(rem.m) + '</b><span>分</span></span>' +
           '<span class="wt-tcell"><b id="wt-s">' + pad2(rem.s) + '</b><span>秒</span></span>' +
         '</div>';
+      noteHtml = '※ 下の各アプリカード内の「期間限定・Web版を今すぐ体験 ↗」ボタンから今すぐブラウザ体験できます（AETHER COMMAND 連動）。';
     }
-
-    var cardsHtml = appsList.map(function (item) {
-      var k = item.key, a = item.data;
-      var closed = isAppTrialClosed(a, wt);
-      var appStore = window.resolveAppStore ? window.resolveAppStore(a.id) : { href: "#" + (a.anchor || ""), live: false };
-      var stateHtml = closed
-        ? '<span class="wt-state off">● 期間限定公開終了</span>'
-        : '<span class="wt-state">● Web版 公開中</span>';
-      var ctaHtml = closed
-        ? '<a class="wt-btn ended" href="' + esc(appStore.href) + '"' +
-            (appStore.live ? ' target="_blank" rel="noopener"' : "") +
-            ' data-track="web-ended-' + esc(k) + '">期間限定公開終了（App Store版へ誘導） →</a>'
-        : '<a class="wt-btn" href="' + esc(a.url) + '" target="_blank" rel="noopener" data-track="web-trial-' + esc(k) + '">Web版を今すぐ無料体験 ↗</a>';
-      var subHref = a.anchor ? "#" + a.anchor : "#apex-showcase";
-      return '<div class="wt-card" data-web-key="' + esc(k) + '">' +
-        '<div class="wt-top">' +
-          '<span class="wt-genre">' + esc(a.genre) + '</span>' +
-          stateHtml +
-        '</div>' +
-        '<div class="wt-head">' +
-          '<img src="' + esc(a.icon) + '" alt="' + esc(a.name) + ' アイコン" loading="lazy">' +
-          '<div class="wt-titles">' +
-            '<h3>' + esc(a.name) + '</h3>' +
-            '<div class="wt-sub">' + esc(a.webTitle || a.name) + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<p class="wt-desc">' + esc(a.tagline) + '</p>' +
-        '<div class="wt-actions">' +
-          ctaHtml +
-          '<a class="wt-subbtn" href="' + esc(subHref) + '">iOSアプリ詳細（#' + esc(a.anchor || "") + '）</a>' +
-        '</div>' +
-      '</div>';
-    }).join("");
 
     mount.innerHTML =
       '<div class="wt-shell' + (allClosed ? ' is-closed' : '') + '">' +
         '<div class="wt-banner">' +
           '<div class="wt-status-col">' +
             '<span class="wt-pill"><i class="wt-dot"></i>' +
-              (allClosed ? 'LIMITED TRIAL ENDED // 期間限定公開終了' : 'LIMITED TIME // 期間限定 特別公開中') +
+              (allClosed ? 'LIMITED TRIAL ENDED // 期間限定公開終了' : 'LIMITED TIME // 期間限定 Web版4アプリ特別公開中') +
             '</span>' +
             '<span class="wt-deadline">' +
               (allClosed
@@ -195,8 +165,7 @@
           '</div>' +
           timerHtml +
         '</div>' +
-        '<div class="wt-grid">' + cardsHtml + '</div>' +
-        '<p class="wt-foot">※ 公開終了日時・公開状態は司令塔システム「AETHER COMMAND」と完全自動連動しています。</p>' +
+        '<p class="wt-bar-note">' + noteHtml + '</p>' +
       '</div>';
   }
 
@@ -226,7 +195,10 @@
     elM.textContent = pad2(rem.m);
     elS.textContent = pad2(rem.s);
   }
-  window.APEX_RENDER_WEB_TRIAL = renderWebTrial;
+  window.APEX_RENDER_WEB_TRIAL = function () {
+    renderWebTrial();
+    renderShowcase();
+  };
 
   function renderShowcase() {
     var mount = document.getElementById("apex-showcase");

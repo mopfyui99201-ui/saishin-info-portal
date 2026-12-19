@@ -53,10 +53,10 @@
       support: "" },
     { id: "luxe", name: "LUXE AVENUE - Tokyo", icon: "luxe-avenue.png",
       tagline: "超高級セレブ街ドット絵ライフ・シミュレーション",
-      price: "基本プレイ無料（Web版 永久稼働 / macOS審査中）",
-      url: "https://luxe-avenue-tokyo.netlify.app",
-      ctaLabel: "Web版ですぐ遊ぶ（無料）",
-      support: "https://luxe-avenue-tokyo.netlify.app/support.html" }
+      price: "基本プレイ無料（iPhone Web版対応 / App Store近日公開）",
+      url: "https://luxe-avenue-tokyo.vercel.app/",
+      ctaLabel: "Web版ですぐ遊ぶ（iPhone・スマホ対応）",
+      support: "https://luxe-avenue-tokyo.vercel.app/support.html" }
   ];
 
   var LS_MODE = "kt_migration_mode", LS_TARGET = "kt_close_target", SS_PROMO = "kt_promo_dismissed",

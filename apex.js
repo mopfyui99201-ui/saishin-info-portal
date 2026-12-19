@@ -321,10 +321,13 @@
       return "<span>" + esc(m) + "</span>";
     }).join("");
     var macAction = r.live
-      ? '<a class="cp-mac-live" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-luxe-mas">Mac App Storeでダウンロード（公開中）</a>'
+      ? '<a class="cp-mac-live" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-luxe-mas">App Storeでダウンロード（公開中）</a>'
       : '<div class="cp-status luxe-mas-badge"><span class="cp-dot"></span><b>' +
-          esc(p.statusLabel || "Mac App Store（近日公開 / 審査中）") + '</b><span class="cp-note">' +
-          esc(p.statusNote || "macOS 1.0 審査待ち（公開準備中）") + "</span></div>";
+          esc(p.statusLabel || "🍎 App Store（iPhoneアプリ版）：近日公開予定（Coming Soon）") + '</b><span class="cp-note">' +
+          esc(p.statusNote || "iPhone / macOS アプリ版 近日公開予定") + "</span></div>";
+    var mobileNotice = p.mobileNotice
+      ? '<p class="luxe-mobile-notice">' + esc(p.mobileNotice) + "</p>"
+      : "";
     mount.innerHTML =
       '<div class="cp-card luxe-card">' +
         '<div class="cp-shine"></div>' +
@@ -332,11 +335,12 @@
         '<img class="cp-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' アイコン" loading="lazy">' +
         '<div class="cp-body">' +
           '<h3 class="cp-name">' + esc(p.name) + ' <span class="cp-jp">（' + esc(p.jp || "") + "）</span></h3>" +
+          mobileNotice +
           '<p class="cp-catch">' + esc(p.catch) + "</p>" +
           '<ul class="cp-feat">' + feats + "</ul>" +
           '<div class="cp-meta">' + meta + "</div>" +
           '<div class="cp-actions">' +
-            '<a class="cp-dl" href="' + esc(p.webUrl) + '" target="_blank" rel="noopener" data-track="app-luxe-web">ブラウザですぐ遊ぶ（Web版）</a>' +
+            '<a class="cp-dl luxe-web-cta" href="' + esc(p.webUrl) + '" target="_blank" rel="noopener" data-track="app-luxe-web">📱 今すぐブラウザでプレイ（iPhone・スマホ対応） ↗</a>' +
             macAction +
           "</div>" +
           '<div class="cp-links">' +

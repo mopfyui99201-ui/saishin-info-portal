@@ -112,21 +112,22 @@ window.KAIRI_COMEDIAN_PROMO = {
 window.KAIRI_LUXE_PROMO = {
   name: "LUXE AVENUE - Tokyo",
   jp: "リュクス・アベニュー",
-  label: "新作ドット絵ライフ＆裏街ゲーム（Web版 永久稼働中）",
+  label: "新作ドット絵ライフ＆裏街ゲーム（Web版対応・iPhone/スマホOK）",
   icon: "assets/series/luxe-avenue.png",
+  mobileNotice: "📱 iPhone・スマホのWebブラウザから今すぐプレイ可能！（Web版対応）",
   catch: "表は超高級セレブ街、裏は白熱のサイバー攻防＆遊技場——高精細ドット絵で遊ぶ着せ替え・カプセルガチャ・ZERO-DAY ARENA No.2・PACHINKO PARLOR No.3 を完全収録！",
   features: [
     "高精細ドット絵アバター着せ替え＆2種類のテーマ別カプセルガチャ（GALERIE CAPSULE）",
     "白熱のリアルタイム・ハッカーバトル「ZERO-DAY ARENA No.2」搭載",
     "88台稼働のネオン遊技場「PACHINKO PARLOR No.3」＆秘密の隠し部屋探索"
   ],
-  meta: ["Web版（全端末対応・永久稼働）", "Mac App Store（macOS 1.0 審査待ち）", "基本プレイ無料"],
-  webUrl: "https://luxe-avenue-tokyo.netlify.app",
-  supportUrl: "https://luxe-avenue-tokyo.netlify.app/support.html",
-  privacyUrl: "https://luxe-avenue-tokyo.netlify.app/privacy.html",
+  meta: ["📱 iPhone・スマホ対応（Web版）", "🍎 App Store（iPhone版）近日公開", "基本プレイ無料"],
+  webUrl: "https://luxe-avenue-tokyo.vercel.app/",
+  supportUrl: "https://luxe-avenue-tokyo.vercel.app/support.html",
+  privacyUrl: "https://luxe-avenue-tokyo.vercel.app/privacy.html",
   appleId: "6848663995",
-  statusLabel: "Mac App Store（近日公開 / 審査中）",
-  statusNote: "macOS 1.0 審査待ち（公開準備中）｜Apple ID: 6848663995"
+  statusLabel: "🍎 App Store（iPhoneアプリ版）：近日公開予定（Coming Soon）",
+  statusNote: "iPhone / macOS アプリ版 近日公開予定｜Apple ID: 6848663995"
 };
 
 /* =========================================================================

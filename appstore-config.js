@@ -22,7 +22,7 @@ window.KAIRI_APPS_META = {
   /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.comedianprobability / Apple ID: 6846773171） */
   comedian: { appleId: "6846773171", url: "https://apps.apple.com/jp/app/id6846773171", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
   /* 2. 『LUXE AVENUE - Tokyo』（超高級セレブ街ドット絵ライフ・シミュレーション / Apple ID: 6848663995 / macOS 1.0 審査待ち） */
-  luxe:   { appleId: "", url: "", pendingAppleId: "6848663995", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#luxe-avenue" },
+  luxe:   { appleId: "", url: "", pendingAppleId: "6848663995", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/luxe-avenue.html" },
   /* 3. 『KAIROS FX』（FX分析ツール） */
   kairos: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" },
   /* 4. 『EQUUS AI』（競馬データ分析） */
@@ -31,10 +31,10 @@ window.KAIRI_APPS_META = {
   striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" },
   /* 6. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
   crown:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" },
-  /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Coming Soon） */
-  slit:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#suijo-no-slit" },
-  /* 8. 『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』（超本格競輪育成＆全国43競輪場AI予想RPG / Coming Soon） */
-  ginrin: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#ginrin-sprint" }
+  /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Release Preview） */
+  slit:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/suijo-no-slit.html" },
+  /* 8. 『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』（超本格競輪育成＆全国43競輪場AI予想RPG / Release Preview） */
+  ginrin: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/ginrin-sprint.html" }
 };
 
 /* =========================================================================
@@ -75,7 +75,7 @@ window.resolveAppStore = function (key) {
   url: url,
   fallbackUrl: fallback,
   href: url || fallback,
-  label: url ? "App Storeでダウンロード（公開中）" : "App Store 近日公開（現在審査中）"
+  label: url ? "App Storeでダウンロード（公開中）" : "App Store 正式版へ移行準備中"
   };
 };
 

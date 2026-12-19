@@ -1174,26 +1174,104 @@
     table.matrix td.svc .rk-mini { display: block; margin: 0 0 4px; }
     table.matrix td .pr-m { margin-left: 0; }
   }
+
+  /* ---- Slim Hub Layout (Featured Apps / Compact Anchors / Guides / TOP3) ---- */
+  .hub-scarcity-strip {
+    max-width: 1080px; margin: 14px auto 0; padding: 12px 18px; border-radius: 12px;
+    border: 1px solid rgba(243,229,171,.5);
+    background: linear-gradient(135deg, rgba(212,175,55,.16), rgba(11,15,25,.92));
+    text-align: center; font-size: .84rem; color: #e2e8f0; line-height: 1.6;
+  }
+  .hub-scarcity-strip strong { color: #f3e5ab; }
+  .featured-apps-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    max-width: 1120px; margin: 18px auto 0; text-align: left;
+  }
+  .featured-app-card {
+    display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px;
+    border: 1px solid rgba(212,175,55,.34);
+    background: linear-gradient(160deg, rgba(16,22,36,.92), rgba(7,10,16,.96));
+    color: #e2e8f0; text-decoration: none; transition: border-color .2s, transform .2s;
+  }
+  .featured-app-card:hover { border-color: #f3e5ab; transform: translateY(-2px); text-decoration: none; }
+  .fa-top { display: flex; align-items: center; gap: 10px; }
+  .fa-top img {
+    width: 48px; height: 48px; border-radius: 11px; object-fit: cover; flex: 0 0 48px;
+    border: 1px solid rgba(212,175,55,.42);
+  }
+  .fa-kicker {
+    display: block; font-size: .62rem; letter-spacing: .12em; color: #d4af37; font-weight: 700;
+  }
+  .fa-top b { display: block; font-size: .88rem; color: #f3e5ab; line-height: 1.3; }
+  .featured-app-card p { margin: 0; font-size: .77rem; color: #cbd5e1; line-height: 1.5; }
+  .fa-go { margin-top: auto; font-size: .76rem; font-weight: 800; color: #f3e5ab; }
+  .hub-compact-card {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+    max-width: 1080px; margin: 0 auto 12px; padding: 16px 18px; border-radius: 14px;
+    border: 1px solid rgba(212,175,55,.32);
+    background: linear-gradient(160deg, rgba(14,19,30,.92), rgba(7,10,16,.96));
+  }
+  .hub-compact-card img {
+    width: 60px; height: 60px; border-radius: 13px; object-fit: cover; flex: 0 0 60px;
+    border: 1px solid rgba(212,175,55,.4);
+  }
+  .hub-compact-body { flex: 1 1 260px; min-width: 0; }
+  .hub-compact-kicker { display: block; font-size: .62rem; letter-spacing: .12em; color: #d4af37; font-weight: 700; margin-bottom: 3px; }
+  .hub-compact-body h3 { margin: 0 0 4px; font-size: 1rem; color: #f3e5ab; }
+  .hub-compact-body p { margin: 0; font-size: .82rem; color: #cbd5e1; line-height: 1.55; }
+  .hub-compact-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .hub-guide-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    max-width: 1080px; margin: 0 auto;
+  }
+  .hub-guide-card {
+    display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px;
+    border: 1px solid rgba(212,175,55,.3); background: rgba(255,255,255,.025);
+    color: #e2e8f0; text-decoration: none;
+  }
+  .hub-guide-card:hover { border-color: #f3e5ab; text-decoration: none; }
+  .hub-guide-card .gk { font-size: .65rem; letter-spacing: .14em; color: #d4af37; font-weight: 700; }
+  .hub-guide-card h3 { margin: 0; font-size: 1rem; color: #f3e5ab; }
+  .hub-guide-card p { margin: 0; font-size: .82rem; color: #cbd5e1; line-height: 1.6; }
+  .hub-guide-card .go { margin-top: auto; font-size: .8rem; font-weight: 700; color: #d4af37; }
+  .spoke-compare-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px;
+  }
+  .spoke-compare-link {
+    display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid rgba(212,175,55,.3); background: rgba(212,175,55,.06);
+    text-decoration: none; color: #e2e8f0;
+  }
+  .spoke-compare-link:hover { border-color: #f3e5ab; text-decoration: none; }
+  .spoke-compare-link b { font-size: .84rem; color: #f3e5ab; }
+  .spoke-compare-link span { font-size: .74rem; color: #d4af37; font-weight: 700; }
+  @media (max-width: 960px) {
+    .featured-apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .spoke-compare-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .featured-apps-grid, .hub-guide-grid, .spoke-compare-strip { grid-template-columns: 1fr; }
+  }
+
 </style>
 </head>
-<body>
+<body data-hub-mode="slim">
 <canvas id="cityscape" aria-hidden="true"></canvas>
 <div class="wrap">
 
   <!-- ================= 項目別ナビゲーション ================= -->
   <nav class="mainnav" id="mainnav">
     <a class="mn-brand" href="#panel-apps" data-panel="apps">APEX INSIGHT</a>
-    <button class="mn-tab active" data-panel="apps"><i>01</i>全8アプリ＆無料ツール</button>
-    <a class="mn-ext" href="#direct-web-sites">Web版4サイト</a>
+    <a class="mn-ext" href="#featured-apps">新作アプリ</a>
+    <a class="mn-ext" href="#direct-web-sites">期間限定Web版</a>
     <a class="mn-ext" href="fx-tools.html">FX計算</a>
     <a class="mn-ext" href="keiba-keirin.html">競馬・競輪</a>
     <a class="mn-ext" href="toto-multi.html">toto計算</a>
     <a class="mn-ext" href="slot-setup.html">パチスロ・PC</a>
-    <button class="mn-tab" data-panel="ads"><i>02</i>厳選サービス</button>
-    <button class="mn-tab" data-panel="columns"><i>03</i>分析コラム</button>
+    <a class="mn-ext" href="#hub-top3">厳選TOP3</a>
   </nav>
 
-  <!-- ================= 01. エントランス＋自社6アプリ ================= -->
+  <!-- ================= 01. 総合ハブ＆エントランス ================= -->
   <section class="mpanel active" id="panel-apps" data-panel="apps">
     <header class="hero">
       <div class="brand-row">
@@ -1201,17 +1279,55 @@
         <h1>APEX INSIGHT</h1>
       </div>
       <p class="catch">データと戦略が交差する、次世代デジタル・インテリジェンス拠点</p>
-      <p class="sub">あらゆるジャンルの最新データ分析ツール・AI予想・お得情報・人気サービスを一元集約する総合情報ポータル</p>
-      
+      <p class="sub">期間限定・無料Web分析ツール4選、全8公式アプリ、ジャンル別の厳選サービス比較を迷わず案内する総合ハブ</p>
+
       <div id="apex-hero-visual" style="max-width:960px;margin:18px auto 0;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,0.42);box-shadow:0 20px 52px rgba(0,0,0,0.65);"><picture><source srcset="assets/luxury/ogp/ogp_00_apex_hub.webp" type="image/webp"><img src="assets/luxury/ogp/ogp_00_apex_hub.png" alt="APEX INSIGHT 次世代データ分析＆4大専門計算ツール総合ハブ" width="1200" height="630" style="display:block;width:100%;height:auto;"></picture></div>
+
       <div class="release-bar" id="release-announcement">
         <div class="release-bar-actions">
-          <a class="release-bar-cta" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="hero-app-comedian">『舞台裏のフルレバ芸人』App Store正式リリース ↗</a>
-          <a class="release-bar-cta slit-new" href="#suijo-no-slit" data-track="hero-app-slit"> 新作『水上のSLIT〜賞金王への航跡〜』近日公開予定！</a>
-          <a class="release-bar-cta ginrin-new" href="#ginrin-sprint" data-track="hero-app-ginrin"> 新作『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』近日公開予定！</a>
+          <a class="release-bar-cta" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="hero-app-comedian">『舞台裏のフルレバ芸人』App Store正式配信中 ↗</a>
+          <a class="release-bar-cta slit-new" href="apps/suijo-no-slit.html" data-track="hero-app-slit">『水上のSLIT』専用ページ・画面プレビュー →</a>
+          <a class="release-bar-cta ginrin-new" href="apps/ginrin-sprint.html" data-track="hero-app-ginrin">『銀輪のSPRINT』専用ページ・画面プレビュー →</a>
         </div>
-        <p class="release-bar-sub">全8タイトル体制！第1弾『舞台裏のフルレバ芸人』配信開始！新作『水上のSLIT』『銀輪のSPRINT』近日公開予定＆ブラウザで今すぐ使える無料Web計算ツール（FX / 競馬・競輪 / toto / パチスロ・PC環境）を公開中</p>
+        <p class="release-bar-sub">全8タイトル体制｜App Store正式版への完全移行に伴い、4大Webツール（FX / 競馬 / toto / パチスロ）の無料Web版はまもなく公開終了。各専門ページで今すぐお試しください。</p>
       </div>
+
+      <!-- ファーストビュー直下：注目アプリ専用ページ導線 -->
+      <div class="featured-apps-grid" id="featured-apps" aria-label="注目タイトル専用ランディングページ">
+        <a class="featured-app-card" href="apps/suijo-no-slit.html" data-track="feat-slit">
+          <div class="fa-top">
+            <img src="assets/series/suijo-no-slit.png" alt="水上のSLIT 公式アイコン" width="48" height="48">
+            <div><span class="fa-kicker">BOAT RACE AI RPG</span><b>水上のSLIT</b></div>
+          </div>
+          <p>0.01秒大時計・整備・引き波物理と自己学習AI予想屋「辰っちゃん」搭載。</p>
+          <span class="fa-go">詳細・画面プレビューを見る →</span>
+        </a>
+        <a class="featured-app-card" href="apps/ginrin-sprint.html" data-track="feat-ginrin">
+          <div class="fa-top">
+            <picture><source srcset="assets/series/ginrin-sprint.webp" type="image/webp"><img src="assets/series/ginrin-sprint.png" alt="銀輪のSPRINT 公式アイコン" width="48" height="48"></picture>
+            <div><span class="fa-kicker">KEIRIN 43-BANK AI</span><b>銀輪のSPRINT</b></div>
+          </div>
+          <p>NJSフレーム・9車ライン戦術・全国43競輪場自己学習AI予想ロボット搭載。</p>
+          <span class="fa-go">詳細・画面プレビューを見る →</span>
+        </a>
+        <a class="featured-app-card" href="apps/luxe-avenue.html" data-track="feat-luxe">
+          <div class="fa-top">
+            <img src="assets/series/luxe-avenue.png" alt="LUXE AVENUE - Tokyo 公式アイコン" width="48" height="48">
+            <div><span class="fa-kicker">WEB GAME LIVE</span><b>LUXE AVENUE</b></div>
+          </div>
+          <p>PC・iPhoneブラウザで今すぐ無料プレイ可能。No.01〜No.20完全統合。</p>
+          <span class="fa-go">詳細・画面プレビューを見る →</span>
+        </a>
+        <a class="featured-app-card" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="feat-comedian">
+          <div class="fa-top">
+            <img src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 公式アイコン" width="48" height="48">
+            <div><span class="fa-kicker">APP STORE LIVE</span><b>舞台裏のフルレバ芸人</b></div>
+          </div>
+          <p>全11話の漫才ストーリー＆4大シミュレーション内蔵の人生逆転ゲーム。</p>
+          <span class="fa-go">App Storeで無料入手 ↗</span>
+        </a>
+      </div>
+
       <div class="spoke-hub-grid" aria-label="ジャンル別 専門計算ツール＆比較ページ">
         <a class="spoke-hub-card" href="fx-tools.html">
           <span class="spoke-hub-kicker">SPOKE 01 // FX・為替</span>
@@ -1222,7 +1338,7 @@
         <a class="spoke-hub-card" href="keiba-keirin.html">
           <span class="spoke-hub-kicker">SPOKE 02 // 競馬・競輪・ボート</span>
           <b>ケリー基準＆期待値(EV)資金配分・競輪AIバンク特性</b>
-          <span class="desc">EQUUS AI無料Web版＆『銀輪のSPRINT』全国43競輪場自己学習AI解説。</span>
+          <span class="desc">EQUUS AI無料Web版＆『銀輪のSPRINT』『水上のSLIT』を体系解説。</span>
           <span class="spoke-hub-go">専門ページへ進む →</span>
         </a>
         <a class="spoke-hub-card" href="toto-multi.html">
@@ -1241,174 +1357,133 @@
       <div class="rule"></div>
     </header>
 
-    <section class="block" id="direct-web-sites" aria-label="運営中の4大専門Webツールサイト直接リンク">
+    <section class="block" id="direct-web-sites" aria-label="期間限定・無料Web版4ツール直接リンク">
       <div class="sec-head">
-        <div class="orn" style="letter-spacing:.28em;font-size:.66rem;">LIVE WEB TERMINALS</div>
-        <h2>運営中の4大専門Webツールサイト</h2>
-        <p>登録不要・ブラウザからワンクリックで各専門Webサイトへ直接移動できます。</p>
+        <div class="orn" style="letter-spacing:.28em;font-size:.66rem;">LIMITED FREE WEB TERMINALS</div>
+        <h2>期間限定・無料Web版 4大専門ツール</h2>
+        <p>App Store正式版へ完全移行するため、ブラウザ無料Web版はまもなく公開終了となります。今すぐ登録不要でお試しください。</p>
       </div>
-      <div style="max-width:1080px;margin:0 auto 18px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.36);"><picture><source srcset="assets/luxury/banners/banner_01_apex_insight.webp" type="image/webp"><img src="assets/luxury/banners/banner_01_apex_insight.png" alt="APEX INSIGHT 全8公式アプリ・4大専門Webツール" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
+      <div class="hub-scarcity-strip">
+        <strong>期間限定・無料Web版公開中（まもなく終了）</strong> — 公開終了後はApp Store正式アプリ版へ完全移行します。各ツールの詳細計算機・解説・厳選比較は対応する専門ページからご利用いただけます。
+      </div>
+      <div style="max-width:1080px;margin:16px auto 18px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.36);"><picture><source srcset="assets/luxury/banners/banner_01_apex_insight.webp" type="image/webp"><img src="assets/luxury/banners/banner_01_apex_insight.png" alt="APEX INSIGHT 全8公式アプリ・4大専門Webツール" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
       <div class="web-direct-grid">
         <div class="web-direct-card">
-          <span class="wd-kicker">WEB 01 // FX・為替</span>
+          <span class="wd-kicker">WEB 01 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy">
           <h3>KAIROS FX</h3>
-          <p class="wd-desc">FXリスクリワード＆損益シミュレーター Web版（30+通貨ペア・9時間軸）</p>
-          <a class="wd-btn" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener" data-track="hub-direct-fx">Web版を今すぐ開く ↗</a>
+          <p class="wd-desc">FXリスクリワード＆損益シミュレーター 無料Web版（30+通貨ペア・9時間軸）</p>
+          <a class="wd-btn" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener" data-track="hub-direct-fx">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="fx-tools.html">FX計算機・口座比較 →</a>
-            <a class="wd-sub" href="#kairos-fx">アプリ詳細</a>
+            <a class="wd-sub" href="#kairos-fx">概要</a>
           </div>
         </div>
         <div class="web-direct-card">
-          <span class="wd-kicker">WEB 02 // 競馬AI</span>
+          <span class="wd-kicker">WEB 02 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy">
           <h3>EQUUS AI</h3>
-          <p class="wd-desc">競馬期待値＆ケリー基準計算 Web版（5大ファクターAI分析・資金配分）</p>
-          <a class="wd-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener" data-track="hub-direct-keiba">Web版を今すぐ開く ↗</a>
+          <p class="wd-desc">競馬期待値＆ケリー基準計算 無料Web版（5大ファクターAI分析・資金配分）</p>
+          <a class="wd-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener" data-track="hub-direct-keiba">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="keiba-keirin.html">競馬・競輪AI解説 →</a>
-            <a class="wd-sub" href="#equus-ai">アプリ詳細</a>
+            <a class="wd-sub" href="#equus-ai">概要</a>
           </div>
         </div>
         <div class="web-direct-card">
-          <span class="wd-kicker">WEB 03 // サッカーtoto</span>
+          <span class="wd-kicker">WEB 03 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy">
           <h3>STRIKER TERMINAL</h3>
-          <p class="wd-desc">サッカー・totoマルチ買い計算 Web版（AI勝敗確率＆予算最適化）</p>
-          <a class="wd-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener" data-track="hub-direct-toto">Web版を今すぐ開く ↗</a>
+          <p class="wd-desc">サッカー・totoマルチ買い計算 無料Web版（AI勝敗確率＆予算最適化）</p>
+          <a class="wd-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener" data-track="hub-direct-toto">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="toto-multi.html">toto計算・観戦比較 →</a>
-            <a class="wd-sub" href="#striker-terminal">アプリ詳細</a>
+            <a class="wd-sub" href="#striker-terminal">概要</a>
           </div>
         </div>
         <div class="web-direct-card">
-          <span class="wd-kicker">WEB 04 // パチスロ</span>
+          <span class="wd-kicker">WEB 04 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy">
           <h3>CROWN COUNTER</h3>
-          <p class="wd-desc">ハナハナ・ジャグラー設定判別ツール Web版（30φ小役カウント＆合算）</p>
-          <a class="wd-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener" data-track="hub-direct-hanahana">Web版を今すぐ開く ↗</a>
+          <p class="wd-desc">ハナハナ・ジャグラー設定判別ツール 無料Web版（30φ小役カウント＆合算）</p>
+          <a class="wd-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener" data-track="hub-direct-hanahana">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="slot-setup.html">小役計算・中古PC比較 →</a>
-            <a class="wd-sub" href="#crown-counter">アプリ詳細</a>
+            <a class="wd-sub" href="#crown-counter">概要</a>
           </div>
         </div>
       </div>
       <div class="web-direct-luxe" aria-label="その他4公式タイトル直接リンク">
-        <span class="wdl-label">その他公式アプリ（全8タイトル）：</span>
-        <a class="wdl-pill primary" href="https://luxe-avenue-tokyo.vercel.app/" target="_blank" rel="noopener" data-track="hub-direct-luxe"> LUXE AVENUE - Tokyo Web版 ↗</a>
-        <a class="wdl-pill primary" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="hub-direct-comedian"> 舞台裏のフルレバ芸人 App Store ↗</a>
-        <a class="wdl-pill" href="#suijo-no-slit"> 水上のSLIT 詳細（近日公開）</a>
-        <a class="wdl-pill" href="#ginrin-sprint"> 銀輪のSPRINT 詳細（近日公開）</a>
+        <span class="wdl-label">ゲーム・新作タイトル専用ページ：</span>
+        <a class="wdl-pill primary" href="apps/luxe-avenue.html">LUXE AVENUE 詳細＆Web版 →</a>
+        <a class="wdl-pill primary" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener">舞台裏のフルレバ芸人 ↗</a>
+        <a class="wdl-pill" href="apps/suijo-no-slit.html">水上のSLIT 詳細 →</a>
+        <a class="wdl-pill" href="apps/ginrin-sprint.html">銀輪のSPRINT 詳細 →</a>
       </div>
     </section>
 
-    <section class="block">
-      <div class="sec-head">
-        <div class="orn" style="letter-spacing:.28em;font-size:.66rem;">FLAGSHIP SERIES</div>
-        <h2>公式エンタメゲーム — 舞台裏のフルレバ芸人</h2>
-        <p>自社開発の無料シミュレーションゲーム。データ分析で頂点を目指す人生逆転ストーリー。</p>
-      </div>
-      <div style="max-width:960px;margin:0 auto 14px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.34);"><picture><source srcset="assets/luxury/banners/banner_09_fulleva_geinin.webp" type="image/webp"><img src="assets/luxury/banners/banner_09_fulleva_geinin.png" alt="舞台裏のフルレバ芸人 App Store 正式リリース" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
-      <div id="comedian-promo"><div class="cp-card"><div class="cp-shine"></div><div class="cp-badge">第1弾 App Store 正式リリース（無料公開中）</div><img class="cp-icon" src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">舞台裏のフルレバ芸人</h3><p class="cp-catch">感覚ではなく期待値で勝て――売れないお笑いコンビが『データ分析』で頂点を目指す人生逆転シミュレーション！</p><ul class="cp-feat"><li>全11話の熱い漫才ストーリー</li><li>放置収益対応（アプリを閉じている間も笑いが貯まる）</li><li>チャート分析・小役カウンター・競馬展開・試合戦術の4大シミュレーション搭載</li></ul><div class="cp-meta"><span>iOS / iPadOS</span><span>無料</span><span>App Store 公開中</span><span>全11話</span></div><div class="cp-actions"><a class="cp-dl" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="app-comedian">App Storeで入手 ↗</a><a class="cp-web-btn" href="#direct-web-sites" data-track="app-comedian-web">無料Webツール＆全8アプリ一覧を見る →</a></div><p class="cp-release-note">Ver 1.0 配信準備完了・無料ダウンロード公開中（全8タイトル順次公開中）</p></div></div></div>
-    </section>
-
-    <section class="block">
-      <div class="sec-head">
-        <div class="orn" style="letter-spacing:.28em;font-size:.66rem;">BOAT RACE AI RPG</div>
-        <h2>新作タイトル — 水上のSLIT〜賞金王への航跡〜（近日公開予定）</h2>
-        <p>コンマ01秒のスリットに人生を賭けろ！整備・自己学習AI予想・リアル物理レースが融合した超本格ボートレース育成RPG。</p>
-      </div>
-      <div style="max-width:960px;margin:0 auto 14px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.34);"><picture><source srcset="assets/luxury/banners/banner_07_suijo_no_slit.webp" type="image/webp"><img src="assets/luxury/banners/banner_07_suijo_no_slit.png" alt="水上のSLIT 物理演算＆自己学習AI予想" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
-      <div id="suijo-no-slit"><div class="cp-card slit-card"><div class="cp-shine"></div><div class="cp-badge slit-badge-pill">COMING SOON // App Store 近日公開予定</div><img class="cp-icon slit-icon" src="assets/series/suijo-no-slit.png" alt="水上のSLIT〜賞金王への航跡〜 公式アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">水上のSLIT〜賞金王への航跡〜</h3><p class="cp-catch">コンマ01秒のスリットに人生を賭けろ！整備・予想・リアル物理レースが融合した、超本格ボートレース育成RPG。</p><p class="slit-overview">実際のボートレース（競艇）のルール・物理演算・選手生活をドット絵の世界で徹底再現した本格シミュレーション＆育成RPG。新人レーサーとして頂点の「賞金王（SGグランプリ制覇）」を目指す【レーサーモード】と、自己学習するAI予想屋「辰っちゃん」と共に展開を読み解き舟券で一攫千金を狙う【レース予想モード】の2つの楽しみ方が融合。</p><ul class="cp-feat slit-feat"><li>本物のボートレースを完全再現したリアル物理＆整備システム（気温・水温・風速を読むプロペラ叩き、チルト角度 -0.5°〜+3.0°、部品交換、大時計0.01秒勝負とフライングF休み、イン逃げ・差し・まくり・まくり差し・引き波キャビテーション演算）</li><li>現実レベルの分析＆自己学習する「AI予想屋・辰っちゃん」（展示タイム4種・モーター2連率・平均ST・風向風速・進入予想を多変量解析し、レース結果から学習進化する3連単・期待値ロジック）</li><li>4つの広大なエリアとリアルな選手宿舎ライフ（「選手宿舎」「整備場」「競艇場ピット・水面」「一般スタンド・舟券場」探索、体力・睡眠不足度・入浴経過日数管理＆3日未入浴でハエが湧くリアル仕様）</li><li>半年ごとの級別審査＆グレード制覇ロード（B2→B1→A2→A1昇格、一般戦〜G3〜G2〜G1〜年末頂上決戦「SGグランプリ」制覇）</li></ul><div class="slit-gallery"><figure class="slit-shot"><img src="assets/series/suijo-slit-race.jpg" alt="0.01秒大時計＆リアル物理レース" loading="lazy"><figcaption>0.01秒大時計＆リアル物理レース</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-garage.jpg" alt="プロペラ叩き＆チルト整備場" loading="lazy"><figcaption>プロペラ叩き＆チルト整備場</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-tatsu.jpg" alt="自己学習型AI予想屋・辰っちゃん" loading="lazy"><figcaption>自己学習型AI予想屋・辰っちゃん</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-dorm.jpg" alt="4大エリア＆リアル選手宿舎ライフ" loading="lazy"><figcaption>4大エリア＆リアル選手宿舎ライフ</figcaption></figure></div><div class="cp-meta"><span>iOS / macOS（予定）</span><span>基本プレイ無料（予定）</span><span>Coming Soon</span><span>レーサー育成 × AI舟券予想</span></div><div class="cp-actions"><div class="cp-status slit-cs-badge"><span class="cp-dot"></span><b>COMING SOON // App Store 近日公開予定</b><span class="cp-note">App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします</span></div><a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-slit-x">公式X @toppoki_pick で公開速報を受け取る ↗</a><a class="cp-web-btn" href="keiba-keirin.html" data-track="app-slit-spoke">競馬・競輪・公営競技AI解説＆ケリー計算へ →</a></div></div></div></div>
-    </section>
-
-    <section class="block">
-      <div class="sec-head">
-        <div class="orn" style="letter-spacing:.28em;font-size:.66rem;">KEIRIN AI RPG</div>
-        <h2>新作タイトル — 銀輪のSPRINT〜KEIRINグランプリへの軌跡〜（近日公開予定）</h2>
-        <p>打鐘（ジャン）が鳴れば、1周半の極限スプリント！NJS規格フレーム・9車立てライン戦術・全国43競輪場自己学習AI予想ロボット搭載の超本格競輪育成RPG。</p>
-      </div>
-      <div style="max-width:960px;margin:0 auto 14px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.34);"><picture><source srcset="assets/luxury/banners/banner_06_ginrin_sprint.webp" type="image/webp"><img src="assets/luxury/banners/banner_06_ginrin_sprint.png" alt="銀輪のSPRINT 全国43競輪場自己学習AI予想" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
-      <div id="ginrin-sprint"><div class="cp-card ginrin-card"><div class="cp-shine"></div><div class="cp-badge ginrin-badge-pill">COMING SOON // App Store 近日公開予定</div><picture><source srcset="assets/series/ginrin-sprint.webp" type="image/webp"><img class="cp-icon ginrin-icon" src="assets/series/ginrin-sprint.png" alt="銀輪のSPRINT〜KEIRINグランプリへの軌跡〜 公式アイコン" loading="lazy"></picture><div class="cp-body"><h3 class="cp-name">銀輪のSPRINT〜KEIRINグランプリへの軌跡〜</h3><p class="cp-catch">打鐘（ジャン）が鳴れば、勝負は1周半の極限スプリント——NJS規格フレーム・9車立てライン戦術・全国43競輪場自己学習AI予想ロボット搭載の超本格競輪育成RPG。</p><p class="slit-overview">養成所卒業（A級3班）からKEIRINグランプリ制覇・赤パンツ「S級S班」を目指す【レーサー育成モード】と、ゲーム内レースとは完全分離した【現実競輪専用・全国43競輪場自己学習AI予想ロボット（全機能開放）】が融合した本格シミュレーションRPG。</p><ul class="cp-feat slit-feat"><li>NJS規格フレーム＆全26種パーツ整備・ギア比調整（クロモリ／チタンハイブリッドフレーム、大ギア・小ギアの黄金比セッティング、シームレスタイヤ・クランク・スキル18種で脚質を極める）</li><li>9車立てライン戦術＆リアル物理バンクレース（333m／400m／500mカント特性、先行・捲り・差し・ブロック接触、打鐘からの1周半スプリントをリアル物理演算）</li><li>全国43競輪場対応「現実競輪専用・自己学習AI予想ロボット」（バンク直線長・カント・風向・ライン構成・選手スコアを多変量解析し、1R〜12R全着順から学習進化・3連単EV期待値を即時算出）</li><li>A3→A2→A1→S2→S1→赤パンツ「S級S班」昇格ロード（F2〜F1〜G3〜G2〜G1〜年末頂上決戦「KEIRINグランプリ」制覇＆6大エリアのリアル選手宿舎ライフ）</li></ul><div class="slit-gallery"><figure class="slit-shot"><img src="assets/series/ginrin-sprint-race.jpg" alt="9車立てライン戦術＆誘導員付きバンクレース" loading="lazy"><figcaption>9車立てライン戦術＆誘導員付きバンクレース</figcaption></figure><figure class="slit-shot"><img src="assets/series/ginrin-sprint-garage.jpg" alt="NJS規格フレーム＆全26種パーツ整備" loading="lazy"><figcaption>NJS規格フレーム＆全26種パーツ整備</figcaption></figure><figure class="slit-shot"><img src="assets/series/ginrin-sprint-ai.jpg" alt="全国43競輪場・自己学習AI予想ロボット" loading="lazy"><figcaption>全国43競輪場・自己学習AI予想ロボット</figcaption></figure><figure class="slit-shot"><img src="assets/series/ginrin-sprint-dorm.jpg" alt="タイトル画面＆赤パンツSS班への軌跡" loading="lazy"><figcaption>タイトル画面＆赤パンツSS班への軌跡</figcaption></figure></div><div class="cp-meta"><span>iOS / macOS（予定）</span><span>基本プレイ無料（予定）</span><span>Coming Soon</span><span>NJS整備 × 9車ライン戦術 × 43競輪場AI予想</span></div><div class="cp-actions"><div class="cp-status ginrin-cs-badge"><span class="cp-dot"></span><b>COMING SOON // App Store 近日公開予定</b><span class="cp-note">App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします</span></div><a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-ginrin-x">公式X @toppoki_pick で公開速報を受け取る ↗</a><a class="cp-web-btn" href="keiba-keirin.html" data-track="app-ginrin-spoke">競馬・競輪・公営競技AI解説＆ケリー計算へ →</a></div></div></div></div>
-    </section>
-
-    <section class="block">
-      <div class="sec-head">
-        <div class="orn" style="letter-spacing:.28em;font-size:.66rem;">PIXEL ART STUDIO</div>
-        <h2>新作ドット絵ゲーム — LUXE AVENUE - Tokyo（Web版 公開中・PCアプリ版 近日公開）</h2>
-        <p>超高級セレブ街ドット絵ライフ・シミュレーション。PC・iPhoneスマホのWebブラウザから今すぐ無料プレイ可能！PC（macOS）アプリ版も近日公開予定。</p>
-      </div>
-      <div style="max-width:960px;margin:0 auto 14px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.34);"><picture><source srcset="assets/luxury/banners/banner_08_luxe_avenue.webp" type="image/webp"><img src="assets/luxury/banners/banner_08_luxe_avenue.png" alt="LUXE AVENUE - Tokyo Web版公開中・PC版近日公開" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
-      <div id="luxe-avenue"><div class="cp-card luxe-card"><div class="cp-shine"></div><div class="cp-badge">新作ドット絵ライフ＆裏街ゲーム（Web版 公開中・PC/スマホ対応）</div><img class="cp-icon" src="assets/series/luxe-avenue.png" alt="LUXE AVENUE - Tokyo アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">LUXE AVENUE - Tokyo <span class="cp-jp">（リュクス・アベニュー）</span></h3><p class="luxe-mobile-notice">Webブラウザ版 今すぐプレイ可能（PC・iPhoneスマホ対応）</p><p class="cp-catch">表は超高級セレブ街、裏は白熱のサイバー攻防＆遊技場——高精細ドット絵で遊ぶ着せ替え・カプセルガチャ・ZERO-DAY ARENA No.2・PACHINKO PARLOR No.3 を完全収録！</p><ul class="cp-feat"><li>高精細ドット絵アバター着せ替え＆2種類のテーマ別カプセルガチャ（GALERIE CAPSULE）</li><li>白熱のリアルタイム・ハッカーバトル「ZERO-DAY ARENA No.2」搭載</li><li>88台稼働のネオン遊技場「PACHINKO PARLOR No.3」＆秘密の隠し部屋探索</li></ul><div class="cp-meta"><span>Webブラウザ版（PC・iPhoneスマホ対応）</span><span>PC（macOS）アプリ版 近日公開</span><span>基本プレイ無料</span></div><div class="cp-actions"><a class="cp-dl luxe-web-cta" href="https://luxe-avenue-tokyo.vercel.app/" target="_blank" rel="noopener" data-track="app-luxe-web">今すぐブラウザでプレイ（PC・スマホ対応） ↗</a><div class="cp-status luxe-mas-badge"><span class="cp-dot"></span><b>PC（macOS）アプリ版：近日公開予定（Coming Soon）</b><span class="cp-note">PC（macOS）アプリ版 近日公開予定｜Apple ID: 6848663995</span></div></div><div class="cp-links"><a href="https://luxe-avenue-tokyo.vercel.app/support.html" target="_blank" rel="noopener">サポート・FAQ</a><a href="https://luxe-avenue-tokyo.vercel.app/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></div></div></div></div>
-    </section>
-
-    <section class="block">
+    <section class="block" id="app-directory">
       <div class="sec-head">
         <div class="orn">◆ ◆ ◆</div>
-        <h2>公式プロダクト — 無料Web計算ツール＆iOSアプリ一覧</h2>
-        <p>ブラウザで今すぐ使える無料Web計算ツール・シミュレーター（登録不要・無料）と公式iOSアプリラインナップ。より詳しい計算機・実践解説・厳選比較は上の4専門ページ（fx-tools / keiba-keirin / toto-multi / slot-setup）でも公開しています。</p>
+        <h2>公式プロダクト 全8タイトル一覧</h2>
+        <p>各新作タイトルのスクリーンショット・詳細仕様は専用ページ（apps/*.html）に集約しています。</p>
       </div>
-      <div id="web-trial-section"><div id="web-trial-mount"><div class="wt-shell"><div class="wt-banner"><div class="wt-status-col"><span class="wt-pill"><i class="wt-dot"></i>FREE WEB TOOLS // 無料Web計算ツール＆シミュレーター公開中</span><span class="wt-deadline">登録不要・ブラウザで今すぐ使える4大分析ツール。さらに各専門ページで計算機と解説記事を常時公開しています。</span></div><div class="wt-spoke-quick"><a class="wt-sq" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener">KAIROS FX Web版 ↗</a><a class="wt-sq" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener">EQUUS AI Web版 ↗</a><a class="wt-sq" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener">STRIKER Web版 ↗</a><a class="wt-sq" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener">CROWN Web版 ↗</a></div><div class="wt-spoke-quick"><a class="wt-sq" href="fx-tools.html">FX計算</a><a class="wt-sq" href="keiba-keirin.html">競馬・競輪</a><a class="wt-sq" href="toto-multi.html">toto計算</a><a class="wt-sq" href="slot-setup.html">スロット・PC</a></div></div><p class="wt-bar-note">※ 各カードの「無料Webツールを開く ↗」からフルWeb版、「専門解説＆計算機 →」からロングテール解説＆厳選比較ページへ移動できます。</p></div></div></div>
-      <div class="apex-grid" id="apex-showcase"><div class="apex-card" id="kairos-fx" data-app-card="kairos"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><div class="preview-chip">APP PREVIEW // 30+通貨 × 9時間足</div><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="apex-web-btn" href="https://heaven-declined-roses-applies.trycloudflare.com" target="_blank" rel="noopener" data-track="card-web-fx">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="fx-tools.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" data-track="app-kairos">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#kairos-fx">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/kairos_fx_lab" target="_blank" rel="noopener">X @kairos_fx_lab をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/kairos_fx_data/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/fx-risk-reward-calculation.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：DMM FXで取引環境を準備 ▸</a></div><div class="apex-card" id="equus-ai" data-app-card="equus"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><div class="preview-chip">APP PREVIEW // 5大ファクター × ケリー配分</div><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" target="_blank" rel="noopener" data-track="card-web-keiba">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="keiba-keirin.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" data-track="app-equus">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#equus-ai">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/equus_ai_keiba" target="_blank" rel="noopener">X @equus_ai_keiba をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/equus_ai_keiba/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/keiba-expected-value-kelly.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：資産運用・投資基礎を無料でチェック ▸</a></div><div class="apex-card" id="striker-terminal" data-app-card="striker"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><div class="preview-chip">APP PREVIEW // AI勝敗確率 × マルチ最適化</div><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" target="_blank" rel="noopener" data-track="card-web-toto">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="toto-multi.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" data-track="app-striker">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#striker-terminal">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/striker_toto_ai" target="_blank" rel="noopener">X @striker_toto_ai をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/striker_toto_ai/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/toto-multi-optimization.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦 ▸</a></div><div class="apex-card" id="crown-counter" data-app-card="crown"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><div class="preview-chip">APP PREVIEW // 30φ設定推測 × 収支記録</div><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" target="_blank" rel="noopener" data-track="card-web-hanahana">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="slot-setup.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" data-track="app-crown">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#crown-counter">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/crown_slot30" target="_blank" rel="noopener">X @crown_slot30 をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/crown_slot30/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/30phi-okisuro-setting-guide.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：楽天ミュージック60日間無料キャンペーン ▸</a></div></div>
-      <div class="series-foot">※ 表示価格は予定です。審査完了後は上記ボタンが App Store 公式ダウンロードリンクへ自動切替されます。</div>
+      <div id="comedian-promo"></div>
+      <div id="suijo-no-slit" data-compact="1"></div>
+      <div id="ginrin-sprint" data-compact="1"></div>
+      <div id="luxe-avenue" data-compact="1"></div>
+      <div id="web-trial-section"><div id="web-trial-mount"></div></div>
+      <div class="apex-grid" id="apex-showcase"></div>
     </section>
 
-    <section class="block">
+    <!-- 総合ピックアップ TOP3（全41件カタログは専門4ページへ移動済み） -->
+    <section class="block" id="hub-top3" aria-label="厳選ピックアップ TOP3">
       <div class="sec-head">
         <div class="orn">◆ ◆ ◆</div>
-        <h2>アプリ公開までの間におすすめの公式サービス＆無料ツール</h2>
-        <p>各分析アプリ（FX・競馬/資金管理・サッカー・スロット待ち時間）の実践環境づくりに役立つ厳選提携サービスです（PR）。</p>
+        <h2>総合ピックアップ TOP3（PR）</h2>
+        <p>ジャンル別の全比較表・厳選サービス一覧は、専門4ページ（FX / 競馬・競輪 / toto / パチスロ・PC環境）へ集約しました。</p>
       </div>
-      <div class="bridge-grid">
-        <div class="bridge-card">
-          <span class="b-kicker">FOR KAIROS FX // 口座＆チャート準備</span>
-          <h3>DMM FX（取引手数料無料）</h3>
-          <p>KAIROS FX での30通貨ペア分析を実トレードへ活かすなら、業界最狭水準スプレッドの公式口座を先に用意しておくとスムーズです。</p>
-          <div class="b-ad">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow" target="_blank">
-              <img border="0" width="300" height="250" alt="DMM FX" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1">
-            </a>
-            <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt="">
-          </div>
-          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="nofollow noopener">DMM FX 公式キャンペーンを見る</a>
+      <div id="ad-catalog" data-mode="top3-only">
+        <div class="pick-grid">
+          <div class="pick-card top1" data-service="dmm_fx"><span class="pick-rank">TOP 1</span><div class="pick-body"><div class="pick-txt"><h4>DMM FX</h4><p class="pick-catch">業界トップクラスのスプレッドで初心者も安心。口座開設で取引ツールが充実。</p></div></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="nofollow sponsored noopener">無料で口座開設する →</a></div>
+          <div class="pick-card" data-service="rakuten_music"><span class="pick-rank">TOP 2</span><div class="pick-body"><div class="pick-txt"><h4>楽天ミュージック</h4><p class="pick-catch">7,000万曲以上を定額で楽しめる音楽ストリーミング。60日間無料キャンペーン中。</p></div></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" target="_blank" rel="nofollow sponsored noopener">60日間無料で試す →</a></div>
+          <div class="pick-card" data-service="matsui_ideco"><span class="pick-rank">TOP 3</span><div class="pick-body"><div class="pick-txt"><h4>松井証券 iDeCo</h4><p class="pick-catch">口座管理手数料無料のiDeCo。豊富な投資信託ラインナップで長期資産形成。</p></div></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" target="_blank" rel="nofollow sponsored noopener">iDeCoを始める →</a></div>
         </div>
-        <div class="bridge-card">
-          <span class="b-kicker">FOR EQUUS AI // 長期資金形成・投資</span>
-          <h3>松井証券 新NISA（管理手数料無料）</h3>
-          <p>資金配分（ケリー基準）の考え方を資産形成にも応用。NISA口座管理手数料無料で低コスト投信から堅実に運用を始められます。</p>
-          <div class="b-ad">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" rel="nofollow" target="_blank">
-              <img border="0" width="300" height="250" alt="松井証券 新NISA" src="https://www26.a8.net/svt/bgt?aid=261213625350&wid=002&eno=01&mid=s00000018318001107000&mc=1">
-            </a>
-            <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" alt="">
-          </div>
-          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" target="_blank" rel="nofollow noopener">松井証券 新NISA をチェック</a>
-        </div>
-        <div class="bridge-card">
-          <span class="b-kicker">FOR STRIKER TERMINAL // 試合ライブ観戦</span>
-          <h3>スカパー！（Jリーグ・欧州サッカー）</h3>
-          <p>toto予想や戦術データの精度を高めるなら全試合のライブ観戦が最短ルート。2ヶ月間無料・1chから選べる自由プランも人気です。</p>
-          <div class="b-ad">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" rel="nofollow" target="_blank">
-              <img border="0" width="300" height="250" alt="スカパー！" src="https://www23.a8.net/svt/bgt?aid=261213625689&wid=002&eno=01&mid=s00000019447001089000&mc=1">
-            </a>
-            <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" alt="">
-          </div>
-          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" target="_blank" rel="nofollow noopener">スカパー！詳細・キャンペーンを見る</a>
-        </div>
-        <div class="bridge-card">
-          <span class="b-kicker">FOR ALL USERS // 待機時間・作業BGM</span>
-          <h3>楽天ミュージック（60日間無料特典）</h3>
-          <p>相場監視やデータ分析・移動時間の集中力アップに。7,000万曲以上を60日間無料で試せる期間限定キャンペーン中です。</p>
-          <div class="b-ad">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" rel="nofollow" target="_blank">
-              <img border="0" width="300" height="250" alt="楽天ミュージック" src="https://www21.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001009000&mc=1">
-            </a>
-            <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" alt="">
-          </div>
-          <a class="b-btn" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" target="_blank" rel="nofollow noopener">60日間無料で試してみる</a>
-        </div>
+      </div>
+    </section>
+
+    <!-- 4ジャンル専門ガイド要約（全文は専門4ページへ移動済み） -->
+    <section class="block" id="hub-guides" aria-label="4ジャンル専門ガイド要約">
+      <div class="sec-head">
+        <div class="orn">◆ ◆ ◆</div>
+        <h2>4ジャンル専門ガイド＆無料計算ツール</h2>
+        <p>詳細な実践コラム・データ図解・FAQ・厳選比較表は、各テーマ専用の個別ページで公開しています。</p>
+      </div>
+      <div class="hub-guide-grid">
+        <a class="hub-guide-card" href="fx-tools.html">
+          <span class="gk">FX / FINANCE</span>
+          <h3>FX リスクリワード計算と資金管理の実践術</h3>
+          <p>損益比率1:2の設計、許容リスク1〜2%での適正ロット逆算、取引コスト込みの期待値検証を解説。無料計算機と厳選FX口座比較を掲載。</p>
+          <span class="go">FX専門ページ＆無料計算機へ →</span>
+        </a>
+        <a class="hub-guide-card" href="keiba-keirin.html">
+          <span class="gk">KEIBA / KEIRIN / BOAT</span>
+          <h3>競馬 期待値・ケリー基準配分と公営競技AI</h3>
+          <p>オッズと推定勝率から最適賭け率を算出するケリー基準、全国43競輪場バンク特性、新作AI育成RPG2部作の要点を集約。</p>
+          <span class="go">競馬・競輪専門ページへ →</span>
+        </a>
+        <a class="hub-guide-card" href="toto-multi.html">
+          <span class="gk">SOCCER / TOTO</span>
+          <h3>toto マルチ買い組み合わせ最適化ガイド</h3>
+          <p>ダブル・トリプルの買い目数と予算膨張を抑え、期待回収率を高める選び方を詳解。STRIKER TERMINAL＆観戦サービス比較付き。</p>
+          <span class="go">toto専門ページ＆計算機へ →</span>
+        </a>
+        <a class="hub-guide-card" href="slot-setup.html">
+          <span class="gk">SLOT 30φ / PC SETUP</span>
+          <h3>30φ沖スロ設定判別とトレードPC環境構築</h3>
+          <p>メダル規格の基礎から小役カウント・信頼区間の見方、マルチモニター中古PC・ドメイン・VPN環境の選び方までを整理。</p>
+          <span class="go">パチスロ・PC環境専門ページへ →</span>
+        </a>
       </div>
     </section>
 
@@ -1520,138 +1595,28 @@
     </section>
   </section>
 
-  <!-- ================= 02. 提携サービス比較・広告 ================= -->
-  <section class="mpanel" id="panel-ads" data-panel="ads">
-    <section class="block">
-      <div class="sec-head">
-        <div class="orn">◆ ◆ ◆</div>
-        <h2>提携サービス比較・広告カタログ</h2>
-        <p>金融・音楽・PC・決済・エンタメなど、厳選した提携サービスをランキング・比較表・カテゴリ別に掲載しています。</p>
-      </div>
-      <div id="ad-catalog"><div class="sec-head" style="margin-bottom:14px;"><h2 style="font-size:1.1rem;">厳選ピックアップ</h2><p>注目サービス TOP3 — 今もっともおすすめの提携案件</p></div><div class="pick-grid"><div class="pick-card top1" data-service="dmm_fx"><span class="pick-rank">TOP 1</span><div class="pick-body"><span class="bk" aria-hidden="true"><span class="bk-fb">DMM</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=fx.dmm.com&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><div class="pick-txt"><h4>DMM FX</h4><p class="pick-catch">業界トップクラスのスプレッドで初心者も安心。口座開設で取引ツールが充実。</p></div></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="noopener noreferrer">無料で口座開設する <span class="cta-arrow">→</span></a></div><div class="pick-card" data-service="rakuten_music"><span class="pick-rank">TOP 2</span><div class="pick-body"><span class="bk" aria-hidden="true"><span class="bk-fb">楽</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=music.rakuten.co.jp&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><div class="pick-txt"><h4>楽天ミュージック</h4><p class="pick-catch">7,000万曲以上を定額で楽しめる音楽ストリーミング。今なら無料期間の特典が充実。</p></div></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" target="_blank" rel="noopener noreferrer">60日間無料で試す <span class="cta-arrow">→</span></a></div><div class="pick-card" data-service="matsui_ideco"><span class="pick-rank">TOP 3</span><div class="pick-body"><span class="bk" aria-hidden="true"><span class="bk-fb">松井</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=matsui.co.jp&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><div class="pick-txt"><h4>松井証券 iDeCo</h4><p class="pick-catch">口座管理手数料無料のiDeCo。豊富な投資信託ラインナップで老後資金を準備。</p></div></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" target="_blank" rel="noopener noreferrer">iDeCoを始める <span class="cta-arrow">→</span></a></div></div><div class="sec-head" style="margin-bottom:14px;"><h2 style="font-size:1.1rem;">比較マトリクス</h2><p>料金・特徴・無料特典を一覧で比較 — ぴったりのサービスが見つかります</p></div><div class="matrix-wrap"><table class="matrix"><thead><tr><th>サービス</th><th>カテゴリ</th><th>料金・価格</th><th>主な特徴</th><th>無料特典・キャンペーン</th><th>リンク</th></tr></thead><tbody><tr data-service="dmm_fx"><td class="svc" data-label="サービス"><span class="rk-mini">RANK 01</span>DMM FX<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">金融・FX・投資</td><td data-label="料金・価格">取引手数料 無料</td><td data-label="主な特徴">30通貨ペア超・業界最狭水準スプレッド・高機能チャート</td><td data-label="無料特典">口座開設キャンペーン実施中（詳細は公式サイト）</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="matsui_ideco"><td class="svc" data-label="サービス"><span class="rk-mini">RANK 05</span>松井証券 iDeCo<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">金融・FX・投資</td><td data-label="料金・価格">口座管理手数料 無料</td><td data-label="主な特徴">iDeCo取扱ファンド多数・ネットで手続き完結・ロボアド相談可</td><td data-label="無料特典">口座開設キャンペーン実施中（詳細は公式サイト）</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="matsui_kabu"><td class="svc" data-label="サービス"><span class="rk-mini">RANK 06</span>松井証券 株式取引<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">金融・FX・投資</td><td data-label="料金・価格">現物株 手数料は約定代金に応じた体系</td><td data-label="主な特徴">1日定額プランあり・信用取引・IPO取扱も充実</td><td data-label="無料特典">口座開設キャンペーン実施中（詳細は公式サイト）</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="matsui_nisa"><td class="svc" data-label="サービス"><span class="rk-mini">RANK 07</span>松井証券 新NISA<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">金融・FX・投資</td><td data-label="料金・価格">NISA口座管理手数料 無料</td><td data-label="主な特徴">つみたて投資枠・成長投資枠の両方に対応・低コスト投信が豊富</td><td data-label="無料特典">口座開設キャンペーン実施中（詳細は公式サイト）</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="rakuten_music"><td class="svc" data-label="サービス"><span class="rk-mini">RANK 02</span>楽天ミュージック<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">音楽・サブスク</td><td data-label="料金・価格">月額980円（税込）</td><td data-label="主な特徴">60日間無料＋7,000万曲以上のフル機能</td><td data-label="無料特典">60日間無料キャンペーン実施中</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="pc_wrap"><td class="svc" data-label="サービス">PC WRAP<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">PC・デジタル</td><td data-label="料金・価格">中古PC 1万円台〜 / ゲーミングPC 10万円台〜</td><td data-label="主な特徴">厳選中古PC・自作PC・周辺機器の専門通販</td><td data-label="無料特典">初回購入クーポン・送料無料キャンペーン実施</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="sumaho_prepaid"><td class="svc" data-label="サービス">スマホプリペイド<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">ライフ・決済</td><td data-label="料金・価格">都度課金・プリペイド制</td><td data-label="主な特徴">スマホ完結・クレカ不要で利用開始</td><td data-label="無料特典">初回特典・キャンペーン実施中</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5WJSII+5IYS+61Z81" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="onamae"><td class="svc" data-label="サービス">お名前.com<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">PC・デジタル</td><td data-label="料金・価格">ドメイン .com 年額1,000円台〜</td><td data-label="主な特徴">国内シェアNo.1・豊富なTLD・取得と同時にサーバー設定可</td><td data-label="無料特典">ドメイン取得キャンペーン・初期費用割引実施中</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+230NRU+50+2HMT4H" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="expressvpn"><td class="svc" data-label="サービス">ExpressVPN<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">PC・デジタル</td><td data-label="料金・価格">月額1,000円台〜（プランにより変動）</td><td data-label="主な特徴">高速・安定接続／ノーログポリシー／最大8台同時接続</td><td data-label="無料特典">30日間返金保証・割引キャンペーン実施中</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BA1O4A+5JSS+5YZ75" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr><tr data-service="skyperfectv"><td class="svc" data-label="サービス">スカパー！<span class="pr-m">PR（広告）</span></td><td data-label="カテゴリ">動画配信・エンタメ</td><td data-label="料金・価格">基本プラン 月額4,000円台〜</td><td data-label="主な特徴">Jリーグ全試合・欧州サッカー・4K対応・見逃し配信</td><td data-label="無料特典">2ヶ月間無料キャンペーン実施中</td><td data-label="リンク"><a class="cta-gold sm" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" target="_blank" rel="noopener noreferrer">公式サイト <span class="cta-arrow">→</span></a></td></tr></tbody></table></div><div class="adcat-tabs adcat-tabs-top"><button class="adcat-tab active" data-tab="all">すべて</button><button class="adcat-tab" data-tab="finance">金融・FX・証券</button><button class="adcat-tab" data-tab="net">通信・ネット回線</button><button class="adcat-tab" data-tab="ent">エンタメ・音楽・VOD</button><button class="adcat-tab" data-tab="it">PC・サーバー・IT</button><button class="adcat-tab" data-tab="biz">ビジネス・ライフ</button></div><div class="adcat-search"><input id="adcat-q" type="search" autocomplete="off" placeholder="サービス名・キーワードで検索（例：FX・光回線・音楽）" value=""></div><div id="adcat-body"><p class="adcat-count">全41件中 6件を表示</p><div class="adcat-grid"><div class="adcat-card" data-service="dmm_fx"><span class="pr">PR（広告）</span><span class="badges"><span class="badge-r">RECOMMENDED</span></span><a class="ad-head" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="noopener noreferrer"><span class="bk" aria-hidden="true"><span class="bk-fb">DMM</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=fx.dmm.com&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><h4>DMM FX</h4></a><p class="catch">業界トップクラスのスプレッドで初心者も安心。口座開設で取引ツールが充実。</p><div class="ad-body"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt=""></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="noopener noreferrer">無料で口座開設する <span class="cta-arrow">→</span></a></div><div class="adcat-card" data-service="rakuten_music"><span class="pr">PR（広告）</span><span class="badges"><span class="badge-r">RECOMMENDED</span></span><a class="ad-head" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" target="_blank" rel="noopener noreferrer"><span class="bk" aria-hidden="true"><span class="bk-fb">楽</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=music.rakuten.co.jp&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><h4>楽天ミュージック</h4></a><p class="catch">7,000万曲以上を定額で楽しめる音楽ストリーミング。今なら無料期間の特典が充実。</p><div class="ad-body"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261213624678&wid=002&eno=01&mid=s00000027553001009000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" alt=""></div><div class="camp-tags"><span class="camp-tag">60日間無料</span><span class="camp-tag">スタンダード（初回30日無料）</span><span class="camp-tag">3か月分半額還元</span><span class="camp-tag">5と0のつく日 還元UP</span><span class="camp-tag">Nintendoプリカ特典</span></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ0+B7NXP6+5WLM+609HT" target="_blank" rel="noopener noreferrer">60日間無料で試す <span class="cta-arrow">→</span></a></div><div class="adcat-card" data-service="matsui_ideco"><span class="pr">PR（広告）</span><a class="ad-head" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" target="_blank" rel="noopener noreferrer"><span class="bk" aria-hidden="true"><span class="bk-fb">松井</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=matsui.co.jp&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><h4>松井証券 iDeCo</h4></a><p class="catch">口座管理手数料無料のiDeCo。豊富な投資信託ラインナップで老後資金を準備。</p><div class="ad-body"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261213625349&wid=002&eno=01&mid=s00000018318002010000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" alt=""></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5RSBOA+3XCC+BYT9D" target="_blank" rel="noopener noreferrer">iDeCoを始める <span class="cta-arrow">→</span></a></div><div class="adcat-card" data-service="matsui_kabu"><span class="pr">PR（広告）</span><a class="ad-head" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP" target="_blank" rel="noopener noreferrer"><span class="bk" aria-hidden="true"><span class="bk-fb">松井</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=matsui.co.jp&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><h4>松井証券 株式取引</h4></a><p class="catch">現物株は約定代金に応じた手数料体系。1日定額プランでコストを抑えたい方向け。</p><div class="ad-body"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261213625350&wid=002&eno=01&mid=s00000018318001068000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP" alt=""></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6CWQP" target="_blank" rel="noopener noreferrer">口座開設を申し込む <span class="cta-arrow">→</span></a></div><div class="adcat-card" data-service="matsui_nisa"><span class="pr">PR（広告）</span><a class="ad-head" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" target="_blank" rel="noopener noreferrer"><span class="bk" aria-hidden="true"><span class="bk-fb">松井</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=matsui.co.jp&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><h4>松井証券 新NISA</h4></a><p class="catch">新NISAの成長投資枠・つみたて投資枠に対応。低コスト投信で長期積立を。</p><div class="ad-body"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261213625350&wid=002&eno=01&mid=s00000018318001107000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" alt=""></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" target="_blank" rel="noopener noreferrer">新NISAを始める <span class="cta-arrow">→</span></a></div><div class="adcat-card" data-service="pc_wrap"><span class="pr">PR（広告）</span><span class="badges"><span class="badge-r">RECOMMENDED</span></span><a class="ad-head" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" target="_blank" rel="noopener noreferrer"><span class="bk" aria-hidden="true"><span class="bk-fb">PC</span><img class="bk-img" src="https://www.google.com/s2/favicons?domain=pcwrap.jp&amp;sz=128" alt="" loading="lazy" onerror="this.remove()"></span><h4>PC WRAP</h4></a><p class="catch">中古パソコンからハイエンドゲーミングPC、モニターまで豊富な品揃え。</p><div class="ad-body"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213625318&wid=002&eno=01&mid=s00000022569001006000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" alt=""></div><a class="cta-gold" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" target="_blank" rel="noopener noreferrer">商品ラインナップを見る <span class="cta-arrow">→</span></a></div></div><button class="gold-more" id="adcat-more">他の提携サービスをさらに見る（残り35件）</button></div></div>
-      <div class="disclaimer">
-        <b>【免責事項】</b>当サイト（APEX INSIGHT）は各提携企業・サービスの広告および公開情報を掲載する総合情報ポータルであり、掲載された外部サービスの内容・契約・取引・損害等について当サイト運営者は一切の責任を負いません。お申し込み・ご利用はご自身の判断と責任において各公式サイトをご確認ください。
-      </div>
-    </section>
-  </section>
-
-  <!-- ================= 03. 実践分析コラム ================= -->
-  <section class="mpanel genre-section" id="panel-columns" data-panel="columns">
-    <div class="sec-head">
-      <div class="orn">◆ ◆ ◆</div>
-      <h2>実践分析コラム</h2>
-      <p>検索で調べる人が多いテーマを、実際の分析手法とともにわかりやすく解説します。</p>
-    </div>
-    <div class="genre-grid">
-
-      <article class="genre-col">
-        <span class="gk">FX / FINANCE</span>
-        <h2>FX リスクリワード 計算の基本と実践術</h2>
-        <p>FXで安定した成績を残すには「リスクリワード（損益比率）」の管理が不可欠です。勝率が5割でも、リスクリワード1:2を維持できれば長期的にプラス収支を狙えます。本コラムでは計算方法から実践的な使い方までを解説します。</p>
-        <h3>リスクリワード比率とは？</h3>
-        <p>リスクリワードとは「想定利益 ÷ 想定損失」で求める損益のバランス指標です。例えば損切り幅が1万円、利確目標が3万円ならリスクリワードは1:3。数値が大きいほど少ない勝率でもトータルで勝てる設計になります。</p>
-        <h3>計算の手順と注意点</h3>
-        <p>エントリー前に「損切り位置」と「利確位置」をチャート上で決め、その値幅の比率を計算します。スプレッドやスリッページを含めた実質コストも差し引いて考えるのがコツ。根拠のない大きな利確幅は約定しにくいため、現実的なレンジで設定しましょう。</p>
-        <h3>期待値と組み合わせる考え方</h3>
-        <p>リスクリワードだけでなく「勝率×損益」の期待値で判断するのが上級者の手法です。KAIROS FX の損益シミュレーターを使えば、通貨ペアや時間軸ごとの想定収支を事前に試算でき、感覚ではなく数値でエントリー根拠を固められます。</p>
-        <span class="kw">FX リスクリワード 計算</span><span class="kw">損益シミュレーター</span><span class="kw">マルチ通貨分析</span>
-        <a class="app-link" href="articles/fx-risk-reward-calculation.html">リスクリワードの詳細解説を読む →</a>
-        <div class="ad-slot" data-affiliate="fx_dmm_300x250" data-track="ad-dmm-fx"><div class="ad-frame"><div class="ad-pr">PR（広告）</div><div class="ad-box size-300x250"><div class="ad-content"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261213622127&wid=001&eno=01&mid=s00000008903001069000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" alt=""></div></div></div></div>
-        <a class="app-link" href="#kairos-fx">KAIROS FX アプリ詳細を見る →</a>
-        <a class="app-link" href="fx-tools.html">FX リスクリワード計算機＆比較ページ →</a>
-        <a class="app-link" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener" data-track="col-web-fx">KAIROS FX Web版を今すぐ開く ↗</a>
-      </article>
-
-      <article class="genre-col">
-        <span class="gk">KEIBA / SPORTS</span>
-        <h2>競馬 期待値 資金配分の考え方</h2>
-        <p>競馬で長く資金を増やすには「期待値」に基づく資金配分が鉄則です。人気順のオッズと自身の勝率予測から期待値を算出し、配分を最適化する方法を解説します。</p>
-        <h3>期待値の計算方法</h3>
-        <p>期待値は「予想勝率 × 払戻金 − 1」で求められます。例えば勝率15%と予測した馬がオッズ10倍なら、期待値は 0.15×10−1＝+0.5（50%の期待リターン）。プラスの期待値を持つ馬券だけを買うのが基本戦略です。</p>
-        <h3>ケリー基準による資金配分</h3>
-        <p>期待値がプラスでも全額賭けるのは危険です。ケリー基準を使うと「資金の何%を賭けるべきか」を数学的に算出できます。分散を抑えつつ複利で増やす、現実的な資金管理の指針になります。</p>
-        <h3>5大ファクター分析との組み合わせ</h3>
-        <p>馬場・枠脚質・血統・騎手・ラップの5大ファクターを定量化すると、勝率予測の精度が上がります。EQUUS AI はこの分析をAIが自動化し、券種別の最適資金配分シミュレーションまで一括で行います。</p>
-        <span class="kw">競馬 期待値</span><span class="kw">資金配分</span><span class="kw">5大ファクター</span>
-        <a class="app-link" href="articles/keiba-expected-value-kelly.html">期待値・ケリー基準の詳細解説を読む →</a>
-        <a class="app-link" href="#equus-ai">EQUUS AI アプリ詳細を見る →</a>
-        <a class="app-link" href="keiba-keirin.html">競馬・競輪 ケリー基準計算＆AI比較ページ →</a>
-        <a class="app-link" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener" data-track="col-web-keiba">EQUUS AI Web版を今すぐ開く ↗</a>
-      </article>
-
-      <article class="genre-col">
-        <span class="gk">SOCCER / TOTO</span>
-        <h2>toto マルチ買い 組み合わせの最適化術</h2>
-        <p>スポーツくじ toto で注目される「マルチ買い」。的中率を上げられる一方で買い目が増え費用も膨らみます。期待値の観点から組み合わせを最適化する考え方を解説します。</p>
-        <h3>マルチ買いとは？</h3>
-        <p>マルチ買いは「本命以外の結果もカバーする」買い方です。1試合で2〜3通りの結果を組み合わせることで的中確率が上がりますが、買い目数は指数関数的に増加します。対象試合数と予想精度のバランスが重要です。</p>
-        <h3>組み合わせ数と費用の計算</h3>
-        <p>例えば5試合をすべてダブル（2通り）にすると買い目は2⁵＝32通り。費用は買い目数×1口料金で決まるため、マルチを増やすほど必要資金が跳ね上がります。的中時の払戻も分散するため、回収率で評価しましょう。</p>
-        <h3>的中率と回収率の両立</h3>
-        <p>大事なのは「的中率」だけでなく「期待回収率」です。AIが各試合の勝敗確率を算出し、どの試合をマルチにするかを最適化するのが STRIKER TERMINAL のマルチ買いオプティマイザー。toto・mini toto・totoGOAL に対応しています。</p>
-        <span class="kw">toto マルチ買い</span><span class="kw">組み合わせ</span><span class="kw">勝敗予想AI</span>
-        <a class="app-link" href="articles/toto-multi-optimization.html">マルチ買い最適化の詳細解説を読む →</a>
-        <a class="app-link" href="#striker-terminal">STRIKER TERMINAL アプリ詳細を見る →</a>
-        <a class="app-link" href="toto-multi.html">toto マルチ買い計算＆観戦比較ページ →</a>
-        <a class="app-link" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener" data-track="col-web-toto">STRIKER TERMINAL Web版を今すぐ開く ↗</a>
-      </article>
-
-      <article class="genre-col">
-        <span class="gk">SLOT / 30φ</span>
-        <h2>30φ 沖スロとは？メダル規格と設定判別の基礎</h2>
-        <p>「30φ（サンジュッパイ）」はパチスロのメダル直径が30ミリメートルである大判メダル規格のことです。沖スロ・ハナハナ・沖ドキなどに採用され、通常規格（25φ）とはメダルサイズもホールの貸し出し枚数の数え方も異なります。本コラムでは規格の違いから設定判別・小役カウントの実践までを解説します。</p>
-        <h3>30φと25φの違い</h3>
-        <p>パチスロのメダルには直径25mmの標準規格（25φ）と、直径30mmの大判規格（30φ）があります。30φは1枚あたりの面積が約1.44倍で、ホールによっては30φメダル1枚を25φ換算で扱うなど、枚数と交換率のルールは店舗ごとに異なります（「30枚貸し」という営業スタイルではありません）。筐体・島設備も30φ専用のものが多く、隣の25φ台とはメダルが混ざりません。</p>
-        <h3>設定判別におけるデータ分析の重要性</h3>
-        <p>沖スロ系はボーナス確率だけでなく、小役（スイカ・チャンス目など）の出現率が設定（1〜6）ごとに細かく設計されています。30φは1回の投資あたりのメダル枚数が多いため、同じ時間でも多くの回転数＝サンプル数を集められ、統計的な設定推測の精度が上がります。小役カウントと差枚数をリアルタイム記録し、理論値との乖離を追うのが鉄則です。</p>
-        <h3>打ち方とデータ管理</h3>
-        <p>打ちながら小役をカウントし、差枚数・収支を記録するのが設定判別の基本です。CROWN COUNTER は30φ対応の設定判別と小役カウンターを搭載し、履歴・収支を自動記録。ホールでのデータ管理が劇的に楽になります。</p>
-        <span class="kw">30φ 沖スロ</span><span class="kw">メダル規格</span><span class="kw">設定判別</span><span class="kw">小役カウント</span>
-        <a class="app-link" href="articles/30phi-okisuro-setting-guide.html">30φ設定判別の詳細解説を読む →</a>
-        <a class="app-link" href="#crown-counter">CROWN COUNTER アプリ詳細を見る →</a>
-        <a class="app-link" href="slot-setup.html">ハナハナ小役計算＆中古PC環境ページ →</a>
-        <a class="app-link" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener" data-track="col-web-hanahana">CROWN COUNTER Web版を今すぐ開く ↗</a>
-      </article>
-
-    </div>
-  </section>
-
   <nav class="footer-apps" aria-label="APEX INSIGHT アプリ一覧">
     <p class="footer-apps-title">APEX INSIGHT シリーズ 全8タイトル一覧</p>
     <div class="footer-apps-grid">
-      <a class="footer-app-link live" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="footer-app-comedian"><span> 舞台裏のフルレバ芸人</span><span class="footer-app-tag">App Store公開中 ↗</span></a>
-      <a class="footer-app-link" href="#suijo-no-slit"><span> 水上のSLIT〜賞金王への航跡〜</span><span class="footer-app-tag">近日公開予定</span></a>
-      <a class="footer-app-link" href="#ginrin-sprint"><span> 銀輪のSPRINT〜KEIRINグランプリへの軌跡〜</span><span class="footer-app-tag">近日公開予定</span></a>
-      <a class="footer-app-link" href="https://luxe-avenue-tokyo.vercel.app/" target="_blank" rel="noopener" data-track="footer-app-luxe"><span> LUXE AVENUE - Tokyo</span><span class="footer-app-tag">Web版公開中 ↗・PC版近日公開</span></a>
-      <a class="footer-app-link" href="#kairos-fx"><span>KAIROS FX</span><span class="footer-app-tag">審査中・Web版公開中</span></a>
-      <a class="footer-app-link" href="#equus-ai"><span>EQUUS AI</span><span class="footer-app-tag">審査中・Web版公開中</span></a>
-      <a class="footer-app-link" href="#striker-terminal"><span>STRIKER TERMINAL</span><span class="footer-app-tag">審査中・Web版公開中</span></a>
-      <a class="footer-app-link" href="#crown-counter"><span>CROWN COUNTER</span><span class="footer-app-tag">審査中・Web版公開中</span></a>
+      <a class="footer-app-link live" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="footer-app-comedian"><span>舞台裏のフルレバ芸人</span><span class="footer-app-tag">App Store配信中 ↗</span></a>
+      <a class="footer-app-link" href="apps/suijo-no-slit.html"><span>水上のSLIT〜賞金王への航跡〜</span><span class="footer-app-tag">専用ページ →</span></a>
+      <a class="footer-app-link" href="apps/ginrin-sprint.html"><span>銀輪のSPRINT〜KEIRINグランプリへの軌跡〜</span><span class="footer-app-tag">専用ページ →</span></a>
+      <a class="footer-app-link" href="apps/luxe-avenue.html"><span>LUXE AVENUE - Tokyo</span><span class="footer-app-tag">Web版公開中 →</span></a>
+      <a class="footer-app-link" href="fx-tools.html"><span>KAIROS FX</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
+      <a class="footer-app-link" href="keiba-keirin.html"><span>EQUUS AI</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
+      <a class="footer-app-link" href="toto-multi.html"><span>STRIKER TERMINAL</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
+      <a class="footer-app-link" href="slot-setup.html"><span>CROWN COUNTER</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
     </div>
     <div class="footer-nav-row" aria-label="4大専門Webサイト直接アクセス">
-      <div class="footer-nav-label">運営中の4大専門Webツールサイト（直接起動）</div>
+      <div class="footer-nav-label">期間限定・無料Web版 4大ツール（まもなく終了）</div>
       <a class="footer-nav-pill" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener">KAIROS FX Web版 ↗</a>
       <a class="footer-nav-pill" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener">EQUUS AI Web版 ↗</a>
       <a class="footer-nav-pill" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener">STRIKER TERMINAL Web版 ↗</a>
       <a class="footer-nav-pill" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener">CROWN COUNTER Web版 ↗</a>
     </div>
     <div class="footer-nav-row" aria-label="ジャンル別 専門4ページ">
-      <div class="footer-nav-label">ジャンル別 専門計算ツール＆厳選比較ページ（専門4ページ）</div>
-      <a class="footer-nav-pill" href="index.html">全Webツール＆アプリ一覧（トップ）</a>
+      <div class="footer-nav-label">ジャンル別 専門計算ツール＆厳選比較ページ</div>
+      <a class="footer-nav-pill" href="index.html">総合トップ</a>
       <a class="footer-nav-pill" href="fx-tools.html">FXツール・口座比較</a>
       <a class="footer-nav-pill" href="keiba-keirin.html">競馬・競輪AI</a>
       <a class="footer-nav-pill" href="toto-multi.html">サッカー・toto計算</a>

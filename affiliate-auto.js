@@ -105,6 +105,7 @@
   }
 
   function render() {
+    if (document.body && document.body.getAttribute("data-hub-mode") === "slim") return;
     var ads = allAds();
     if (!ads.length) return;
     clearOld();

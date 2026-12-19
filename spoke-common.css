@@ -252,8 +252,86 @@ a:hover { text-decoration: underline; }
   margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(212, 175, 55, 0.22);
   font-size: 0.75rem; color: var(--muted); text-align: center;
 }
+
+/* 期間限定・無料Web版 希少性フックバー */
+.scarcity-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 16px; margin: 14px 0 18px; border-radius: 12px;
+  border: 1px solid rgba(243, 229, 171, 0.5);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(11, 15, 25, 0.94));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+.scarcity-copy { flex: 1 1 280px; min-width: 0; }
+.scarcity-pill {
+  display: inline-block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em;
+  padding: 3px 10px; border-radius: 999px; color: #161105;
+  background: linear-gradient(180deg, #f3e5ab, #d4af37); margin-bottom: 5px;
+}
+.scarcity-copy p { margin: 0; font-size: 0.84rem; color: #e2e8f0; line-height: 1.55; }
+.scarcity-copy strong { color: #f3e5ab; }
+
+/* 専用アプリLP ギャラリー・仕様リスト・SNS通知・クロスプロモ */
+.app-shot-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px;
+}
+.app-shot {
+  margin: 0; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.34); background: rgba(6, 8, 13, 0.8);
+}
+.app-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.app-shot figcaption {
+  padding: 9px 12px; font-size: 0.78rem; color: #f3e5ab; text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+.app-spec-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0;
+}
+.app-spec-card {
+  padding: 14px; border-radius: 11px;
+  border: 1px solid rgba(212, 175, 55, 0.28); background: rgba(255, 255, 255, 0.025);
+}
+.app-spec-card .k {
+  display: block; font-size: 0.66rem; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 4px;
+}
+.app-spec-card b { display: block; font-size: 0.92rem; color: #f3e5ab; margin-bottom: 5px; }
+.app-spec-card p { margin: 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.55; }
+.app-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.app-meta-chip {
+  font-size: 0.73rem; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.36); color: #e2e8f0; background: rgba(212, 175, 55, 0.08);
+}
+.sns-notify-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.app-cross-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px;
+}
+.app-cross-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(255, 255, 255, 0.025);
+  color: var(--text); text-decoration: none;
+}
+.app-cross-card:hover { border-color: #f3e5ab; text-decoration: none; }
+.app-cross-head { display: flex; align-items: center; gap: 10px; }
+.app-cross-head img {
+  width: 42px; height: 42px; border-radius: 10px; object-fit: cover; flex: 0 0 42px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+.app-cross-head b { font-size: 0.88rem; color: #f3e5ab; line-height: 1.3; }
+.app-cross-card p { margin: 0; font-size: 0.78rem; color: #cbd5e1; line-height: 1.5; }
+.app-cross-go { margin-top: auto; font-size: 0.78rem; font-weight: 700; color: #d4af37; }
+.sp-col-article { margin-top: 10px; }
+.sp-col-article h3 { color: #f3e5ab; font-size: 0.98rem; margin: 16px 0 6px; }
+.sp-col-article p { margin: 0 0 10px; font-size: 0.88rem; color: #dbe2ea; line-height: 1.75; }
+.sp-bridge-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(11, 15, 25, 0.92));
+}
+.sp-bridge-cta p { margin: 0; font-size: 0.84rem; color: #e2e8f0; flex: 1 1 240px; }
+.sp-bridge-cta strong { color: #f3e5ab; }
 @media (max-width: 480px) {
   .sp-wrap { padding: 16px 12px 56px; }
   .sp-hero, .sp-sec { padding: 16px 14px; }
   .sp-nav-in { padding: 9px 12px; }
+  .app-shot-grid { grid-template-columns: 1fr; }
 }

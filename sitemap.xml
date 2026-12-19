@@ -54,6 +54,39 @@
     <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_12_toto_slot_site.png</image:loc><image:title>totoマルチ計算＆スロット・PC環境比較</image:title></image:image>
   </url>
   <url>
+    <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/apps/suijo-no-slit.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_07_suijo_no_slit.png</image:loc><image:title>水上のSLIT〜賞金王への航跡〜 公式バナー</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/suijo-slit-race.jpg</image:loc><image:title>0.01秒大時計＆リアル物理レース</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/suijo-slit-garage.jpg</image:loc><image:title>プロペラ叩き＆チルト整備場</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/suijo-slit-tatsu.jpg</image:loc><image:title>自己学習型AI予想屋・辰っちゃん</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/suijo-slit-dorm.jpg</image:loc><image:title>4大エリア＆リアル選手宿舎ライフ</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/apps/ginrin-sprint.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_06_ginrin_sprint.png</image:loc><image:title>銀輪のSPRINT〜KEIRINグランプリへの軌跡〜 公式バナー</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/ginrin-sprint-race.jpg</image:loc><image:title>9車立てライン戦術＆誘導員付きバンクレース</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/ginrin-sprint-garage.jpg</image:loc><image:title>NJS規格フレーム＆全26種パーツ整備</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/ginrin-sprint-ai.jpg</image:loc><image:title>全国43競輪場・自己学習AI予想ロボット</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/ginrin-sprint-dorm.jpg</image:loc><image:title>タイトル画面＆赤パンツSS班への軌跡</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/apps/luxe-avenue.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_08_luxe_avenue.png</image:loc><image:title>LUXE AVENUE - Tokyo 公式バナー</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/luxe-avenue-street.jpg</image:loc><image:title>表の超高級セレブ街＆メインストリート探索</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/luxe-avenue-wardrobe.jpg</image:loc><image:title>ドット絵アバター着せ替え＆GALERIE CAPSULE</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/luxe-avenue-arena.jpg</image:loc><image:title>ZERO-DAY ARENA No.2 対戦画面</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/series/luxe-avenue-parlor.jpg</image:loc><image:title>PACHINKO PARLOR No.3 遊技場画面</image:title></image:image>
+  </url>
+  <url>
     <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/articles/fx-risk-reward-calculation.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>

@@ -626,6 +626,17 @@
     var ads = catalogAds();
     if (!ads.length) return;
 
+    if (mount.getAttribute("data-mode") === "top3-only") {
+      mount.innerHTML = pickHtml(ads) +
+        '<div class="spoke-compare-strip">' +
+          '<a class="spoke-compare-link" href="fx-tools.html#spoke-comparison"><b>FX口座・ツール比較</b><span>厳選比較表を見る →</span></a>' +
+          '<a class="spoke-compare-link" href="keiba-keirin.html#spoke-comparison"><b>競馬・競輪・資金管理</b><span>厳選比較表を見る →</span></a>' +
+          '<a class="spoke-compare-link" href="toto-multi.html#spoke-comparison"><b>サッカー・toto観戦</b><span>厳選比較表を見る →</span></a>' +
+          '<a class="spoke-compare-link" href="slot-setup.html#spoke-comparison"><b>パチスロ・PC環境</b><span>厳選比較表を見る →</span></a>' +
+        '</div>';
+      return;
+    }
+
     var head = document.createElement("div");
     head.innerHTML = pickHtml(ads) + matrixHtml(ads);
 

@@ -132,11 +132,11 @@
     '<div class="wt-banner">' +
     '<div class="wt-status-col">' +
     '<span class="wt-pill"><i class="wt-dot"></i>' +
-      (anyOpen ? 'FREE WEB TOOLS // 無料Web計算ツール＆シミュレーター公開中' : 'APP STORE // 公式iOSアプリ版へ移行済み') +
+      (anyOpen ? 'LIMITED FREE WEB // 期間限定・無料Web版公開中（まもなく終了）' : 'APP STORE // 公式iOSアプリ版へ移行済み') +
     '</span>' +
     '<span class="wt-deadline">' +
       (anyOpen
-      ? '登録不要・ブラウザで今すぐ使える4大分析ツール。さらに各専門ページで計算機と解説記事を常時公開しています。'
+      ? 'App Store 正式版へ完全移行するため、ブラウザ無料Web版はまもなく公開終了となります。登録不要・今すぐ無料で全4大分析ツールをお試しください。'
       : '各アプリカードから公式 iOS アプリ（App Store）または各専門ページの内蔵無料計算ツールをご利用ください。') +
     '</span>' +
     '</div>' +
@@ -153,7 +153,7 @@
     '<a class="wt-sq" href="slot-setup.html">スロット・PC</a>' +
     '</div>' +
     '</div>' +
-    '<p class="wt-bar-note">※ 各カードの「無料Webツールを開く ↗」からフルWeb版、「専門解説＆計算機 →」からロングテール解説＆厳選比較ページへ移動できます。</p>' +
+    '<p class="wt-bar-note">※ 各カードの「今すぐ無料で試す ↗」からフルWeb版（期間限定公開）、「専門計算機・厳選比較 →」から解説＆比較ページへ移動できます。</p>' +
   '</div>';
   }
 
@@ -175,15 +175,16 @@
   /* appstore-config.js の appleId から自動生成（公開中＝直リンク / 審査中＝fallbackUrl） */
   var r = window.resolveAppStore
     ? window.resolveAppStore(app.id)
-    : { href: "", live: false, label: "App Store 近日公開（現在審査中）" };
+    : { href: "", live: false, label: "App Store 正式版へ移行準備中" };
   var webKey = APP_TO_WEB_KEY[app.id];
   var webApp = webKey && wt && wt.apps ? wt.apps[webKey] : null;
   var spokeMap = { kairos: "fx-tools.html", equus: "keiba-keirin.html", striker: "toto-multi.html", crown: "slot-setup.html" };
   var spokeHref = spokeMap[app.id] || "";
+  var webOpen = !!(webApp && !isAppTrialClosed(webApp, wt));
   var webBtn = "";
   if (webApp) {
-    if (!isAppTrialClosed(webApp, wt)) {
-    webBtn = '<a class="apex-web-btn" href="' + esc(webApp.url) + '" target="_blank" rel="noopener" data-track="card-web-' + esc(webKey) + '">無料Webツール・シミュレーターを開く ↗</a>';
+    if (webOpen) {
+    webBtn = '<a class="apex-web-btn" href="' + esc(webApp.url) + '" target="_blank" rel="noopener" data-track="card-web-' + esc(webKey) + '">今すぐ無料で試す（Web版起動） ↗</a>';
     } else {
     webBtn = '<div class="apex-web-ended">公式 iOS アプリ版へ移行（解説ページは常時公開中）</div>';
     }
@@ -196,18 +197,20 @@
   }).join("");
   var badge = r.live
     ? '<span class="cs-badge live">App Store 公開中</span>'
-    : '<span class="cs-badge">App Store 近日公開（Coming Soon）</span>';
+    : (webOpen
+      ? '<span class="cs-badge">期間限定・無料Web版公開中（まもなく終了）</span>'
+      : '<span class="cs-badge">App Store 正式版へ移行準備中</span>');
   var preview = app.previewLabel
     ? '<div class="preview-chip">' + esc(app.previewLabel) + '</div>'
     : "";
   var dl = r.live
     ? '<a class="dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-' + esc(app.id) + '">' + esc(r.label) + '</a>'
-    : '<a class="dl off" href="' + esc(r.href) + '" data-track="app-' + esc(app.id) + '">' + esc(r.label) + '</a>';
+    : '<span class="sup" style="opacity:.76;font-size:.72rem;">' + esc(r.label) + '</span>';
   var sup = app.support
     ? '<a class="sup" href="' + esc(app.support) + '">サポート・FAQ ／ ブックマーク案内</a>'
     : '<a class="sup" href="support.html">サポート・FAQ</a>';
   var partner = app.partnerCta
-    ? '<a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL(\'ads\');}">' + esc(app.partnerCta) + ' ▸</a>'
+    ? '<a class="sup partner-hint" href="' + esc((spokeHref ? spokeHref + "#spoke-comparison" : "#hub-top3")) + '">' + esc(app.partnerCta) + ' ▸</a>'
     : "";
   /* 公開前導線：公式SNSフォローでリリース通知 + Webコラムで今すぐ体験 */
   var notify = "";
@@ -252,12 +255,14 @@
   var action = r.live
   ? '<div class="cp-actions">' +
     '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeで入手 ↗</a>' +
-    '<a class="cp-web-btn" href="#direct-web-sites" data-track="app-comedian-web">無料Webツール＆全8アプリ一覧を見る →</a>' +
+    '<a class="cp-web-btn" href="apps/suijo-no-slit.html">新作『水上のSLIT』 →</a>' +
+    '<a class="cp-web-btn" href="apps/ginrin-sprint.html">新作『銀輪のSPRINT』 →</a>' +
+    '<a class="cp-web-btn" href="apps/luxe-avenue.html">『LUXE AVENUE』Web版 →</a>' +
     '</div>' +
-    '<p class="cp-release-note">Ver 1.0 配信準備完了・無料ダウンロード公開中（全8タイトル順次公開中）</p>'
+    '<p class="cp-release-note">Ver 1.0 配信準備完了・無料ダウンロード公開中（関連新作タイトルも個別ページで先行公開中）</p>'
   : '<div class="cp-status"><span class="cp-dot"></span><b>' +
-    esc(p.statusLabel || "iOSアプリ版 近日公開（現在 App Store 審査中）") + '</b><span class="cp-note">' +
-    esc(p.statusNote || "近日公開") + "</span></div>";
+    esc(p.statusLabel || "iOSアプリ版 正式移行準備中") + '</b><span class="cp-note">' +
+    esc(p.statusNote || "リリース準備中") + "</span></div>";
   mount.innerHTML =
   '<div class="cp-card">' +
     '<div class="cp-shine"></div>' +
@@ -279,6 +284,22 @@
   var mount = document.getElementById("luxe-avenue");
   var p = window.KAIRI_LUXE_PROMO;
   if (!mount || !p) return;
+  if (mount.getAttribute("data-compact") === "1") {
+    mount.innerHTML =
+      '<div class="hub-compact-card">' +
+        '<img src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' アイコン" width="60" height="60" loading="lazy">' +
+        '<div class="hub-compact-body">' +
+          '<span class="hub-compact-kicker">LIVE WEB GAME // PC &amp; iPhone</span>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<p>表はセレブ街、裏はサイバー攻防＆遊技場。No.01〜No.20完全統合のドット絵ゲームをブラウザで今すぐ無料プレイ可能。PC（macOS）アプリ版も準備中。</p>' +
+        '</div>' +
+        '<div class="hub-compact-actions">' +
+          '<a class="cp-dl luxe-web-cta" href="' + esc(p.webUrl) + '" target="_blank" rel="noopener" data-track="app-luxe-web">Web版プレイ ↗</a>' +
+          '<a class="cp-web-btn" href="apps/luxe-avenue.html">詳細・画面プレビュー →</a>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
   var r = window.resolveAppStore ? window.resolveAppStore("luxe") : { href: "", live: false };
   var feats = (p.features || []).map(function (f) {
   return "<li>" + esc(f) + "</li>";
@@ -322,6 +343,21 @@
   var mount = document.getElementById("suijo-no-slit");
   var p = window.KAIRI_SLIT_PROMO;
   if (!mount || !p) return;
+  if (mount.getAttribute("data-compact") === "1") {
+    mount.innerHTML =
+      '<div class="hub-compact-card">' +
+        '<img src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' 公式アイコン" width="60" height="60" loading="lazy">' +
+        '<div class="hub-compact-body">' +
+          '<span class="hub-compact-kicker">BOAT RACE AI RPG // RELEASE PREVIEW</span>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<p>0.01秒大時計・プロペラ整備・引き波物理演算と自己学習AI予想屋「辰っちゃん」を搭載した超本格ボートレース育成RPG。</p>' +
+        '</div>' +
+        '<div class="hub-compact-actions">' +
+          '<a class="cp-web-btn" href="apps/suijo-no-slit.html">詳細・画面プレビューを見る →</a>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
   var r = window.resolveAppStore ? window.resolveAppStore("slit") : { href: "", live: false };
   var feats = (p.features || []).map(function (f) {
   return "<li>" + esc(f) + "</li>";
@@ -366,6 +402,21 @@
   var mount = document.getElementById("ginrin-sprint");
   var p = window.KAIRI_GINRIN_PROMO;
   if (!mount || !p) return;
+  if (mount.getAttribute("data-compact") === "1") {
+    mount.innerHTML =
+      '<div class="hub-compact-card">' +
+        '<picture><source srcset="' + esc(p.iconWebp || p.icon) + '" type="image/webp"><img src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' 公式アイコン" width="60" height="60" loading="lazy"></picture>' +
+        '<div class="hub-compact-body">' +
+          '<span class="hub-compact-kicker">KEIRIN 43-VELODROME AI RPG // RELEASE PREVIEW</span>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<p>NJS規格フレーム整備・9車立てライン戦術・全国43競輪場自己学習AI予想ロボット搭載の超本格競輪育成RPG。</p>' +
+        '</div>' +
+        '<div class="hub-compact-actions">' +
+          '<a class="cp-web-btn" href="apps/ginrin-sprint.html">詳細・画面プレビューを見る →</a>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
   var r = window.resolveAppStore ? window.resolveAppStore("ginrin") : { href: "", live: false };
   var feats = (p.features || []).map(function (f) {
   return "<li>" + esc(f) + "</li>";

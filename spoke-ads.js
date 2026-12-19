@@ -63,12 +63,14 @@
   }
 
   function syncWebToolLink() {
-    var btn = document.querySelector("[data-web-trial-key]");
-    if (!btn || !window.KAIRI_WEB_TRIAL || !window.KAIRI_WEB_TRIAL.apps) return;
-    var k = btn.getAttribute("data-web-trial-key");
-    var app = window.KAIRI_WEB_TRIAL.apps[k];
-    if (app && app.url && /^https:\/\//i.test(app.url)) {
-      btn.setAttribute("href", app.url);
+    if (!window.KAIRI_WEB_TRIAL || !window.KAIRI_WEB_TRIAL.apps) return;
+    var btns = document.querySelectorAll("[data-web-trial-key]");
+    for (var i = 0; i < btns.length; i++) {
+      var k = btns[i].getAttribute("data-web-trial-key");
+      var app = window.KAIRI_WEB_TRIAL.apps[k];
+      if (app && app.url && /^https:\/\//i.test(app.url)) {
+        btns[i].setAttribute("href", app.url);
+      }
     }
   }
 

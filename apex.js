@@ -141,6 +141,12 @@
             '</span>' +
           '</div>' +
           '<div class="wt-spoke-quick">' +
+            '<a class="wt-sq" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener">KAIROS FX Web版 ↗</a>' +
+            '<a class="wt-sq" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener">EQUUS AI Web版 ↗</a>' +
+            '<a class="wt-sq" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener">STRIKER Web版 ↗</a>' +
+            '<a class="wt-sq" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener">CROWN Web版 ↗</a>' +
+          '</div>' +
+          '<div class="wt-spoke-quick">' +
             '<a class="wt-sq" href="fx-tools.html">FX計算</a>' +
             '<a class="wt-sq" href="keiba-keirin.html">競馬・競輪</a>' +
             '<a class="wt-sq" href="toto-multi.html">toto計算</a>' +
@@ -157,6 +163,7 @@
   window.APEX_RENDER_WEB_TRIAL = function () {
     renderWebTrial();
     renderShowcase();
+    syncWebTrialLinks();
   };
 
   function renderShowcase() {
@@ -245,9 +252,9 @@
     var action = r.live
       ? '<div class="cp-actions">' +
           '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeで入手 ↗</a>' +
-          '<a class="cp-web-btn" href="#web-trial-section" data-track="app-comedian-web">他5アプリの期間限定Web版を無料体験 →</a>' +
+          '<a class="cp-web-btn" href="#direct-web-sites" data-track="app-comedian-web">無料Webツール＆全8アプリ一覧を見る →</a>' +
         '</div>' +
-        '<p class="cp-release-note">🎉 Ver 1.0 配信準備完了・無料ダウンロード公開中（他5タイトルも順次リリース予定）</p>'
+        '<p class="cp-release-note">🎉 Ver 1.0 配信準備完了・無料ダウンロード公開中（全8タイトル順次公開中）</p>'
       : '<div class="cp-status"><span class="cp-dot"></span><b>' +
           esc(p.statusLabel || "iOSアプリ版 近日公開（現在 App Store 審査中）") + '</b><span class="cp-note">' +
           esc(p.statusNote || "近日公開") + "</span></div>";
@@ -335,6 +342,7 @@
             esc(p.statusLabel || "COMING SOON // App Store 近日公開予定") + '</b><span class="cp-note">' +
             esc(p.statusNote || "App Store 近日リリース") + '</span></div>' +
           '<a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-slit-x">公式X @toppoki_pick で公開速報を受け取る ↗</a>' +
+          '<a class="cp-web-btn" href="keiba-keirin.html" data-track="app-slit-spoke">📊 競馬・競輪・公営競技AI解説＆ケリー計算へ →</a>' +
         '</div>';
     mount.innerHTML =
       '<div class="cp-card slit-card">' +
@@ -381,6 +389,7 @@
             esc(p.statusLabel || "COMING SOON // App Store 近日公開予定") + '</b><span class="cp-note">' +
             esc(p.statusNote || "App Store 近日リリース") + '</span></div>' +
           '<a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-ginrin-x">公式X @toppoki_pick で公開速報を受け取る ↗</a>' +
+          '<a class="cp-web-btn" href="keiba-keirin.html" data-track="app-ginrin-spoke">📊 競馬・競輪・公営競技AI解説＆ケリー計算へ →</a>' +
         '</div>';
     mount.innerHTML =
       '<div class="cp-card ginrin-card">' +
@@ -415,6 +424,20 @@
     }
   }
 
+  /* ---- 全ページの [data-web-trial-key] リンクを web-apps-state.js に自動同期 ---- */
+  function syncWebTrialLinks() {
+    var wt = window.KAIRI_WEB_TRIAL;
+    if (!wt || !wt.apps) return;
+    var els = document.querySelectorAll("[data-web-trial-key]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-web-trial-key");
+      var app = wt.apps[k];
+      if (app && app.url && /^https:\/\//i.test(app.url)) {
+        els[i].setAttribute("href", app.url);
+      }
+    }
+  }
+
   function boot() {
     renderWebTrial();
     renderShowcase();
@@ -423,6 +446,7 @@
     renderGinrinPromo();
     renderLuxePromo();
     syncAppLinks();
+    syncWebTrialLinks();
     trackPV();
     trackClicks();
     if (!window.__APEX_PRERENDER__ && !webTrialTimer) {

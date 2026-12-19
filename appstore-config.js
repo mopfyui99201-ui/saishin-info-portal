@@ -104,7 +104,7 @@ window.KAIRI_COMEDIAN_PROMO = {
   ],
   meta: ["iOS / iPadOS", "無料", "App Store 公開中", "全11話"],
   statusLabel: "App Store 正式配信中（Ver 1.0 公開中）",
-  statusNote: "iOS / iPadOS 向け無料配信中（Apple ID: 6846773171）｜他5タイトルも順次公開予定",
+  statusNote: "iOS / iPadOS 向け無料配信中（Apple ID: 6846773171）｜全8タイトル体制で順次公開中（無料Webツール＆新作も展開中）",
   previewStats: ["全11話・1話3分", "放置収益システム", "4大シミュレーター内蔵"]
 };
 

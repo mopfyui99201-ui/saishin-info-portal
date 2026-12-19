@@ -83,6 +83,13 @@ window.KAIRI_WEB_TRIAL = {
       "anchor": "suijo-no-slit",
       "status": "soon",
       "label": "App Store 近日公開"
+    },
+    "ginrin": {
+      "name": "銀輪のSPRINT〜KEIRINグランプリへの軌跡〜",
+      "icon": "assets/series/ginrin-sprint.png",
+      "anchor": "ginrin-sprint",
+      "status": "soon",
+      "label": "App Store 近日公開"
     }
   }
 };

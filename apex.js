@@ -394,6 +394,52 @@
       '</div>';
   }
 
+  /* ---- 特設プロモーション（新作アプリ『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』） ---- */
+  function renderGinrinPromo() {
+    var mount = document.getElementById("ginrin-sprint");
+    var p = window.KAIRI_GINRIN_PROMO;
+    if (!mount || !p) return;
+    var r = window.resolveAppStore ? window.resolveAppStore("ginrin") : { href: "", live: false };
+    var feats = (p.features || []).map(function (f) {
+      return "<li>" + esc(f) + "</li>";
+    }).join("");
+    var meta = (p.meta || []).map(function (m) {
+      return "<span>" + esc(m) + "</span>";
+    }).join("");
+    var gallery = (p.previews || []).map(function (pv) {
+      return '<figure class="slit-shot">' +
+        '<img src="' + esc(pv.src) + '" alt="' + esc(pv.cap) + '" loading="lazy">' +
+        '<figcaption>' + esc(pv.cap) + '</figcaption>' +
+      '</figure>';
+    }).join("");
+    var iconHtml = p.iconWebp
+      ? '<picture><source srcset="' + esc(p.iconWebp) + '" type="image/webp"><img class="cp-icon ginrin-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' 公式アイコン" loading="lazy"></picture>'
+      : '<img class="cp-icon ginrin-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' 公式アイコン" loading="lazy">';
+    var action = r.live
+      ? '<div class="cp-actions"><a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-ginrin">App Storeでダウンロード（公開中）</a></div>'
+      : '<div class="cp-actions">' +
+          '<div class="cp-status ginrin-cs-badge"><span class="cp-dot"></span><b>' +
+            esc(p.statusLabel || "COMING SOON // App Store 近日公開予定") + '</b><span class="cp-note">' +
+            esc(p.statusNote || "App Store 近日リリース") + '</span></div>' +
+          '<a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-ginrin-x">公式X @toppoki_pick で公開速報を受け取る ↗</a>' +
+        '</div>';
+    mount.innerHTML =
+      '<div class="cp-card ginrin-card">' +
+        '<div class="cp-shine"></div>' +
+        '<div class="cp-badge ginrin-badge-pill">🚴 ' + esc(p.label || "COMING SOON // App Store 近日公開予定") + '</div>' +
+        iconHtml +
+        '<div class="cp-body">' +
+          '<h3 class="cp-name">' + esc(p.name) + '</h3>' +
+          '<p class="cp-catch">' + esc(p.catch) + '</p>' +
+          (p.overview ? '<p class="slit-overview">' + esc(p.overview) + '</p>' : '') +
+          '<ul class="cp-feat slit-feat">' + feats + '</ul>' +
+          (gallery ? '<div class="slit-gallery">' + gallery + '</div>' : '') +
+          '<div class="cp-meta">' + meta + '</div>' +
+          action +
+        '</div>' +
+      '</div>';
+  }
+
   /* ---- コラム等の静的アプリリンク（[data-app]）も一元管理に連動 ---- */
   function syncAppLinks() {
     if (!window.resolveAppStore) return;
@@ -415,6 +461,7 @@
     renderShowcase();
     renderComedianPromo();
     renderSlitPromo();
+    renderGinrinPromo();
     renderLuxePromo();
     syncAppLinks();
     trackPV();

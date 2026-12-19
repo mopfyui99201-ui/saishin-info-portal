@@ -1,5 +1,5 @@
 /* =========================================================================
- * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全7アプリ）
+ * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全8アプリ）
  * =========================================================================
  *  ★★★ 審査通過後にやることは、たった1つ ★★★
  *  ─────────────────────────────────────────────
@@ -17,7 +17,7 @@
  *    そちらが優先して使用されます（AETHER COMMAND の一括反映が自動で入稿）。
  * ========================================================================= */
 
-/* ★ここ1箇所を書き換えるだけで全7アプリの App Store リンクが一括反映されます★ */
+/* ★ここ1箇所を書き換えるだけで全8アプリの App Store リンクが一括反映されます★ */
 window.KAIRI_APPS_META = {
   /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.comedianprobability / Apple ID: 6846773171） */
   comedian: { appleId: "6846773171", url: "https://apps.apple.com/jp/app/id6846773171", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
@@ -32,7 +32,9 @@ window.KAIRI_APPS_META = {
   /* 6. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
   crown:    { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" },
   /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Coming Soon） */
-  slit:     { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#suijo-no-slit" }
+  slit:     { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#suijo-no-slit" },
+  /* 8. 『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』（超本格競輪育成＆全国43競輪場AI予想RPG / Coming Soon） */
+  ginrin:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#ginrin-sprint" }
 };
 
 /* =========================================================================
@@ -151,6 +153,33 @@ window.KAIRI_SLIT_PROMO = {
     { src: "assets/series/suijo-slit-garage.jpg", cap: "プロペラ叩き＆チルト整備場" },
     { src: "assets/series/suijo-slit-tatsu.jpg", cap: "自己学習型AI予想屋・辰っちゃん" },
     { src: "assets/series/suijo-slit-dorm.jpg", cap: "4大エリア＆リアル選手宿舎ライフ" }
+  ],
+  statusLabel: "COMING SOON // App Store 近日公開予定",
+  statusNote: "App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします"
+};
+
+/* =========================================================================
+ * 新作アプリ『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』特設プロモーション設定
+ * ========================================================================= */
+window.KAIRI_GINRIN_PROMO = {
+  name: "銀輪のSPRINT〜KEIRINグランプリへの軌跡〜",
+  label: "COMING SOON // App Store 近日公開予定",
+  icon: "assets/series/ginrin-sprint.png",
+  iconWebp: "assets/series/ginrin-sprint.webp",
+  catch: "打鐘（ジャン）が鳴れば、勝負は1周半の極限スプリント——NJS規格フレーム・9車立てライン戦術・全国43競輪場自己学習AI予想ロボット搭載の超本格競輪育成RPG。",
+  overview: "養成所卒業（A級3班）からKEIRINグランプリ制覇・赤パンツ「S級S班」を目指す【レーサー育成モード】と、ゲーム内レースとは完全分離した【現実競輪専用・全国43競輪場自己学習AI予想ロボット（全機能開放）】が融合した本格シミュレーションRPG。",
+  features: [
+    "NJS規格フレーム＆全26種パーツ整備・ギア比調整（クロモリ／チタンハイブリッドフレーム、大ギア・小ギアの黄金比セッティング、シームレスタイヤ・クランク・スキル18種で脚質を極める）",
+    "9車立てライン戦術＆リアル物理バンクレース（333m／400m／500mカント特性、先行・捲り・差し・ブロック接触、打鐘からの1周半スプリントをリアル物理演算）",
+    "全国43競輪場対応「現実競輪専用・自己学習AI予想ロボット」（バンク直線長・カント・風向・ライン構成・選手スコアを多変量解析し、1R〜12R全着順から学習進化・3連単EV期待値を即時算出）",
+    "A3→A2→A1→S2→S1→赤パンツ「S級S班」昇格ロード（F2〜F1〜G3〜G2〜G1〜年末頂上決戦「KEIRINグランプリ」制覇＆6大エリアのリアル選手宿舎ライフ）"
+  ],
+  meta: ["iOS / macOS（予定）", "基本プレイ無料（予定）", "Coming Soon", "NJS整備 × 9車ライン戦術 × 43競輪場AI予想"],
+  previews: [
+    { src: "assets/series/ginrin-sprint-race.jpg", cap: "9車立てライン戦術＆誘導員付きバンクレース" },
+    { src: "assets/series/ginrin-sprint-garage.jpg", cap: "NJS規格フレーム＆全26種パーツ整備" },
+    { src: "assets/series/ginrin-sprint-ai.jpg", cap: "全国43競輪場・自己学習AI予想ロボット" },
+    { src: "assets/series/ginrin-sprint-dorm.jpg", cap: "タイトル画面＆赤パンツSS班への軌跡" }
   ],
   statusLabel: "COMING SOON // App Store 近日公開予定",
   statusNote: "App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします"

@@ -452,6 +452,36 @@
   }
   .release-bar-cta.slit-new:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
+  /* ---- 新作ドット絵競輪RPG『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』特設カード ---- */
+  #ginrin-sprint { max-width: 960px; margin: 0 auto; }
+  .cp-card.ginrin-card {
+    background:
+      radial-gradient(115% 120% at 90% 8%, rgba(220,38,38,.20), transparent 52%),
+      radial-gradient(95% 110% at 8% 92%, rgba(212,175,55,.22), transparent 55%),
+      linear-gradient(155deg, rgba(11,14,28,.98), rgba(5,7,16,.98));
+    border: 1.5px solid rgba(212,175,55,.72);
+    box-shadow: 0 22px 58px rgba(0,0,0,.64), 0 0 38px rgba(220,38,38,.14), inset 0 1px 0 rgba(240,214,138,.28);
+  }
+  .ginrin-badge-pill {
+    background: linear-gradient(90deg, #6e1118, #a61c26 52%, #b88c24);
+    color: #fff6dc;
+    border: 1px solid rgba(240,214,138,.76);
+    letter-spacing: .09em;
+  }
+  .cp-icon.ginrin-icon {
+    border-radius: 22px;
+    border: 2px solid rgba(240,214,138,.76);
+    box-shadow: 0 10px 28px rgba(0,0,0,.58), 0 0 24px rgba(220,38,38,.26);
+  }
+  .ginrin-cs-badge { padding: 10px 14px; border-color: rgba(220,38,38,.62); }
+  .release-bar-cta.ginrin-new {
+    background: linear-gradient(180deg, #8b1620, #4a0b12);
+    color: #fff3cf !important;
+    border: 1px solid rgba(240,214,138,.8);
+    box-shadow: 0 6px 18px rgba(220,38,38,.26);
+  }
+  .release-bar-cta.ginrin-new:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
   /* ---- 新作ドット絵ゲーム『LUXE AVENUE - Tokyo』特設カード ---- */
   #luxe-avenue { max-width: 960px; margin: 0 auto; }
   .cp-card.luxe-card {
@@ -1083,8 +1113,9 @@
         <div class="release-bar-actions">
           <a class="release-bar-cta" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="hero-app-comedian">🎉『舞台裏のフルレバ芸人』App Store正式リリース ↗</a>
           <a class="release-bar-cta slit-new" href="#suijo-no-slit" data-track="hero-app-slit">🚤 新作『水上のSLIT〜賞金王への航跡〜』近日公開予定！</a>
+          <a class="release-bar-cta ginrin-new" href="#ginrin-sprint" data-track="hero-app-ginrin">🚴 新作『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』近日公開予定！</a>
         </div>
-        <p class="release-bar-sub">第1弾『舞台裏のフルレバ芸人』配信開始！新作『水上のSLIT〜賞金王への航跡〜』近日公開予定＆他5タイトル（LUXE AVENUE / KAIROS FX / EQUUS AI / STRIKER TERMINAL / CROWN COUNTER）も順次公開・Web版無料体験中</p>
+        <p class="release-bar-sub">全8タイトル体制へ拡張！第1弾『舞台裏のフルレバ芸人』配信開始！新作『水上のSLIT』『銀輪のSPRINT』近日公開予定＆他5タイトル（LUXE AVENUE / KAIROS FX / EQUUS AI / STRIKER TERMINAL / CROWN COUNTER）も順次公開・Web版無料体験中</p>
       </div>
       <div class="rule"></div>
     </header>
@@ -1105,6 +1136,15 @@
         <p>コンマ01秒のスリットに人生を賭けろ！整備・自己学習AI予想・リアル物理レースが融合した超本格ボートレース育成RPG。</p>
       </div>
       <div id="suijo-no-slit"><div class="cp-card slit-card"><div class="cp-shine"></div><div class="cp-badge slit-badge-pill">🚤 COMING SOON // App Store 近日公開予定</div><img class="cp-icon slit-icon" src="assets/series/suijo-no-slit.png" alt="水上のSLIT〜賞金王への航跡〜 公式アイコン" loading="lazy"><div class="cp-body"><h3 class="cp-name">水上のSLIT〜賞金王への航跡〜</h3><p class="cp-catch">コンマ01秒のスリットに人生を賭けろ！整備・予想・リアル物理レースが融合した、超本格ボートレース育成RPG。</p><p class="slit-overview">実際のボートレース（競艇）のルール・物理演算・選手生活をドット絵の世界で徹底再現した本格シミュレーション＆育成RPG。新人レーサーとして頂点の「賞金王（SGグランプリ制覇）」を目指す【レーサーモード】と、自己学習するAI予想屋「辰っちゃん」と共に展開を読み解き舟券で一攫千金を狙う【レース予想モード】の2つの楽しみ方が融合。</p><ul class="cp-feat slit-feat"><li>本物のボートレースを完全再現したリアル物理＆整備システム（気温・水温・風速を読むプロペラ叩き、チルト角度 -0.5°〜+3.0°、部品交換、大時計0.01秒勝負とフライングF休み、イン逃げ・差し・まくり・まくり差し・引き波キャビテーション演算）</li><li>現実レベルの分析＆自己学習する「AI予想屋・辰っちゃん」（展示タイム4種・モーター2連率・平均ST・風向風速・進入予想を多変量解析し、レース結果から学習進化する3連単・期待値ロジック）</li><li>4つの広大なエリアとリアルな選手宿舎ライフ（「選手宿舎」「整備場」「競艇場ピット・水面」「一般スタンド・舟券場」探索、体力・睡眠不足度・入浴経過日数管理＆3日未入浴でハエが湧くリアル仕様）</li><li>半年ごとの級別審査＆グレード制覇ロード（B2→B1→A2→A1昇格、一般戦〜G3〜G2〜G1〜年末頂上決戦「SGグランプリ」制覇）</li></ul><div class="slit-gallery"><figure class="slit-shot"><img src="assets/series/suijo-slit-race.jpg" alt="0.01秒大時計＆リアル物理レース" loading="lazy"><figcaption>0.01秒大時計＆リアル物理レース</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-garage.jpg" alt="プロペラ叩き＆チルト整備場" loading="lazy"><figcaption>プロペラ叩き＆チルト整備場</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-tatsu.jpg" alt="自己学習型AI予想屋・辰っちゃん" loading="lazy"><figcaption>自己学習型AI予想屋・辰っちゃん</figcaption></figure><figure class="slit-shot"><img src="assets/series/suijo-slit-dorm.jpg" alt="4大エリア＆リアル選手宿舎ライフ" loading="lazy"><figcaption>4大エリア＆リアル選手宿舎ライフ</figcaption></figure></div><div class="cp-meta"><span>iOS / macOS（予定）</span><span>基本プレイ無料（予定）</span><span>Coming Soon</span><span>レーサー育成 × AI舟券予想</span></div><div class="cp-actions"><div class="cp-status slit-cs-badge"><span class="cp-dot"></span><b>COMING SOON // App Store 近日公開予定</b><span class="cp-note">App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします</span></div><a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-slit-x">公式X @toppoki_pick で公開速報を受け取る ↗</a></div></div></div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="orn">🚴 🚴 🚴</div>
+        <h2>新作タイトル — 銀輪のSPRINT〜KEIRINグランプリへの軌跡〜（近日公開予定）</h2>
+        <p>打鐘（ジャン）が鳴れば、1周半の極限スプリント！NJS規格フレーム・9車立てライン戦術・全国43競輪場自己学習AI予想ロボット搭載の超本格競輪育成RPG。</p>
+      </div>
+      <div id="ginrin-sprint"><div class="cp-card ginrin-card"><div class="cp-shine"></div><div class="cp-badge ginrin-badge-pill">🚴 COMING SOON // App Store 近日公開予定</div><picture><source srcset="assets/series/ginrin-sprint.webp" type="image/webp"><img class="cp-icon ginrin-icon" src="assets/series/ginrin-sprint.png" alt="銀輪のSPRINT〜KEIRINグランプリへの軌跡〜 公式アイコン" loading="lazy"></picture><div class="cp-body"><h3 class="cp-name">銀輪のSPRINT〜KEIRINグランプリへの軌跡〜</h3><p class="cp-catch">打鐘（ジャン）が鳴れば、勝負は1周半の極限スプリント——NJS規格フレーム・9車立てライン戦術・全国43競輪場自己学習AI予想ロボット搭載の超本格競輪育成RPG。</p><p class="slit-overview">養成所卒業（A級3班）からKEIRINグランプリ制覇・赤パンツ「S級S班」を目指す【レーサー育成モード】と、ゲーム内レースとは完全分離した【現実競輪専用・全国43競輪場自己学習AI予想ロボット（全機能開放）】が融合した本格シミュレーションRPG。</p><ul class="cp-feat slit-feat"><li>NJS規格フレーム＆全26種パーツ整備・ギア比調整（クロモリ／チタンハイブリッドフレーム、大ギア・小ギアの黄金比セッティング、シームレスタイヤ・クランク・スキル18種で脚質を極める）</li><li>9車立てライン戦術＆リアル物理バンクレース（333m／400m／500mカント特性、先行・捲り・差し・ブロック接触、打鐘からの1周半スプリントをリアル物理演算）</li><li>全国43競輪場対応「現実競輪専用・自己学習AI予想ロボット」（バンク直線長・カント・風向・ライン構成・選手スコアを多変量解析し、1R〜12R全着順から学習進化・3連単EV期待値を即時算出）</li><li>A3→A2→A1→S2→S1→赤パンツ「S級S班」昇格ロード（F2〜F1〜G3〜G2〜G1〜年末頂上決戦「KEIRINグランプリ」制覇＆6大エリアのリアル選手宿舎ライフ）</li></ul><div class="slit-gallery"><figure class="slit-shot"><img src="assets/series/ginrin-sprint-race.jpg" alt="9車立てライン戦術＆誘導員付きバンクレース" loading="lazy"><figcaption>9車立てライン戦術＆誘導員付きバンクレース</figcaption></figure><figure class="slit-shot"><img src="assets/series/ginrin-sprint-garage.jpg" alt="NJS規格フレーム＆全26種パーツ整備" loading="lazy"><figcaption>NJS規格フレーム＆全26種パーツ整備</figcaption></figure><figure class="slit-shot"><img src="assets/series/ginrin-sprint-ai.jpg" alt="全国43競輪場・自己学習AI予想ロボット" loading="lazy"><figcaption>全国43競輪場・自己学習AI予想ロボット</figcaption></figure><figure class="slit-shot"><img src="assets/series/ginrin-sprint-dorm.jpg" alt="タイトル画面＆赤パンツSS班への軌跡" loading="lazy"><figcaption>タイトル画面＆赤パンツSS班への軌跡</figcaption></figure></div><div class="cp-meta"><span>iOS / macOS（予定）</span><span>基本プレイ無料（予定）</span><span>Coming Soon</span><span>NJS整備 × 9車ライン戦術 × 43競輪場AI予想</span></div><div class="cp-actions"><div class="cp-status ginrin-cs-badge"><span class="cp-dot"></span><b>COMING SOON // App Store 近日公開予定</b><span class="cp-note">App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします</span></div><a class="cp-web-btn" href="https://x.com/toppoki_pick" target="_blank" rel="noopener" data-track="app-ginrin-x">公式X @toppoki_pick で公開速報を受け取る ↗</a></div></div></div></div>
     </section>
 
     <section class="block">
@@ -1409,10 +1449,11 @@
   </section>
 
   <nav class="footer-apps" aria-label="APEX INSIGHT アプリ一覧">
-    <p class="footer-apps-title">APEX INSIGHT シリーズ 全7タイトル一覧</p>
+    <p class="footer-apps-title">APEX INSIGHT シリーズ 全8タイトル一覧</p>
     <div class="footer-apps-grid">
       <a class="footer-app-link live" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="footer-app-comedian"><span>🎉 舞台裏のフルレバ芸人</span><span class="footer-app-tag">App Store公開中 ↗</span></a>
       <a class="footer-app-link" href="#suijo-no-slit"><span>🚤 水上のSLIT〜賞金王への航跡〜</span><span class="footer-app-tag">近日公開予定</span></a>
+      <a class="footer-app-link" href="#ginrin-sprint"><span>🚴 銀輪のSPRINT〜KEIRINグランプリへの軌跡〜</span><span class="footer-app-tag">近日公開予定</span></a>
       <a class="footer-app-link" href="#luxe-avenue"><span>LUXE AVENUE - Tokyo</span><span class="footer-app-tag">Web版対応・iPhone版近日公開</span></a>
       <a class="footer-app-link" href="#kairos-fx"><span>KAIROS FX</span><span class="footer-app-tag">審査中・Web版体験</span></a>
       <a class="footer-app-link" href="#equus-ai"><span>EQUUS AI</span><span class="footer-app-tag">審査中・Web版体験</span></a>
@@ -1470,6 +1511,7 @@
     "#crown-counter": "crown-counter",
     "#comedian-promo": "comedian-promo",
     "#suijo-no-slit": "suijo-no-slit",
+    "#ginrin-sprint": "ginrin-sprint",
     "#luxe-avenue": "luxe-avenue"
   };
 
@@ -1479,7 +1521,7 @@
     });
     var el = document.getElementById(anchorId);
     if (!el) return;
-    if ((anchorId === "comedian-promo" || anchorId === "luxe-avenue" || anchorId === "suijo-no-slit") && el.querySelector(".cp-card")) {
+    if ((anchorId === "comedian-promo" || anchorId === "luxe-avenue" || anchorId === "suijo-no-slit" || anchorId === "ginrin-sprint") && el.querySelector(".cp-card")) {
       el.querySelector(".cp-card").classList.add("is-highlighted");
     } else {
       el.classList.add("is-highlighted");

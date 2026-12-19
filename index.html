@@ -1245,6 +1245,28 @@
   .spoke-compare-link:hover { border-color: #f3e5ab; text-decoration: none; }
   .spoke-compare-link b { font-size: .84rem; color: #f3e5ab; }
   .spoke-compare-link span { font-size: .74rem; color: #d4af37; font-weight: 700; }
+  .hub-quick-toc {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    max-width: 1080px; margin: 16px auto 0; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid rgba(212,175,55,.28); background: rgba(11,15,25,.78);
+  }
+  .hub-quick-toc a {
+    display: inline-block; padding: 6px 13px; border-radius: 999px; font-size: .74rem;
+    font-weight: 700; letter-spacing: .04em; color: #e2e8f0; text-decoration: none;
+    border: 1px solid rgba(212,175,55,.28); background: rgba(212,175,55,.06);
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .hub-quick-toc a:hover {
+    border-color: #f3e5ab; color: #f3e5ab; background: rgba(212,175,55,.16); text-decoration: none;
+  }
+  .hub-quick-toc a.toc-accent {
+    color: #161105; border-color: #f3e5ab;
+    background: linear-gradient(180deg, #f3e5ab, #d4af37);
+  }
+  .hub-quick-toc a.toc-accent:hover { color: #161105; filter: brightness(1.06); }
+  .wdl-sub-note {
+    margin: 10px auto 0; text-align: center; font-size: .75rem; color: #9aa4b4; line-height: 1.5;
+  }
   @media (max-width: 960px) {
     .featured-apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .spoke-compare-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1294,7 +1316,7 @@
 
       <!-- ファーストビュー直下：注目アプリ専用ページ導線 -->
       <div class="featured-apps-grid" id="featured-apps" aria-label="注目タイトル専用ランディングページ">
-        <a class="featured-app-card" href="apps/suijo-no-slit.html" data-track="feat-slit">
+        <a class="featured-app-card" id="suijo-no-slit" href="apps/suijo-no-slit.html" data-track="feat-slit">
           <div class="fa-top">
             <img src="assets/series/suijo-no-slit.png" alt="水上のSLIT 公式アイコン" width="48" height="48">
             <div><span class="fa-kicker">BOAT RACE AI RPG</span><b>水上のSLIT</b></div>
@@ -1302,7 +1324,7 @@
           <p>0.01秒大時計・整備・引き波物理と自己学習AI予想屋「辰っちゃん」搭載。</p>
           <span class="fa-go">詳細・画面プレビューを見る →</span>
         </a>
-        <a class="featured-app-card" href="apps/ginrin-sprint.html" data-track="feat-ginrin">
+        <a class="featured-app-card" id="ginrin-sprint" href="apps/ginrin-sprint.html" data-track="feat-ginrin">
           <div class="fa-top">
             <picture><source srcset="assets/series/ginrin-sprint.webp" type="image/webp"><img src="assets/series/ginrin-sprint.png" alt="銀輪のSPRINT 公式アイコン" width="48" height="48"></picture>
             <div><span class="fa-kicker">KEIRIN 43-BANK AI</span><b>銀輪のSPRINT</b></div>
@@ -1310,7 +1332,7 @@
           <p>NJSフレーム・9車ライン戦術・全国43競輪場自己学習AI予想ロボット搭載。</p>
           <span class="fa-go">詳細・画面プレビューを見る →</span>
         </a>
-        <a class="featured-app-card" href="apps/luxe-avenue.html" data-track="feat-luxe">
+        <a class="featured-app-card" id="luxe-avenue" href="apps/luxe-avenue.html" data-track="feat-luxe">
           <div class="fa-top">
             <img src="assets/series/luxe-avenue.png" alt="LUXE AVENUE - Tokyo 公式アイコン" width="48" height="48">
             <div><span class="fa-kicker">WEB GAME LIVE</span><b>LUXE AVENUE</b></div>
@@ -1318,7 +1340,7 @@
           <p>PC・iPhoneブラウザで今すぐ無料プレイ可能。No.01〜No.20完全統合。</p>
           <span class="fa-go">詳細・画面プレビューを見る →</span>
         </a>
-        <a class="featured-app-card" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="feat-comedian">
+        <a class="featured-app-card" id="comedian-promo" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="feat-comedian">
           <div class="fa-top">
             <img src="assets/series/comedian-icon.png" alt="舞台裏のフルレバ芸人 公式アイコン" width="48" height="48">
             <div><span class="fa-kicker">APP STORE LIVE</span><b>舞台裏のフルレバ芸人</b></div>
@@ -1328,32 +1350,15 @@
         </a>
       </div>
 
-      <div class="spoke-hub-grid" aria-label="ジャンル別 専門計算ツール＆比較ページ">
-        <a class="spoke-hub-card" href="fx-tools.html">
-          <span class="spoke-hub-kicker">SPOKE 01 // FX・為替</span>
-          <b>FX リスクリワード計算＆無料損益シミュレーター</b>
-          <span class="desc">適正ロット・必要勝率・期待値を即算出。KAIROS FX＆厳選FX口座比較。</span>
-          <span class="spoke-hub-go">専門ページへ進む →</span>
-        </a>
-        <a class="spoke-hub-card" href="keiba-keirin.html">
-          <span class="spoke-hub-kicker">SPOKE 02 // 競馬・競輪・ボート</span>
-          <b>ケリー基準＆期待値(EV)資金配分・競輪AIバンク特性</b>
-          <span class="desc">EQUUS AI無料Web版＆『銀輪のSPRINT』『水上のSLIT』を体系解説。</span>
-          <span class="spoke-hub-go">専門ページへ進む →</span>
-        </a>
-        <a class="spoke-hub-card" href="toto-multi.html">
-          <span class="spoke-hub-kicker">SPOKE 03 // サッカー・toto</span>
-          <b>toto マルチ買い組み合わせ計算＆AI勝敗予想</b>
-          <span class="desc">ダブル・トリプル点数と予算を即判定。STRIKER＆サッカー観戦比較。</span>
-          <span class="spoke-hub-go">専門ページへ進む →</span>
-        </a>
-        <a class="spoke-hub-card" href="slot-setup.html">
-          <span class="spoke-hub-kicker">SPOKE 04 // パチスロ・PC環境</span>
-          <b>ハナハナ小役カウント・設定判別＆デイトレ中古PC</b>
-          <span class="desc">CROWN COUNTER＆中古PC・ドメイン・VPN・作業BGM環境比較。</span>
-          <span class="spoke-hub-go">専門ページへ進む →</span>
-        </a>
-      </div>
+      <nav class="hub-quick-toc" aria-label="クイック目次">
+        <a class="toc-accent" href="#direct-web-sites">期間限定・無料Web版4選</a>
+        <a href="fx-tools.html">FX計算</a>
+        <a href="keiba-keirin.html">競馬・競輪AI</a>
+        <a href="toto-multi.html">toto計算</a>
+        <a href="slot-setup.html">パチスロ・PC</a>
+        <a href="#hub-top3">厳選TOP3</a>
+        <a href="#hub-guides">4ジャンル専門ガイド ↓</a>
+      </nav>
       <div class="rule"></div>
     </header>
 
@@ -1368,7 +1373,7 @@
       </div>
       <div style="max-width:1080px;margin:16px auto 18px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.36);"><picture><source srcset="assets/luxury/banners/banner_01_apex_insight.webp" type="image/webp"><img src="assets/luxury/banners/banner_01_apex_insight.png" alt="APEX INSIGHT 全8公式アプリ・4大専門Webツール" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
       <div class="web-direct-grid">
-        <div class="web-direct-card">
+        <div class="web-direct-card" id="kairos-fx">
           <span class="wd-kicker">WEB 01 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy">
           <h3>KAIROS FX</h3>
@@ -1376,10 +1381,10 @@
           <a class="wd-btn" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener" data-track="hub-direct-fx">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="fx-tools.html">FX計算機・口座比較 →</a>
-            <a class="wd-sub" href="#kairos-fx">概要</a>
+            <a class="wd-sub" href="support.html#kairos-fx">FAQ・仕様</a>
           </div>
         </div>
-        <div class="web-direct-card">
+        <div class="web-direct-card" id="equus-ai">
           <span class="wd-kicker">WEB 02 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy">
           <h3>EQUUS AI</h3>
@@ -1387,10 +1392,10 @@
           <a class="wd-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener" data-track="hub-direct-keiba">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="keiba-keirin.html">競馬・競輪AI解説 →</a>
-            <a class="wd-sub" href="#equus-ai">概要</a>
+            <a class="wd-sub" href="support.html#equus-ai">FAQ・仕様</a>
           </div>
         </div>
-        <div class="web-direct-card">
+        <div class="web-direct-card" id="striker-terminal">
           <span class="wd-kicker">WEB 03 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy">
           <h3>STRIKER TERMINAL</h3>
@@ -1398,10 +1403,10 @@
           <a class="wd-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener" data-track="hub-direct-toto">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="toto-multi.html">toto計算・観戦比較 →</a>
-            <a class="wd-sub" href="#striker-terminal">概要</a>
+            <a class="wd-sub" href="support.html#striker-terminal">FAQ・仕様</a>
           </div>
         </div>
-        <div class="web-direct-card">
+        <div class="web-direct-card" id="crown-counter">
           <span class="wd-kicker">WEB 04 // まもなく終了</span>
           <img class="wd-ico" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy">
           <h3>CROWN COUNTER</h3>
@@ -1409,7 +1414,7 @@
           <a class="wd-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener" data-track="hub-direct-hanahana">今すぐ無料で試す ↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="slot-setup.html">小役計算・中古PC比較 →</a>
-            <a class="wd-sub" href="#crown-counter">概要</a>
+            <a class="wd-sub" href="support.html#crown-counter">FAQ・仕様</a>
           </div>
         </div>
       </div>
@@ -1420,20 +1425,7 @@
         <a class="wdl-pill" href="apps/suijo-no-slit.html">水上のSLIT 詳細 →</a>
         <a class="wdl-pill" href="apps/ginrin-sprint.html">銀輪のSPRINT 詳細 →</a>
       </div>
-    </section>
-
-    <section class="block" id="app-directory">
-      <div class="sec-head">
-        <div class="orn">◆ ◆ ◆</div>
-        <h2>公式プロダクト 全8タイトル一覧</h2>
-        <p>各新作タイトルのスクリーンショット・詳細仕様は専用ページ（apps/*.html）に集約しています。</p>
-      </div>
-      <div id="comedian-promo"></div>
-      <div id="suijo-no-slit" data-compact="1"></div>
-      <div id="ginrin-sprint" data-compact="1"></div>
-      <div id="luxe-avenue" data-compact="1"></div>
-      <div id="web-trial-section"><div id="web-trial-mount"></div></div>
-      <div class="apex-grid" id="apex-showcase"></div>
+      <p class="wdl-sub-note">※ 各新作タイトルのスクリーンショット・詳細仕様は専用ページ（apps/*.html）に集約しています。</p>
     </section>
 
     <!-- 総合ピックアップ TOP3（全41件カタログは専門4ページへ移動済み） -->

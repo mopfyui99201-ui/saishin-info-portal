@@ -239,6 +239,7 @@
 
   /* ---- 特設プロモーション（公式エンタメゲーム『舞台裏のフルレバ芸人』） ---- */
   function renderComedianPromo() {
+  if (document.body && document.body.getAttribute("data-hub-mode") === "slim") return;
   var mount = document.getElementById("comedian-promo");
   var p = window.KAIRI_COMEDIAN_PROMO;
   if (!mount || !p) return;
@@ -281,6 +282,7 @@
 
   /* ---- 特設プロモーション（新作ドット絵ゲーム『LUXE AVENUE - Tokyo』） ---- */
   function renderLuxePromo() {
+  if (document.body && document.body.getAttribute("data-hub-mode") === "slim") return;
   var mount = document.getElementById("luxe-avenue");
   var p = window.KAIRI_LUXE_PROMO;
   if (!mount || !p) return;
@@ -340,6 +342,7 @@
 
   /* ---- 特設プロモーション（新作アプリ『水上のSLIT〜賞金王への航跡〜』） ---- */
   function renderSlitPromo() {
+  if (document.body && document.body.getAttribute("data-hub-mode") === "slim") return;
   var mount = document.getElementById("suijo-no-slit");
   var p = window.KAIRI_SLIT_PROMO;
   if (!mount || !p) return;
@@ -399,6 +402,7 @@
 
   /* ---- 特設プロモーション（新作アプリ『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』） ---- */
   function renderGinrinPromo() {
+  if (document.body && document.body.getAttribute("data-hub-mode") === "slim") return;
   var mount = document.getElementById("ginrin-sprint");
   var p = window.KAIRI_GINRIN_PROMO;
   if (!mount || !p) return;

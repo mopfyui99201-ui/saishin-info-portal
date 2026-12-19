@@ -75,7 +75,7 @@ window.KAIRI_WEB_TRIAL = {
       "icon": "assets/series/luxe-avenue.png",
       "anchor": "luxe-avenue",
       "status": "web",
-      "label": "Web版公開中（iPhone対応）"
+      "label": "Web版公開中（PC・スマホ対応）"
     },
     "slit": {
       "name": "水上のSLIT〜賞金王への航跡〜",

@@ -61,5 +61,28 @@ window.KAIRI_WEB_TRIAL = {
       "mode": "countdown",
       "closeTargetDate": "2026-12-31T23:59:00+09:00"
     }
+  },
+  "series": {
+    "comedian": {
+      "name": "舞台裏のフルレバ芸人",
+      "icon": "assets/series/comedian-icon.png",
+      "anchor": "comedian-promo",
+      "status": "live",
+      "label": "App Store 配信中"
+    },
+    "luxe": {
+      "name": "LUXE AVENUE - Tokyo",
+      "icon": "assets/series/luxe-avenue.png",
+      "anchor": "luxe-avenue",
+      "status": "web",
+      "label": "Web版公開中（iPhone対応）"
+    },
+    "slit": {
+      "name": "水上のSLIT〜賞金王への航跡〜",
+      "icon": "assets/series/suijo-no-slit.png",
+      "anchor": "suijo-no-slit",
+      "status": "soon",
+      "label": "App Store 近日公開"
+    }
   }
 };

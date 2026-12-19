@@ -1,34 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_00_apex_hub.png</image:loc><image:title>APEX INSIGHT 次世代データ分析＆4大専門計算ツール総合ハブ</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_01_apex_insight.png</image:loc><image:title>APEX INSIGHT 全8公式アプリ・4大専門Webツール</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_06_ginrin_sprint.png</image:loc><image:title>銀輪のSPRINT 全国43競輪場自己学習AI予想</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_07_suijo_no_slit.png</image:loc><image:title>水上のSLIT ボートレース育成＆AI予想RPG</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_08_luxe_avenue.png</image:loc><image:title>LUXE AVENUE - Tokyo Web版公開中・PC版近日公開</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_09_fulleva_geinin.png</image:loc><image:title>舞台裏のフルレバ芸人 App Store 正式リリース</image:title></image:image>
   </url>
   <url>
     <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/fx-tools.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_01_fx_tools.png</image:loc><image:title>KAIROS FX リスクリワード計算・損益シミュレーター</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_01_fx_risk_ruin.png</image:loc><image:title>バルサラの破産確率マップ</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_02_fx_pnl_simulation.png</image:loc><image:title>FX 200トレード複利損益曲線とドローダウン構造比較</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_10_fx_specialist_site.png</image:loc><image:title>FX リスクリワード＆厳選口座比較</image:title></image:image>
   </url>
   <url>
     <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/keiba-keirin.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_02_keiba_keirin.png</image:loc><image:title>EQUUS AI &amp; 銀輪のSPRINT 競馬ケリー基準・競輪バンク解析</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_03_kelly_allocation.png</image:loc><image:title>ケリー基準 最適資金配分＆対数成長率カーブ</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_04_keirin_bank_strategy.png</image:loc><image:title>全国43競輪場 バンク周長別戦術適性マトリクス</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_11_keiba_keirin_site.png</image:loc><image:title>競馬ケリー基準＆全国43競輪場AI分析</image:title></image:image>
   </url>
   <url>
     <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/toto-multi.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_03_toto_multi.png</image:loc><image:title>STRIKER TERMINAL totoマルチ買い組み合わせ計算＆AI予想</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_05_toto_multi_matrix.png</image:loc><image:title>toto マルチ買い組み合わせ点数＆購入金額マトリクス</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_06_toto_expected_value_flow.png</image:loc><image:title>toto 期待値予算最適化フロー</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_12_toto_slot_site.png</image:loc><image:title>totoマルチ計算＆スロット・PC環境比較</image:title></image:image>
   </url>
   <url>
     <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/slot-setup.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_04_slot_setup.png</image:loc><image:title>CROWN COUNTER ハナハナ小役カウント＆デイトレード中古PC環境</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_07_slot_confidence_interval.png</image:loc><image:title>回転数別 95%信頼区間収束チャート</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_08_pc_spec_structure.png</image:loc><image:title>デイトレード解析PC 推奨スペック構成とコスト比較</image:title></image:image>
+    <image:image><image:loc>https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/banners/banner_12_toto_slot_site.png</image:loc><image:title>totoマルチ計算＆スロット・PC環境比較</image:title></image:image>
   </url>
   <url>
     <loc>https://mopfyui99201-ui.github.io/saishin-info-portal/articles/fx-risk-reward-calculation.html</loc>

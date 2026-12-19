@@ -11,7 +11,9 @@
 <meta property="og:description" content="競馬・競輪・ボートレースの期待値計算＆最適資金配分ツール。EQUUS AI＆『銀輪のSPRINT』対応。">
 <meta property="og:url" content="https://mopfyui99201-ui.github.io/saishin-info-portal/keiba-keirin.html">
 <meta property="og:site_name" content="APEX INSIGHT">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_02_keiba_keirin.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_02_keiba_keirin.png">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="spoke-common.css">
 <script type="application/ld+json">
@@ -23,7 +25,11 @@
       "name": "EQUUS AI & 銀輪のSPRINT 期待値・ケリー基準資金配分計算機",
       "applicationCategory": "SportsApplication",
       "operatingSystem": "Web Browser, iOS, macOS",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
       "description": "競馬・競輪・ボートレースの勝率推定とオッズから期待値EVと最適賭け金（ケリー基準）を算出する無料計算ツール。",
       "url": "https://mopfyui99201-ui.github.io/saishin-info-portal/keiba-keirin.html"
     },
@@ -32,17 +38,75 @@
       "headline": "競馬 ケリー基準 計算・期待値資金配分と全国43競輪場AI予想のバンク特性分析",
       "description": "競馬で破産確率を抑えながら期待値を活かすケリー基準の使い方、競輪333m/400m/500mバンク特性を学習するAI予想ロボットの仕組みを解説。",
       "inLanguage": "ja",
-      "author": { "@type": "Organization", "name": "APEX INSIGHT" },
-      "publisher": { "@type": "Organization", "name": "APEX INSIGHT" },
+      "author": {
+        "@type": "Organization",
+        "name": "APEX INSIGHT"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "APEX INSIGHT"
+      },
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "keywords": "競馬 ケリー基準 計算, 競馬 期待値 資金配分, 競輪 AI予想 バンク特性, EQUUS AI, 銀輪のSPRINT"
+      "keywords": "競馬 ケリー基準 計算, 競馬 期待値 資金配分, 競輪 AI予想 バンク特性, EQUUS AI, 銀輪のSPRINT",
+      "image": [
+        "https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/ogp/ogp_02_keiba_keirin.png",
+        "https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_03_kelly_allocation.png",
+        "https://mopfyui99201-ui.github.io/saishin-info-portal/assets/luxury/infographics/info_04_keirin_bank_strategy.png"
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "APEX INSIGHT", "item": "https://mopfyui99201-ui.github.io/saishin-info-portal/" },
-        { "@type": "ListItem", "position": 2, "name": "競馬・競輪・公営競技AI", "item": "https://mopfyui99201-ui.github.io/saishin-info-portal/keiba-keirin.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "APEX INSIGHT",
+          "item": "https://mopfyui99201-ui.github.io/saishin-info-portal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "競馬・競輪・公営競技AI",
+          "item": "https://mopfyui99201-ui.github.io/saishin-info-portal/keiba-keirin.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "競馬のケリー基準でフルケリーを使わない理由は何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "推定勝率には必ず誤差が含まれるため、フルケリー比率では過大ベットになり大きなドローダウンを招きます。実務では1/2（ハーフ）または1/4（クォーター）ケリーで分散を抑制するのが定石です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "期待値（EV）が100%を下回る買い目はどう判定されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "勝率×想定オッズが100%以下の場合、長期的に控除率分だけ資金が減るため、本計算機では推奨購入額を「0円（見送り）」と厳格に判定します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "競輪のバンク周長（333m/400m/500m）は予想にどう影響しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "333m/335mの短走路では先行・逃げラインの押し切りが起きやすく、500mの大バンクでは最後の直線が長いため番手差しや追込が決まりやすくなります。『銀輪のSPRINT』は全国43場の形状を個別に反映します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "『銀輪のSPRINT』『水上のSLIT』はいつ利用できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "現在 App Store リリースに向けた最終調整中です。公開速報は公式X（@toppoki_pick）および本ポータルで案内します。"
+          }
+        }
       ]
     }
   ]
@@ -73,9 +137,10 @@
       <h1>競馬 ケリー基準 計算＆期待値資金配分｜競輪AI予想バンク特性</h1>
     </div>
     <p class="sp-lead">的中率よりも「期待値（EV）× 資金配分」が長期収支を決定づけます。競馬5大ファクター分析『EQUUS AI』の無料Web版と、全国43競輪場自己学習AI予想搭載『銀輪のSPRINT』をまとめて解説します。</p>
+    <div class="sp-hero-visual"><picture><source srcset="assets/luxury/ogp/ogp_02_keiba_keirin.webp" type="image/webp"><img src="assets/luxury/ogp/ogp_02_keiba_keirin.png" alt="EQUUS AI & 銀輪のSPRINT 競馬ケリー基準・競輪バンク解析" width="1200" height="630"></picture></div>
     <div class="sp-cta-row">
       <a class="sp-btn lg" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener">EQUUS AI Webサイト本体を今すぐ起動 ↗</a>
-      <a class="sp-btn sub" href="index.html#ginrin-sprint">🚴 『銀輪のSPRINT』詳細を見る</a>
+      <a class="sp-btn sub" href="index.html#ginrin-sprint"> 『銀輪のSPRINT』詳細を見る</a>
     </div>
   </section>
 
@@ -103,6 +168,7 @@
     <p class="calc-note">※期待値（EV）が100%を下回る買い目は推奨購入額「0円（見送り）」と判定します。購入判断は余剰資金の範囲で行ってください。</p>
   </section>
 
+  <div class="sp-banner-link"><picture><source srcset="assets/luxury/banners/banner_11_keiba_keirin_site.webp" type="image/webp"><img src="assets/luxury/banners/banner_11_keiba_keirin_site.png" alt="競馬ケリー基準＆全国43競輪場AI分析バナー" width="1600" height="500" loading="lazy"></picture></div>
   <section class="sp-launch-box" aria-label="EQUUS AI Webサイト本体への直接起動">
     <img src="assets/series/equus.png" alt="EQUUS AI アイコン">
     <div class="sp-launch-txt">
@@ -138,9 +204,23 @@
     <p>全国43競輪場は周長（333m / 400m / 500m）・みなし直線長・カント角度が大きく異なります。例えば短い直線では「先行・逃げ」が残りやすく、立川のような長い直線では「番手の差し・追込」が有利になるため、選手スコアだけでなくバンク形状とライン構成の掛け合わせが精度を左右します。詳しくは <a href="articles/keiba-expected-value-kelly.html">競馬の期待値とケリー基準コラム</a> もご覧ください。</p>
   </section>
 
+  <section class="sp-sec" id="visual-analysis">
+    <h2>データ図解・定量分析チャート</h2>
+    <figure class="sp-fig"><picture><source srcset="assets/luxury/infographics/info_03_kelly_allocation.webp" type="image/webp"><img src="assets/luxury/infographics/info_03_kelly_allocation.png" alt="ケリー基準 最適資金配分＆対数成長率カーブ" width="1600" height="1000" loading="lazy"></picture><figcaption>図1：期待値125%の条件でも過大な賭け比率は資産成長率を低下させます。実戦では1/4〜1/2ケリーの安定成長レンジが推奨されます。</figcaption></figure>
+    <figure class="sp-fig"><picture><source srcset="assets/luxury/infographics/info_04_keirin_bank_strategy.webp" type="image/webp"><img src="assets/luxury/infographics/info_04_keirin_bank_strategy.png" alt="全国43競輪場 バンク周長別（333m/400m/500m）戦術適性マトリクス" width="1600" height="1000" loading="lazy"></picture><figcaption>図2：短走路ほど先行・捲りが残りやすく、500mバンクほど長いみなし直線により番手差し・追い込みの適性が高まります。</figcaption></figure>
+  </section>
+
   <section class="sp-sec">
     <h2>【厳選比較】資金形成・予算管理に役立つ公式サービス（PR）</h2>
     <div id="spoke-comparison" data-spoke="keiba_keirin"></div>
+  </section>
+
+  <section class="sp-sec sp-faq" id="faq">
+    <h2>よくある質問（FAQ）</h2>
+    <details><summary>Q. 競馬のケリー基準でフルケリーを使わない理由は何ですか？</summary><p>推定勝率には必ず誤差が含まれるため、フルケリー比率では過大ベットになり大きなドローダウンを招きます。実務では1/2（ハーフ）または1/4（クォーター）ケリーで分散を抑制するのが定石です。</p></details>
+    <details><summary>Q. 期待値（EV）が100%を下回る買い目はどう判定されますか？</summary><p>勝率×想定オッズが100%以下の場合、長期的に控除率分だけ資金が減るため、本計算機では推奨購入額を「0円（見送り）」と厳格に判定します。</p></details>
+    <details><summary>Q. 競輪のバンク周長（333m/400m/500m）は予想にどう影響しますか？</summary><p>333m/335mの短走路では先行・逃げラインの押し切りが起きやすく、500mの大バンクでは最後の直線が長いため番手差しや追込が決まりやすくなります。『銀輪のSPRINT』は全国43場の形状を個別に反映します。</p></details>
+    <details><summary>Q. 『銀輪のSPRINT』『水上のSLIT』はいつ利用できますか？</summary><p>現在 App Store リリースに向けた最終調整中です。公開速報は公式X（@toppoki_pick）および本ポータルで案内します。</p></details>
   </section>
 
   <section class="sp-sec">
@@ -247,5 +327,6 @@
   calc();
 })();
 </script>
+<script src="luxury-audio.js" data-bgm-track="bgm_03_night_turf_arena" data-bgm-base="assets/luxury/audio/" defer></script>
 </body>
 </html>

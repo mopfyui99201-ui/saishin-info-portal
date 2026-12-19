@@ -35,50 +35,31 @@
     {
       "@type": "WebSite",
       "name": "APEX INSIGHT",
-      "alternateName": "エイペックス・インサイト、エイペックスインサイト",
-      "description": "あらゆるジャンルの最新データ分析ツール・お得情報・サービスを一元集約する総合情報ポータル",
+      "alternateName": "エイペックス・インサイト",
+      "description": "FX・競馬/競輪・サッカーtoto・パチスロ/PC環境構築の無料Web計算ツール＆厳選比較ガイドを集約する総合ハブポータル",
       "url": "https://mopfyui99201-ui.github.io/saishin-info-portal/",
       "inLanguage": "ja"
     },
     {
-      "@type": "SoftwareApplication",
-      "name": "KAIROS FX",
-      "alternateName": "FX損益シミュレーター・マルチ通貨分析",
-      "description": "30通貨ペア以上のマルチ通貨分析エンジンとFX損益シミュレーターを搭載。9種の時間軸チャートと収益カレンダーで為替トレードをサポートします。",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
-      "url": "https://apps.apple.com/jp/iphone/search?term=KAIROS%20FX"
+      "@type": "Organization",
+      "name": "APEX INSIGHT",
+      "url": "https://mopfyui99201-ui.github.io/saishin-info-portal/",
+      "sameAs": [
+        "https://x.com/toppoki_pick",
+        "https://www.instagram.com/yubeixingye/",
+        "https://www.tiktok.com/@apex_insight_app",
+        "https://www.youtube.com/channel/UC8zqux7sKgoGkNl5eN3fllA"
+      ]
     },
     {
-      "@type": "SoftwareApplication",
-      "name": "EQUUS AI",
-      "alternateName": "競馬5大ファクター予想AI",
-      "description": "馬場・枠脚質・血統・騎手・ラップの5大ファクターをAI分析する競馬予想アプリ。券種別の最適資金配分シミュレーションも搭載。",
-      "applicationCategory": "SportsApplication",
-      "operatingSystem": "iOS",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
-      "url": "https://apps.apple.com/jp/iphone/search?term=EQUUS%20AI"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "STRIKER TERMINAL",
-      "alternateName": "サッカーtoto勝敗・マルチ買い分析",
-      "description": "toto・mini toto・totoGOALのAI勝敗・得点予想と、期待値に基づくマルチ買い最適化オプティマイザーを搭載したサッカー分析アプリ。",
-      "applicationCategory": "SportsApplication",
-      "operatingSystem": "iOS",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
-      "url": "https://apps.apple.com/jp/iphone/search?term=STRIKER%20TERMINAL"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "CROWN COUNTER",
-      "alternateName": "30φ沖スロ設定判別・小役カウンター",
-      "description": "30φに対応した高精度な設定判別と、小役カウント・差枚数のリアルタイム管理を行うパチスロ分析アプリ。履歴・収支を自動記録。",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS",
-      "offers": { "@type": "Offer", "price": "980", "priceCurrency": "JPY" },
-      "url": "https://apps.apple.com/jp/iphone/search?term=CROWN%20COUNTER"
+      "@type": "ItemList",
+      "name": "ジャンル別 専門計算ツール＆厳選比較ページ（4大スポーク）",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "FX リスクリワード計算・損益シミュレーター", "url": "https://mopfyui99201-ui.github.io/saishin-info-portal/fx-tools.html" },
+        { "@type": "ListItem", "position": 2, "name": "競馬 ケリー基準計算・競輪AI予想バンク特性", "url": "https://mopfyui99201-ui.github.io/saishin-info-portal/keiba-keirin.html" },
+        { "@type": "ListItem", "position": 3, "name": "toto マルチ買い組み合わせ計算＆AI勝敗予想", "url": "https://mopfyui99201-ui.github.io/saishin-info-portal/toto-multi.html" },
+        { "@type": "ListItem", "position": 4, "name": "ハナハナ 小役カウント・設定判別＆中古PC環境", "url": "https://mopfyui99201-ui.github.io/saishin-info-portal/slot-setup.html" }
+      ]
     }
   ]
 }
@@ -1042,6 +1023,40 @@
     border: 1px solid rgba(225,29,72,.32); border-radius: 8px; padding: 5px 8px; margin-bottom: 8px;
   }
 
+  /* ---- ハブ＆スポーク 4大専門ページカード ---- */
+  .spoke-hub-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; max-width: 960px; margin: 16px auto 0;
+  }
+  .spoke-hub-card {
+    display: flex; flex-direction: column; gap: 6px; padding: 15px 15px 14px;
+    border-radius: 13px; text-decoration: none; color: #f2ead2;
+    background: linear-gradient(155deg, rgba(18, 22, 34, 0.96), rgba(8, 10, 18, 0.98));
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .spoke-hub-card:hover {
+    transform: translateY(-2px); border-color: #f0d68a;
+    box-shadow: 0 12px 28px rgba(0,0,0,.45), 0 0 18px rgba(212,175,55,.16);
+  }
+  .spoke-hub-kicker { font-size: .64rem; font-weight: 800; letter-spacing: .1em; color: #f0d68a; }
+  .spoke-hub-card b { font-size: .92rem; line-height: 1.4; color: #fff6dc; }
+  .spoke-hub-card span.desc { font-size: .75rem; line-height: 1.55; color: #b8c2d2; }
+  .spoke-hub-go { margin-top: auto; padding-top: 6px; font-size: .74rem; font-weight: 800; color: #d4af37; }
+  .wt-spoke-quick { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .wt-sq {
+    font-size: .72rem; font-weight: 700; color: #f4e6b8; text-decoration: none;
+    padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(212,175,55,.48);
+    background: rgba(212,175,55,.12); white-space: nowrap;
+  }
+  .wt-sq:hover { background: rgba(212,175,55,.26); }
+  .mn-ext {
+    display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 999px;
+    font-size: .72rem; font-weight: 700; color: #f0d68a; text-decoration: none;
+    border: 1px solid rgba(212,175,55,.32); white-space: nowrap;
+  }
+  .mn-ext:hover { background: rgba(212,175,55,.18); }
+
   @media (max-width: 640px) {
     .wt-shell { padding: 18px 12px 14px; }
     .wt-tlabel { font-size: .56rem; letter-spacing: .16em; text-indent: .16em; gap: 8px; }
@@ -1094,10 +1109,13 @@
   <!-- ================= 項目別ナビゲーション ================= -->
   <nav class="mainnav" id="mainnav">
     <a class="mn-brand" href="#panel-apps" data-panel="apps">APEX INSIGHT</a>
-    <button class="mn-tab active" data-panel="apps"><i>01</i>公式iOSアプリ 6選</button>
-    <button class="mn-tab" data-panel="ads"><i>02</i>提携サービス比較・広告</button>
-    <button class="mn-tab" data-panel="columns"><i>03</i>実践分析コラム</button>
-    <button class="mn-tab" data-panel="reviews"><i>04</i>提携サービス口コミ</button>
+    <button class="mn-tab active" data-panel="apps"><i>01</i>全8アプリ＆無料ツール</button>
+    <a class="mn-ext" href="fx-tools.html">FX計算</a>
+    <a class="mn-ext" href="keiba-keirin.html">競馬・競輪</a>
+    <a class="mn-ext" href="toto-multi.html">toto計算</a>
+    <a class="mn-ext" href="slot-setup.html">パチスロ・PC</a>
+    <button class="mn-tab" data-panel="ads"><i>02</i>厳選サービス</button>
+    <button class="mn-tab" data-panel="columns"><i>03</i>分析コラム</button>
   </nav>
 
   <!-- ================= 01. エントランス＋自社6アプリ ================= -->
@@ -1115,7 +1133,33 @@
           <a class="release-bar-cta slit-new" href="#suijo-no-slit" data-track="hero-app-slit">🚤 新作『水上のSLIT〜賞金王への航跡〜』近日公開予定！</a>
           <a class="release-bar-cta ginrin-new" href="#ginrin-sprint" data-track="hero-app-ginrin">🚴 新作『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』近日公開予定！</a>
         </div>
-        <p class="release-bar-sub">全8タイトル体制へ拡張！第1弾『舞台裏のフルレバ芸人』配信開始！新作『水上のSLIT』『銀輪のSPRINT』近日公開予定＆他5タイトル（LUXE AVENUE / KAIROS FX / EQUUS AI / STRIKER TERMINAL / CROWN COUNTER）も順次公開・Web版無料体験中</p>
+        <p class="release-bar-sub">全8タイトル体制！第1弾『舞台裏のフルレバ芸人』配信開始！新作『水上のSLIT』『銀輪のSPRINT』近日公開予定＆ブラウザで今すぐ使える無料Web計算ツール（FX / 競馬・競輪 / toto / パチスロ・PC環境）を公開中</p>
+      </div>
+      <div class="spoke-hub-grid" aria-label="ジャンル別 専門計算ツール＆比較ページ">
+        <a class="spoke-hub-card" href="fx-tools.html">
+          <span class="spoke-hub-kicker">SPOKE 01 // FX・為替</span>
+          <b>FX リスクリワード計算＆無料損益シミュレーター</b>
+          <span class="desc">適正ロット・必要勝率・期待値を即算出。KAIROS FX＆厳選FX口座比較。</span>
+          <span class="spoke-hub-go">専門ページへ進む →</span>
+        </a>
+        <a class="spoke-hub-card" href="keiba-keirin.html">
+          <span class="spoke-hub-kicker">SPOKE 02 // 競馬・競輪・ボート</span>
+          <b>ケリー基準＆期待値(EV)資金配分・競輪AIバンク特性</b>
+          <span class="desc">EQUUS AI無料Web版＆『銀輪のSPRINT』全国43競輪場自己学習AI解説。</span>
+          <span class="spoke-hub-go">専門ページへ進む →</span>
+        </a>
+        <a class="spoke-hub-card" href="toto-multi.html">
+          <span class="spoke-hub-kicker">SPOKE 03 // サッカー・toto</span>
+          <b>toto マルチ買い組み合わせ計算＆AI勝敗予想</b>
+          <span class="desc">ダブル・トリプル点数と予算を即判定。STRIKER＆サッカー観戦比較。</span>
+          <span class="spoke-hub-go">専門ページへ進む →</span>
+        </a>
+        <a class="spoke-hub-card" href="slot-setup.html">
+          <span class="spoke-hub-kicker">SPOKE 04 // パチスロ・PC環境</span>
+          <b>ハナハナ小役カウント・設定判別＆デイトレ中古PC</b>
+          <span class="desc">CROWN COUNTER＆中古PC・ドメイン・VPN・作業BGM環境比較。</span>
+          <span class="spoke-hub-go">専門ページへ進む →</span>
+        </a>
       </div>
       <div class="rule"></div>
     </header>
@@ -1159,11 +1203,11 @@
     <section class="block">
       <div class="sec-head">
         <div class="orn">◆ ◆ ◆</div>
-        <h2>公式プロダクト — 審査中アプリ＆期間限定Web版体験</h2>
-        <p>第1弾『舞台裏のフルレバ芸人』配信開始！他5タイトルも順次公開予定（現在 App Store 審査中・期間限定Web版無料体験中）。各アプリカードは専門SNS直通アンカー（#kairos-fx / #equus-ai / #striker-terminal / #crown-counter）に対応しています。</p>
+        <h2>公式プロダクト — 無料Web計算ツール＆iOSアプリ一覧</h2>
+        <p>ブラウザで今すぐ使える無料Web計算ツール・シミュレーター（登録不要・無料）と公式iOSアプリラインナップ。より詳しい計算機・実践解説・厳選比較は上の4専門ページ（fx-tools / keiba-keirin / toto-multi / slot-setup）でも公開しています。</p>
       </div>
-      <div id="web-trial-section"><div id="web-trial-mount"><div class="wt-shell"><div class="wt-banner"><div class="wt-status-col"><span class="wt-pill"><i class="wt-dot"></i>LIMITED TIME // 期間限定 Web版4アプリ特別公開中</span><span class="wt-deadline">公開終了予定：<b>2026年12月31日 23:59 JST</b>（期限後は公式 iOS アプリへ完全移行）</span></div><div class="wt-timer-wrap"><div class="wt-tlabel">TIME REMAINING // 公開終了まで</div><div class="wt-timer" id="wt-countdown"><div class="wt-unit"><div class="wt-flip"><b id="wt-d">13</b></div><span class="wt-ulabel">DAYS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-h">08</b></div><span class="wt-ulabel">HOURS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-m">23</b></div><span class="wt-ulabel">MINS</span></div><span class="wt-sep" aria-hidden="true"></span><div class="wt-unit"><div class="wt-flip"><b id="wt-s">22</b></div><span class="wt-ulabel">SECS</span></div></div></div></div><p class="wt-bar-note">※ 下の各アプリカード内の「期間限定・Web版を今すぐ体験 ↗」ボタンから今すぐブラウザ体験できます（AETHER COMMAND 連動）。</p></div></div></div>
-      <div class="apex-grid" id="apex-showcase"><div class="apex-card" id="kairos-fx" data-app-card="kairos"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><div class="preview-chip">APP PREVIEW // 30+通貨 × 9時間足</div><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="apex-web-btn" href="https://sbjct-arise-impression-trim.trycloudflare.com" target="_blank" rel="noopener" data-track="card-web-fx">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" data-track="app-kairos">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#kairos-fx">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/kairos_fx_lab" target="_blank" rel="noopener">X @kairos_fx_lab をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/kairos_fx_data/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/fx-risk-reward-calculation.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：DMM FXで取引環境を準備 ▸</a></div><div class="apex-card" id="equus-ai" data-app-card="equus"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><div class="preview-chip">APP PREVIEW // 5大ファクター × ケリー配分</div><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" target="_blank" rel="noopener" data-track="card-web-keiba">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" data-track="app-equus">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#equus-ai">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/equus_ai_keiba" target="_blank" rel="noopener">X @equus_ai_keiba をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/equus_ai_keiba/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/keiba-expected-value-kelly.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：資産運用・投資基礎を無料でチェック ▸</a></div><div class="apex-card" id="striker-terminal" data-app-card="striker"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><div class="preview-chip">APP PREVIEW // AI勝敗確率 × マルチ最適化</div><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" target="_blank" rel="noopener" data-track="card-web-toto">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" data-track="app-striker">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#striker-terminal">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/striker_toto_ai" target="_blank" rel="noopener">X @striker_toto_ai をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/striker_toto_ai/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/toto-multi-optimization.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦 ▸</a></div><div class="apex-card" id="crown-counter" data-app-card="crown"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><div class="preview-chip">APP PREVIEW // 30φ設定推測 × 収支記録</div><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" target="_blank" rel="noopener" data-track="card-web-hanahana">期間限定・Web版を今すぐ体験 ↗</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" data-track="app-crown">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#crown-counter">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/crown_slot30" target="_blank" rel="noopener">X @crown_slot30 をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/crown_slot30/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/30phi-okisuro-setting-guide.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：楽天ミュージック60日間無料キャンペーン ▸</a></div></div>
+      <div id="web-trial-section"><div id="web-trial-mount"><div class="wt-shell"><div class="wt-banner"><div class="wt-status-col"><span class="wt-pill"><i class="wt-dot"></i>FREE WEB TOOLS // 無料Web計算ツール＆シミュレーター公開中</span><span class="wt-deadline">登録不要・ブラウザで今すぐ使える4大分析ツール。さらに各専門ページで計算機と解説記事を常時公開しています。</span></div><div class="wt-spoke-quick"><a class="wt-sq" href="fx-tools.html">FX計算</a><a class="wt-sq" href="keiba-keirin.html">競馬・競輪</a><a class="wt-sq" href="toto-multi.html">toto計算</a><a class="wt-sq" href="slot-setup.html">スロット・PC</a></div></div><p class="wt-bar-note">※ 各カードの「無料Webツールを開く ↗」からフルWeb版、「専門解説＆計算機 →」からロングテール解説＆厳選比較ページへ移動できます。</p></div></div></div>
+      <div class="apex-grid" id="apex-showcase"><div class="apex-card" id="kairos-fx" data-app-card="kairos"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy"><h3>KAIROS FX</h3><p class="tag">FX市場分析・マルチ通貨・損益シミュレーター</p><div class="preview-chip">APP PREVIEW // 30+通貨 × 9時間足</div><ul class="feat"><li>30通貨ペア以上のリアルタイム分析エンジン</li><li>9種の時間軸チャート（1分〜月足）</li><li>収益カレンダー＆損益シミュレーター</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額480円 / 年額3,980円</p><a class="apex-web-btn" href="https://heaven-declined-roses-applies.trycloudflare.com" target="_blank" rel="noopener" data-track="card-web-fx">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="fx-tools.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" data-track="app-kairos">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#kairos-fx">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/kairos_fx_lab" target="_blank" rel="noopener">X @kairos_fx_lab をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/kairos_fx_data/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/fx-risk-reward-calculation.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：DMM FXで取引環境を準備 ▸</a></div><div class="apex-card" id="equus-ai" data-app-card="equus"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/equus.png" alt="EQUUS AI アイコン" loading="lazy"><h3>EQUUS AI</h3><p class="tag">競馬5大ファクター分析・資金配分シミュレーション</p><div class="preview-chip">APP PREVIEW // 5大ファクター × ケリー配分</div><ul class="feat"><li>5大ファクター（馬場/枠脚質/血統/騎手/ラップ）AI分析</li><li>券種別の最適資金配分シミュレーション</li><li>指数バー・印・グレードの即時算出</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額980円 / 年額7,890円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" target="_blank" rel="noopener" data-track="card-web-keiba">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="keiba-keirin.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" data-track="app-equus">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#equus-ai">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/equus_ai_keiba" target="_blank" rel="noopener">X @equus_ai_keiba をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/equus_ai_keiba/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/keiba-expected-value-kelly.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：資産運用・投資基礎を無料でチェック ▸</a></div><div class="apex-card" id="striker-terminal" data-app-card="striker"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/striker.png" alt="STRIKER TERMINAL アイコン" loading="lazy"><h3>STRIKER TERMINAL</h3><p class="tag">サッカーAI勝敗予想・totoマルチ買い最適化</p><div class="preview-chip">APP PREVIEW // AI勝敗確率 × マルチ最適化</div><ul class="feat"><li>toto／mini toto／totoGOAL のAI勝敗・得点予想</li><li>マルチ買い最適化オプティマイザー</li><li>チーム戦績・フォームの自動反映</li></ul><p class="price">基本無料</p><p class="plan">VIP 月額1,280円 / 年額9,800円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/toto-ai-system/" target="_blank" rel="noopener" data-track="card-web-toto">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="toto-multi.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" data-track="app-striker">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#striker-terminal">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/striker_toto_ai" target="_blank" rel="noopener">X @striker_toto_ai をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/striker_toto_ai/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/toto-multi-optimization.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：スカパー！でJリーグ・欧州サッカー観戦 ▸</a></div><div class="apex-card" id="crown-counter" data-app-card="crown"><div class="shine"></div><span class="cs-badge">App Store 近日公開（Coming Soon）</span><img class="icon" src="assets/series/crown.png" alt="CROWN COUNTER アイコン" loading="lazy"><h3>CROWN COUNTER</h3><p class="tag">30φ設定判別＆小役カウンター</p><div class="preview-chip">APP PREVIEW // 30φ設定推測 × 収支記録</div><ul class="feat"><li>30φ対応の高精度設定判別</li><li>小役カウント＆差枚数リアルタイム管理</li><li>履歴・収支の自動記録</li></ul><p class="price">本体980円 買い切り</p><p class="plan">広告非表示オプション 480円</p><a class="apex-web-btn" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" target="_blank" rel="noopener" data-track="card-web-hanahana">無料Webツール・シミュレーターを開く ↗</a><a class="sup" style="color:#f0d68a;font-weight:700" href="slot-setup.html">専門計算機・厳選比較ページを見る →</a><a class="dl off" href="https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" data-track="app-crown">App Store 近日公開（現在審査中）</a><a class="sup" href="support.html#crown-counter">サポート・FAQ ／ ブックマーク案内</a><div class="notify-box"><span class="notify-title">App Store 公開を見逃さない</span><a class="notify-btn x" href="https://x.com/crown_slot30" target="_blank" rel="noopener">X @crown_slot30 をフォロー</a><a class="notify-btn ig" href="https://www.instagram.com/crown_slot30/" target="_blank" rel="noopener">Instagram で公開速報</a><a class="notify-btn web" href="articles/30phi-okisuro-setting-guide.html">まずはWebコラムで分析を体験 →</a></div><a class="sup partner-hint" href="#panel-ads" onclick="if(window.APEX_SHOW_PANEL){event.preventDefault();window.APEX_SHOW_PANEL('ads');}">公開までのおすすめ：楽天ミュージック60日間無料キャンペーン ▸</a></div></div>
       <div class="series-foot">※ 表示価格は予定です。審査完了後は上記ボタンが App Store 公式ダウンロードリンクへ自動切替されます。</div>
     </section>
 
@@ -1435,19 +1479,6 @@
     </div>
   </section>
 
-  <!-- ================= 04. 提携サービス口コミ ================= -->
-  <section class="mpanel block" id="reviews" data-panel="reviews">
-    <div class="sec-head">
-      <div class="orn">◆ ◆ ◆</div>
-      <h2>提携サービスの口コミ・評価</h2>
-      <p>掲載中の提携サービスの実際の評価と口コミをチェック。カードの★バッジから各サービスの口コミへジャンプできます。</p>
-    </div>
-    <div id="review-app"><div class="rv-controls"><div class="rv-cat-tabs"><button class="rv-tab active" data-cat="all">すべて</button><button class="rv-tab" data-cat="finance">金融・FX・証券</button><button class="rv-tab" data-cat="net">通信・ネット回線</button><button class="rv-tab" data-cat="ent">エンタメ・音楽・VOD</button><button class="rv-tab" data-cat="it">PC・サーバー・IT</button><button class="rv-tab" data-cat="biz">ビジネス・ライフ</button></div><div class="rv-search"><input id="rv-q" type="search" autocomplete="off" placeholder="サービス名・キーワードで検索（例：FX・光回線・音楽）" value=""></div></div><p class="rv-meta">全0件中 0件を表示 ・ 平均評価 —</p><div class="rv-list"><p class="rv-empty">まだ口コミは投稿されていません。実際に利用したサービスの感想をぜひご投稿ください。</p></div><div class="rv-more-wrap"></div><div class="rv-form-box"><h3 class="rv-form-title">口コミを投稿する</h3><div class="rv-form-row"><label>サービス</label><select id="rvf-svc"><option value="dmm_fx">DMM FX</option><option value="matsui_ideco">松井証券 iDeCo</option><option value="matsui_kabu">松井証券 株式取引</option><option value="matsui_nisa">松井証券 新NISA</option><option value="rakuten_music">楽天ミュージック</option><option value="pc_wrap">PC WRAP</option><option value="onamae">お名前.com</option><option value="expressvpn">ExpressVPN</option><option value="sumaho_prepaid">スマホプリペイド</option><option value="skyperfectv">スカパー！</option><option value="松井証券ではじめる_iDeCo">松井証券 iDeCo</option><option value="株式_先物_投資信託など豊富な投資サービスを取り扱う老舗ネット証券_松井証券">松井証券</option><option value="スカパー_新規加入">スカパー 新規</option><option value="VODにも_業界最速_安全・匿名VPNサービス_ExpressVPN">ExpressVPN</option><option value="楽天ポイントが貯まる_音楽を聴くだけでお得なサブスク_楽天ミュージック">楽天ミュージック</option><option value="com_net_1円_独自ドメイン取得は国内シェアNo_1_お名前_com">お名前.com</option><option value="株式投資のプロが高騰期待銘柄を絞り込み_旬の厳選10銘柄">高騰期待銘柄</option><option value="資格認定あり・顧客紹介あり・歩合報酬あり_動画教材エディター養成コース参加者募集">動画教材エディター</option><option value="auひかり_初期工事費無料_豪華キャンペーン_知らない人はモッタイナイ">auひかり</option><option value="当サイト限定_最大40_000円還元キャンペーン_BIGLOBE光">BIGLOBE光</option><option value="WEB限定_最大79_000円キャッシュバックor豪華人気商品プレゼント_フレッ">フレッツ光</option><option value="キャッシュバック最大7万円_ひかり電話_ヒカリ回線のお申込み窓口">ひかり電話</option><option value="高速インターネット回線のNTTフレッツ光_キャッシュバック最大7万円">NTTフレッツ光</option><option value="インターネット_最大最速キャッシュバック80_000円フレッツ光">フレッツ光</option><option value="Fin_Techを活用したオンラインファクタリング_Easy_factor">Easy factor</option><option value="超高速インターネットが1年間ずっと月額980円_コミュファ光">コミュファ光</option><option value="工事不要でネット使い放題_月_2468円_税込_SoftbankAir">SoftbankAir</option><option value="GMOインターネット株式会社_GMOとくとくBB_ドコモ光はこちら">GMOとくとくBB</option><option value="フレッツ光より安いソフトバンク光_高額キャッシュバック_SoftBank_光">SoftBank 光</option><option value="工事不要_最短3日でご利用可能_法人・店舗向けの5G対応Wi_Fi_BizAir">BizAir</option><option value="相談無料・業界最安水準_厳選探偵をワンストップで紹介_探偵の窓口">探偵の窓口</option><option value="スマホのパケット量が使い放題で工事が不要_SoftbankAir">SoftbankAir</option><option value="複雑な条件なし_契約期間しばり無し光回線_おてがる光">おてがる光</option><option value="スマホで03_0120利用_クラウドPBXでどこでも発信・着信・内線_ナイセンク">ナイセンクラウド</option><option value="電話加入権0円で電話回線・電話番号の申込みなら_電話加入権_com">電話加入権.com</option><option value="光回線のインターネット接続サービス_DTI_光">DTI 光</option><option value="東証プライム上場グループが運営する_日本最大級_の韓国語教室_株式会社_K_Vi">株式会社 K Village</option><option value="安心できるパートナー_ハローハッピー_フリーローン成約促進">ハローハッピー</option><option value="ドコモ光_新規工事費実質無料_当サイト限定_最大100_000円の高額キャッシュ">ドコモ光</option><option value="新会社でも作れる法人_カード">新会社でも作れる法人ＥＴＣカード</option><option value="得して走ろう_法人_カード">得して走ろう  ＥＴＣカード</option><option value="法人_専用カードの決定版">法人ＥＴＣ専用カードの決定版</option><option value="nifty公式_光回線なら_高品質・高速・キャッシュバック実施中_の_nifty">@nifty公式</option><option value="真実の通信講座_諒設計アーキテクトラーニング">真実の通信講座 諒設計アーキテクトラーニング</option><option value="法人向け_GMOクラウド_のレンタルサーバー">GMOクラウド</option></select></div><div class="rv-form-row"><label>ニックネーム（未入力は匿名）</label><input type="text" id="rvf-nick" maxlength="20" placeholder="匿名"></div><div class="rv-form-row"><label>評価</label><div class="rv-starpick" id="rvf-stars"><button type="button" class="rv-starbtn" data-v="1" aria-label="1点"><svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(212,175,55,.25)" stroke="#d4af37" stroke-width="1.2" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95z"/></svg></button><button type="button" class="rv-starbtn" data-v="2" aria-label="2点"><svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(212,175,55,.25)" stroke="#d4af37" stroke-width="1.2" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95z"/></svg></button><button type="button" class="rv-starbtn" data-v="3" aria-label="3点"><svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(212,175,55,.25)" stroke="#d4af37" stroke-width="1.2" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95z"/></svg></button><button type="button" class="rv-starbtn" data-v="4" aria-label="4点"><svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(212,175,55,.25)" stroke="#d4af37" stroke-width="1.2" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95z"/></svg></button><button type="button" class="rv-starbtn" data-v="5" aria-label="5点"><svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(212,175,55,.25)" stroke="#d4af37" stroke-width="1.2" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95z"/></svg></button></div></div><div class="rv-form-row"><label>良かった点・気になった点（300文字まで）</label><textarea id="rvf-body" maxlength="300" rows="4" placeholder="実際に使ってみた感想を書いてください"></textarea></div><div class="rv-form-msg" id="rvf-msg"></div><button class="rv-submit" id="rvf-submit">口コミを投稿する</button><p class="rv-form-note">※ 投稿はこのブラウザに保存され、即時反映されます。URLを含む投稿や不適切な内容は自動的にブロックされます。</p></div><p class="rv-disclaimer">※投稿された口コミは利用者の実際の感想です。URLを含む投稿や不適切な表現は自動的にブロックされます。</p></div>
-    <div class="disclaimer">
-      <b>【免責事項】</b>口コミは投稿者個人の感想であり、当サイトが内容の正確性・効果を保証するものではありません。各サービスの利用判断はご自身の責任でお願いします。
-    </div>
-  </section>
-
   <nav class="footer-apps" aria-label="APEX INSIGHT アプリ一覧">
     <p class="footer-apps-title">APEX INSIGHT シリーズ 全8タイトル一覧</p>
     <div class="footer-apps-grid">
@@ -1473,12 +1504,11 @@
 
 <script src="appstore-config.js"></script>
 <script src="web-apps-state.js"></script>
+<script src="affiliate-routed.js"></script>
 <script src="affiliate-ingested.js"></script>
-<script src="review-meta.js"></script>
 <script src="affiliate-config.js"></script>
 <script src="affiliate-auto.js"></script>
 <script src="apex.js"></script>
-<script src="reviews.js"></script>
 <script src="city.js"></script>
 <script>
 /* ---- 項目別パネル切替 ---- */

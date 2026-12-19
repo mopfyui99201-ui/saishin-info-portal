@@ -70,8 +70,8 @@ function load(f) {
 }
 
 /* 読込順は index.html の script 順に合わせる */
-["appstore-config.js", "web-apps-state.js", "affiliate-ingested.js", "review-meta.js",
- "affiliate-config.js", "reviews.js", "apex.js"].forEach(load);
+["appstore-config.js", "web-apps-state.js", "affiliate-routed.js", "affiliate-ingested.js",
+ "affiliate-config.js", "apex.js"].forEach(load);
 
 /* reviews.js / apex.js は非同期(fetch/DOMContentLoaded)なので少し待つ */
 setTimeout(() => {
@@ -82,7 +82,6 @@ setTimeout(() => {
     suijoSlit: els["suijo-no-slit"] ? els["suijo-no-slit"].innerHTML : "",
     ginrinSprint: els["ginrin-sprint"] ? els["ginrin-sprint"].innerHTML : "",
     luxe: els["luxe-avenue"] ? els["luxe-avenue"].innerHTML : "",
-    reviewApp: els["review-app"] ? els["review-app"].innerHTML : "",
     adSlot: adSlots[0] ? adSlots[0].innerHTML : ""
   };
   // ad-catalog: renderCatalog は head/ctrl/body を appendChild する
@@ -97,6 +96,5 @@ setTimeout(() => {
   }
   fs.writeFileSync(path.join(DIR, "prerender-out.json"), JSON.stringify(out));
   console.log("webTrial:", out.webTrial.length, "showcase:", out.showcase.length, "comedian:", out.comedian.length,
-    "suijoSlit:", out.suijoSlit.length, "ginrinSprint:", out.ginrinSprint.length, "adCatalog:", out.adCatalog.length, "adSlot:", out.adSlot.length,
-    "reviewApp:", out.reviewApp.length);
+    "suijoSlit:", out.suijoSlit.length, "ginrinSprint:", out.ginrinSprint.length, "adCatalog:", out.adCatalog.length, "adSlot:", out.adSlot.length);
 }, 300);

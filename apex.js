@@ -126,79 +126,33 @@
     var appsList = order.map(function (k) {
       return wt.apps[k] ? { key: k, data: wt.apps[k] } : null;
     }).filter(Boolean);
-
     var anyOpen = appsList.some(function (item) { return !isAppTrialClosed(item.data, wt); });
-    var allClosed = !anyOpen;
-    var targetIso = wt.closeTargetDate || "";
-    var rem = computeRemain(targetIso);
-    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
-
-    var timerHtml;
-    var noteHtml;
-    if (allClosed || !rem || rem.expired) {
-      timerHtml = '<div class="wt-closed-msg">期間限定公開は終了しました — 下の各カードより公式 iOS アプリ（App Store）をご利用ください</div>';
-      noteHtml = '※ Web版の期間限定公開は終了しました。各カードから公式 iOS アプリ版へお進みいただけます（AETHER COMMAND 連動）。';
-    } else {
-      timerHtml =
-        '<div class="wt-timer-wrap">' +
-          '<div class="wt-tlabel">TIME REMAINING // 公開終了まで</div>' +
-          '<div class="wt-timer" id="wt-countdown">' +
-            '<div class="wt-unit"><div class="wt-flip"><b id="wt-d">' + pad2(rem.d) + '</b></div><span class="wt-ulabel">DAYS</span></div>' +
-            '<span class="wt-sep" aria-hidden="true"></span>' +
-            '<div class="wt-unit"><div class="wt-flip"><b id="wt-h">' + pad2(rem.h) + '</b></div><span class="wt-ulabel">HOURS</span></div>' +
-            '<span class="wt-sep" aria-hidden="true"></span>' +
-            '<div class="wt-unit"><div class="wt-flip"><b id="wt-m">' + pad2(rem.m) + '</b></div><span class="wt-ulabel">MINS</span></div>' +
-            '<span class="wt-sep" aria-hidden="true"></span>' +
-            '<div class="wt-unit"><div class="wt-flip"><b id="wt-s">' + pad2(rem.s) + '</b></div><span class="wt-ulabel">SECS</span></div>' +
-          '</div>' +
-        '</div>';
-      noteHtml = '※ 下の各アプリカード内の「期間限定・Web版を今すぐ体験 ↗」ボタンから今すぐブラウザ体験できます（AETHER COMMAND 連動）。';
-    }
-
     mount.innerHTML =
-      '<div class="wt-shell' + (allClosed ? ' is-closed' : '') + '">' +
+      '<div class="wt-shell' + (anyOpen ? '' : ' is-closed') + '">' +
         '<div class="wt-banner">' +
           '<div class="wt-status-col">' +
             '<span class="wt-pill"><i class="wt-dot"></i>' +
-              (allClosed ? 'LIMITED TRIAL ENDED // 期間限定公開終了' : 'LIMITED TIME // 期間限定 Web版4アプリ特別公開中') +
+              (anyOpen ? 'FREE WEB TOOLS // 無料Web計算ツール＆シミュレーター公開中' : 'APP STORE // 公式iOSアプリ版へ移行済み') +
             '</span>' +
             '<span class="wt-deadline">' +
-              (allClosed
-                ? '終了予定日時：<b>' + esc(formatJstDeadline(targetIso)) + '</b>（現在は App Store 移行案内中）'
-                : '公開終了予定：<b>' + esc(formatJstDeadline(targetIso)) + '</b>（期限後は公式 iOS アプリへ完全移行）') +
+              (anyOpen
+                ? '登録不要・ブラウザで今すぐ使える4大分析ツール。さらに各専門ページで計算機と解説記事を常時公開しています。'
+                : '各アプリカードから公式 iOS アプリ（App Store）または各専門ページの内蔵無料計算ツールをご利用ください。') +
             '</span>' +
           '</div>' +
-          timerHtml +
+          '<div class="wt-spoke-quick">' +
+            '<a class="wt-sq" href="fx-tools.html">FX計算</a>' +
+            '<a class="wt-sq" href="keiba-keirin.html">競馬・競輪</a>' +
+            '<a class="wt-sq" href="toto-multi.html">toto計算</a>' +
+            '<a class="wt-sq" href="slot-setup.html">スロット・PC</a>' +
+          '</div>' +
         '</div>' +
-        '<p class="wt-bar-note">' + noteHtml + '</p>' +
+        '<p class="wt-bar-note">※ 各カードの「無料Webツールを開く ↗」からフルWeb版、「専門解説＆計算機 →」からロングテール解説＆厳選比較ページへ移動できます。</p>' +
       '</div>';
   }
 
   function tickWebTrial() {
-    var wt = window.KAIRI_WEB_TRIAL;
-    if (!wt || !wt.apps) return;
-    var order = Array.isArray(wt.order) && wt.order.length ? wt.order : WEB_TRIAL_DEFAULT_ORDER;
-    var anyOpen = order.some(function (k) { return wt.apps[k] && !isAppTrialClosed(wt.apps[k], wt); });
-    if (!anyOpen) return;
-    var rem = computeRemain(wt.closeTargetDate || "");
-    if (!rem || rem.expired) {
-      renderWebTrial();
-      renderShowcase();
-      return;
-    }
-    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
-    var elD = document.getElementById("wt-d");
-    var elH = document.getElementById("wt-h");
-    var elM = document.getElementById("wt-m");
-    var elS = document.getElementById("wt-s");
-    if (!elD || !elH || !elM || !elS) {
-      renderWebTrial();
-      return;
-    }
-    elD.textContent = pad2(rem.d);
-    elH.textContent = pad2(rem.h);
-    elM.textContent = pad2(rem.m);
-    elS.textContent = pad2(rem.s);
+    /* 常時価値提供モード（期限カウントダウン煽りなし） */
   }
   window.APEX_RENDER_WEB_TRIAL = function () {
     renderWebTrial();
@@ -217,13 +171,18 @@
         : { href: "", live: false, label: "App Store 近日公開（現在審査中）" };
       var webKey = APP_TO_WEB_KEY[app.id];
       var webApp = webKey && wt && wt.apps ? wt.apps[webKey] : null;
+      var spokeMap = { kairos: "fx-tools.html", equus: "keiba-keirin.html", striker: "toto-multi.html", crown: "slot-setup.html" };
+      var spokeHref = spokeMap[app.id] || "";
       var webBtn = "";
       if (webApp) {
         if (!isAppTrialClosed(webApp, wt)) {
-          webBtn = '<a class="apex-web-btn" href="' + esc(webApp.url) + '" target="_blank" rel="noopener" data-track="card-web-' + esc(webKey) + '">期間限定・Web版を今すぐ体験 ↗</a>';
+          webBtn = '<a class="apex-web-btn" href="' + esc(webApp.url) + '" target="_blank" rel="noopener" data-track="card-web-' + esc(webKey) + '">無料Webツール・シミュレーターを開く ↗</a>';
         } else {
-          webBtn = '<div class="apex-web-ended">Web版 期間限定公開終了（App Store版へ移行）</div>';
+          webBtn = '<div class="apex-web-ended">公式 iOS アプリ版へ移行（解説ページは常時公開中）</div>';
         }
+      }
+      if (spokeHref) {
+        webBtn += '<a class="sup" style="color:#f0d68a;font-weight:700" href="' + esc(spokeHref) + '">専門計算機・厳選比較ページを見る →</a>';
       }
       var feats = (app.features || []).map(function (f) {
         return "<li>" + esc(f) + "</li>";

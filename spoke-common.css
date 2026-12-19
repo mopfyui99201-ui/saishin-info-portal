@@ -1,0 +1,186 @@
+/* spoke-common.css — APEX INSIGHT ハブ＆スポーク共通デザイン（PC + iPhone 375px〜430px対応） */
+:root {
+  --bg: #05070b;
+  --panel: rgba(13, 17, 26, 0.94);
+  --line: rgba(212, 175, 55, 0.28);
+  --gold: #d4af37;
+  --gold-2: #f0d68a;
+  --text: #efe9d8;
+  --muted: #9aa4b5;
+  --ok: #34d399;
+  --accent: #38bdf8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(900px 420px at 85% -60px, rgba(212, 175, 55, 0.14), transparent 62%),
+    radial-gradient(760px 380px at 8% 12%, rgba(56, 189, 248, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.78;
+  overflow-x: hidden;
+}
+a { color: var(--gold-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.sp-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5, 7, 11, 0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.sp-nav-in {
+  max-width: 1040px; margin: 0 auto; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+}
+.sp-brand {
+  font-family: Georgia, "Hiragino Mincho ProN", serif;
+  font-weight: 700; font-size: 0.95rem; letter-spacing: 0.12em;
+  color: var(--gold-2); white-space: nowrap; margin-right: auto;
+}
+.sp-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-links a {
+  font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+  color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.sp-links a:hover, .sp-links a.active {
+  color: #141007; background: linear-gradient(180deg, #f0d68a, #c9a233);
+  border-color: var(--gold-2); text-decoration: none;
+}
+
+.sp-wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 72px; }
+.sp-crumb { font-size: 0.74rem; color: var(--muted); margin-bottom: 16px; }
+.sp-hero {
+  background: linear-gradient(155deg, rgba(16, 20, 32, 0.96), rgba(7, 9, 15, 0.98));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 16px; padding: 26px 22px; margin-bottom: 24px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+.sp-kicker {
+  display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em;
+  color: var(--gold-2); background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 999px; padding: 3px 11px; margin-bottom: 12px;
+}
+.sp-hero-head { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.sp-hero-ico {
+  width: 68px; height: 68px; border-radius: 16px; object-fit: cover;
+  border: 1.5px solid rgba(240, 214, 138, 0.65); flex: 0 0 auto;
+}
+.sp-hero h1 {
+  font-family: Georgia, "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.25rem, 3.2vw, 1.75rem); line-height: 1.38; color: #f9f0d2;
+}
+.sp-lead { color: #cfd7e4; font-size: 0.9rem; margin-top: 12px; }
+.sp-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sp-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 11px 18px; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+  background: linear-gradient(180deg, #f3dc94, #c9a233); color: #161105;
+  border: 1px solid #f7e8b2; cursor: pointer; text-decoration: none;
+  transition: transform 0.15s, filter 0.15s;
+}
+.sp-btn:hover { filter: brightness(1.06); transform: translateY(-1px); text-decoration: none; }
+.sp-btn.sub {
+  background: rgba(255, 255, 255, 0.04); color: var(--gold-2);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.sp-sec {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 22px 20px; margin-bottom: 22px;
+}
+.sp-sec h2 {
+  font-size: 1.12rem; color: var(--gold-2); margin-bottom: 12px;
+  padding-left: 11px; border-left: 3.5px solid var(--gold);
+}
+.sp-sec h3 { font-size: 0.95rem; color: #f3ead0; margin: 18px 0 8px; }
+.sp-sec p { font-size: 0.9rem; color: #d9deea; margin-bottom: 12px; }
+.sp-sec ul, .sp-sec ol { margin: 0 0 12px 20px; font-size: 0.88rem; color: #d4dce8; }
+.sp-sec li { margin-bottom: 6px; }
+
+/* 内蔵無料計算ツール */
+.calc-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px; margin-bottom: 14px;
+}
+.calc-field label {
+  display: block; font-size: 0.74rem; color: var(--gold-2); font-weight: 700; margin-bottom: 4px;
+}
+.calc-field input, .calc-field select {
+  width: 100%; background: #070a10; color: #f7f1df;
+  border: 1px solid rgba(212, 175, 55, 0.36); border-radius: 8px;
+  padding: 9px 10px; font-size: 0.92rem; font-variant-numeric: tabular-nums;
+}
+.calc-out {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px; margin-top: 12px;
+}
+.calc-kpi {
+  background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 10px; padding: 11px 12px; text-align: center;
+}
+.calc-kpi span { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 3px; }
+.calc-kpi b { font-size: 1.12rem; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.calc-note { font-size: 0.76rem; color: var(--muted); margin-top: 10px; }
+
+/* 厳選比較表＆PRカード */
+.cmp-wrap { overflow-x: auto; margin-bottom: 16px; }
+.cmp-table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.82rem; }
+.cmp-table th, .cmp-table td {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding: 10px 9px; text-align: left; vertical-align: middle;
+}
+.cmp-table th { color: var(--gold-2); font-weight: 700; background: rgba(212, 175, 55, 0.08); white-space: nowrap; }
+.cmp-table td.rank { font-weight: 800; color: var(--gold-2); width: 42px; text-align: center; }
+.cmp-table .mini-btn {
+  display: inline-block; white-space: nowrap; padding: 6px 11px; border-radius: 7px;
+  font-size: 0.74rem; font-weight: 800; color: #161105;
+  background: linear-gradient(180deg, #f3dc94, #c9a233);
+}
+.spoke-ad-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+}
+.spoke-ad-card {
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 8px;
+}
+.spoke-ad-top { display: flex; align-items: center; gap: 10px; }
+.spoke-ad-top img { width: 30px; height: 30px; border-radius: 7px; background: #fff; padding: 2px; object-fit: contain; }
+.spoke-ad-rank {
+  font-size: 0.66rem; font-weight: 800; color: #161105; background: var(--gold-2);
+  border-radius: 999px; padding: 2px 8px; margin-left: auto;
+}
+.spoke-ad-card h3 { font-size: 0.92rem; color: #f6ecc9; margin: 0; }
+.spoke-ad-card .ad-feat { font-size: 0.78rem; color: #cbd5e1; margin: 0; }
+.spoke-ad-card .ad-price { font-size: 0.76rem; color: var(--gold-2); margin: 0; }
+.spoke-ad-card .ad-tag { text-align: center; margin: 4px 0; overflow: hidden; }
+.spoke-ad-card .ad-tag img { max-width: 100%; height: auto; border-radius: 6px; }
+.spoke-ad-card .sp-btn { margin-top: auto; width: 100%; font-size: 0.8rem; padding: 9px 12px; }
+.pr-note { font-size: 0.72rem; color: var(--muted); margin-bottom: 10px; }
+
+.sp-related {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px;
+}
+.sp-rel-card {
+  display: block; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.28); background: rgba(255,255,255,0.025);
+  color: var(--text);
+}
+.sp-rel-card:hover { border-color: var(--gold-2); text-decoration: none; }
+.sp-rel-card b { display: block; color: var(--gold-2); font-size: 0.84rem; margin-bottom: 3px; }
+.sp-rel-card span { font-size: 0.74rem; color: var(--muted); }
+
+.sp-note {
+  background: rgba(212, 175, 55, 0.06); border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 10px; padding: 12px 14px; font-size: 0.78rem; color: #cbbd97; margin-top: 18px;
+}
+.sp-foot {
+  margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(212, 175, 55, 0.22);
+  font-size: 0.75rem; color: var(--muted); text-align: center;
+}
+@media (max-width: 480px) {
+  .sp-wrap { padding: 16px 12px 56px; }
+  .sp-hero, .sp-sec { padding: 16px 14px; }
+  .sp-nav-in { padding: 9px 12px; }
+}

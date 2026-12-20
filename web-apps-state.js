@@ -68,7 +68,7 @@ window.KAIRI_WEB_TRIAL = {
       "icon": "assets/series/comedian-icon.png",
       "anchor": "comedian-promo",
       "status": "live",
-      "label": "App Store 配信中"
+      "label": "iOS / macOS 両対応（App Store 配信中）"
     },
     "luxe": {
       "name": "LUXE AVENUE - Tokyo",

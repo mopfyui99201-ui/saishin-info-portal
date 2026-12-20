@@ -21,7 +21,7 @@ PAGES = [
         ("assets/luxury/banners/banner_06_ginrin_sprint.png", "銀輪のSPRINT 全国43競輪場自己学習AI予想"),
         ("assets/luxury/banners/banner_07_suijo_no_slit.png", "水上のSLIT ボートレース育成＆AI予想RPG"),
         ("assets/luxury/banners/banner_08_luxe_avenue.png", "LUXE AVENUE - Tokyo Web版公開中・PC版近日公開"),
-        ("assets/luxury/banners/banner_09_fulleva_geinin.png", "舞台裏のフルレバ芸人 App Store 正式リリース"),
+        ("assets/luxury/banners/banner_09_fulleva_geinin.png", "舞台裏のフルレバ芸人 iOS / macOS 両対応（App Store / Mac App Store 配信中）"),
     ]),
     ("fx-tools.html", "0.9", "weekly", [
         ("assets/luxury/ogp/ogp_01_fx_tools.png", "KAIROS FX リスクリワード計算・損益シミュレーター"),

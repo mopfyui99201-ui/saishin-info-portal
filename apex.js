@@ -255,12 +255,12 @@
   }).join("");
   var action = r.live
   ? '<div class="cp-actions">' +
-    '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Storeで入手 ↗</a>' +
+    '<a class="cp-dl" href="' + esc(r.href) + '" target="_blank" rel="noopener" data-track="app-comedian">App Store / Mac App Store で入手 ↗</a>' +
     '<a class="cp-web-btn" href="apps/suijo-no-slit.html">新作『水上のSLIT』 →</a>' +
     '<a class="cp-web-btn" href="apps/ginrin-sprint.html">新作『銀輪のSPRINT』 →</a>' +
     '<a class="cp-web-btn" href="apps/luxe-avenue.html">『LUXE AVENUE』Web版 →</a>' +
     '</div>' +
-    '<p class="cp-release-note">Ver 1.0 配信準備完了・無料ダウンロード公開中（関連新作タイトルも個別ページで先行公開中）</p>'
+    '<p class="cp-release-note">iOS / macOS 両対応（App Store / Mac App Store 無料配信中・Ver 1.0）— iPhone・iPad に加え Mac からもダウンロード可能</p>'
   : '<div class="cp-status"><span class="cp-dot"></span><b>' +
     esc(p.statusLabel || "iOSアプリ版 正式移行準備中") + '</b><span class="cp-note">' +
     esc(p.statusNote || "リリース準備中") + "</span></div>";

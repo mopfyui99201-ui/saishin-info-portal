@@ -29,9 +29,11 @@
 
   var APPS = [
     { id: "comedian", name: "舞台裏のフルレバ芸人", icon: "comedian-icon.png",
-      tagline: "お笑い成長＆期待値シミュレーション（無料）",
-      price: "無料プレイ ／ 全11話",
+      tagline: "お笑い成長＆期待値シミュレーション（iOS / macOS 両対応・無料）",
+      price: "無料プレイ ／ 全11話（App Store / Mac App Store 配信中）",
       url: "https://apps.apple.com/jp/app/id6846773171",
+      liveLabel: "iOS / macOS 両対応（App Store 配信中）",
+      ctaLabel: "App Store / Mac App Store で入手",
       status: "live", anchor: "comedian-promo", support: "" },
     { id: "luxe", name: "LUXE AVENUE - Tokyo", icon: "luxe-avenue.png",
       tagline: "超高級セレブ街ドット絵ライフ・シミュレーション",
@@ -139,7 +141,7 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function appStatus(a) {
     if (/^https:\/\/apps\.apple\.com\/.*\/id\d{6,}/i.test(String(a.url || "")) || a.status === "live") {
-      return { cls: "live", label: "App Store 配信中" };
+      return { cls: "live", label: a.liveLabel || "App Store 配信中" };
     }
     var wt = window.KAIRI_WEB_TRIAL;
     var s = wt && wt.series && wt.series[a.id];
@@ -159,7 +161,7 @@
     return { cls: "soon", label: "近日公開" };
   }
   function appLink(a, st) {
-    if (st.cls === "live") return { href: a.url, label: "App Store でダウンロード" };
+    if (st.cls === "live") return { href: a.url, label: a.ctaLabel || "App Store でダウンロード" };
     if (st.cls === "web" && a.trial) {
       var wt = window.KAIRI_WEB_TRIAL;
       var appWt = wt && wt.apps && wt.apps[a.trial];

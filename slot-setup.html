@@ -170,6 +170,13 @@
       <div class="calc-kpi"><span>簡易目安</span><b id="sl-est">高設定域（設定4〜5相当）</b></div>
     </div>
     <p class="calc-note">※設定目安はAタイプ・30φ系合算およびREG比率をもとにした参考値です。正確な機種別数値はフルWeb版『CROWN COUNTER』と <a href="articles/30phi-okisuro-setting-guide.html">30φ設定判別ガイド</a> をご覧ください。</p>
+    <div style="margin:12px 0 6px;display:flex;gap:10px;flex-wrap:wrap;">
+      <a id="sl-xshare" class="sp-btn sub" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">計算結果をXでシェア ↗</a>
+    </div>
+    <div class="sp-related" style="margin-top:14px;">
+      <a class="sp-rel-card" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+59BVX6+4U56+5ZMCH" target="_blank" rel="nofollow sponsored noopener"><b>【PR】主おすすめ：PC WRAP</b><span>長期保証付き中古PC専門店。チャート・データ分析のマルチ画面環境を低予算構築。</span></a>
+      <a class="sp-rel-card" href="https://aegis-net-jp.pages.dev/wifi-check/" target="_blank" rel="noopener"><b>【自社ツール】AEGIS NET Wi-Fi危険度診断</b><span>外出先カフェ・ホール周辺フリーWi-Fiの安全性を6項目チェック。</span></a>
+    </div>
   </section>
 
   <div class="sp-banner-link"><picture><source srcset="assets/luxury/banners/banner_12_toto_slot_site.webp" type="image/webp"><img src="assets/luxury/banners/banner_12_toto_slot_site.png" alt="totoマルチ計算＆スロット・PC環境比較バナー" width="1600" height="500" loading="lazy"></picture></div>
@@ -237,6 +244,8 @@
       <a class="sp-rel-card" href="articles/30phi-okisuro-setting-guide.html"><b>30φ沖スロ設定判別ガイド</b><span>合算・小役・REG比率のチェック手順</span></a>
       <a class="sp-rel-card" href="fx-tools.html"><b>FX リスクリワード計算</b><span>為替損益シミュレーター＆口座比較</span></a>
       <a class="sp-rel-card" href="keiba-keirin.html"><b>競馬・競輪 ケリー基準計算</b><span>公営競技AI予想＆資金配分ツール</span></a>
+      <a class="sp-rel-card" href="https://aegis-net-jp.pages.dev/wifi-check/" target="_blank" rel="noopener"><b>AEGIS NET Wi-Fi危険度診断</b><span>外出先の公衆Wi-Fi・VPN安全対策</span></a>
+      <a class="sp-rel-card" href="https://luna-calc-jp.pages.dev/hourly-wage/" target="_blank" rel="noopener"><b>LUNA CALC 時給換算</b><span>稼働時間あたりの実質時給を可視化</span></a>
       <a class="sp-rel-card" href="index.html"><b>APEX INSIGHT 総合ハブ</b><span>全8アプリ＆全専門ツール一覧へ戻る</span></a>
     </div>
     <div class="sp-note">【免責事項】本ツールの設定推測目安は統計的な参考値であり、実機の設定や収支を保証するものではありません。遊技は適度に、PC等の購入判断は各公式サイトの最新保証条件をご確認ください。</div>
@@ -334,6 +343,11 @@
       else est = "低設定警戒（設定1〜2寄り）";
     }
     document.getElementById("sl-est").textContent = est;
+    var sh = document.getElementById("sl-xshare");
+    if (sh) {
+      var txt = "ハナハナ設定判別：" + g + "G / BIG" + bb + " / REG" + rb + "（合算" + fmtDen(g, tot) + "）簡易目安「" + est + "」だった！ #CROWN_COUNTER #ハナハナ";
+      sh.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent("https://mopfyui99201-ui.github.io/saishin-info-portal/slot-setup.html");
+    }
   }
   ["sl-g", "sl-bb", "sl-rb", "sl-k"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", calc);

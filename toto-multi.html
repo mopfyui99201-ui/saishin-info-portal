@@ -174,6 +174,13 @@
       <div class="calc-kpi"><span>予算判定</span><b id="tt-stat">予算内（残り600円）</b></div>
     </div>
     <p class="calc-note">※totoマルチは最大486通り（48,600円）上限など公式購入上限があります。予算に合わせてトリプルを優先的にダブルへ絞るのが定番です。</p>
+    <div style="margin:12px 0 6px;display:flex;gap:10px;flex-wrap:wrap;">
+      <a id="tt-xshare" class="sp-btn sub" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">計算結果をXでシェア ↗</a>
+    </div>
+    <div class="sp-related" style="margin-top:14px;">
+      <a class="sp-rel-card" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+BE7PCQ+461Y+6HES1" target="_blank" rel="nofollow sponsored noopener"><b>【PR】主おすすめ：スカパー！</b><span>Jリーグ・欧州サッカーのライブ観戦でチーム状態と戦術変化をチェック。</span></a>
+      <a class="sp-rel-card" href="https://oraculo-play-jp.pages.dev/reflex/" target="_blank" rel="noopener"><b>【自社ツール】ORACULO 反射神経テスト</b><span>試合観戦の合間にミリ秒反応速度(ms)を5ラウンド計測。</span></a>
+    </div>
   </section>
 
   <div class="sp-banner-link"><picture><source srcset="assets/luxury/banners/banner_12_toto_slot_site.webp" type="image/webp"><img src="assets/luxury/banners/banner_12_toto_slot_site.png" alt="totoマルチ計算＆スロット・PC環境比較バナー" width="1600" height="500" loading="lazy"></picture></div>
@@ -241,6 +248,8 @@
       <a class="sp-rel-card" href="articles/toto-multi-optimization.html"><b>toto マルチ最適化コラム</b><span>予算別の組み合わせ設計を具体例で解説</span></a>
       <a class="sp-rel-card" href="keiba-keirin.html"><b>競馬・競輪 ケリー基準計算</b><span>公営競技の期待値＆資金配分ツール</span></a>
       <a class="sp-rel-card" href="slot-setup.html"><b>パチスロ・PC環境ガイド</b><span>小役判別ツール＆配信視聴PC比較</span></a>
+      <a class="sp-rel-card" href="https://oraculo-play-jp.pages.dev/reflex/" target="_blank" rel="noopener"><b>ORACULO 反射神経テスト</b><span>反応速度(ms)を無料5ラウンド計測</span></a>
+      <a class="sp-rel-card" href="https://aegis-net-jp.pages.dev/gigabyte/" target="_blank" rel="noopener"><b>AEGIS NET ギガ通信量計算</b><span>ライブ試合視聴の月間GB数を即試算</span></a>
       <a class="sp-rel-card" href="index.html"><b>APEX INSIGHT 総合ハブ</b><span>全8アプリ＆全専門ツール一覧へ戻る</span></a>
     </div>
     <div class="sp-note">【免責事項】本ページは確率・組み合わせ計算の解説を目的としており、スポーツくじの当選を保証するものではありません。購入は公式ルールに従い余剰資金の範囲で行ってください。</div>
@@ -331,6 +340,11 @@
     document.getElementById("tt-stat").textContent = cost <= bud
       ? "予算内（残" + (bud - cost).toLocaleString("ja-JP") + "円）"
       : "超過（+" + (cost - bud).toLocaleString("ja-JP") + "円）";
+    var sh = document.getElementById("tt-xshare");
+    if (sh) {
+      var txt = "totoマルチ計算したらダブル" + d + "・トリプル" + t + "で「" + cnt.toLocaleString("ja-JP") + "通り（" + cost.toLocaleString("ja-JP") + "円）」だった！ #STRIKER_TERMINAL #toto";
+      sh.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent("https://mopfyui99201-ui.github.io/saishin-info-portal/toto-multi.html");
+    }
   }
   ["tt-game", "tt-d", "tt-t", "tt-bud"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", calc);

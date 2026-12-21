@@ -171,6 +171,13 @@
       <div class="calc-kpi"><span>1回あたり期待値</span><b id="fx-ev">+1,642円</b></div>
     </div>
     <p class="calc-note">※1pips=0.01円（クロス円・100通貨あたり1円換算）での概算です。スプレッド・スリッページは取引口座の最新条件をご確認ください。</p>
+    <div style="margin:12px 0 6px;display:flex;gap:10px;flex-wrap:wrap;">
+      <a id="fx-xshare" class="sp-btn sub" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">計算結果をXでシェア ↗</a>
+    </div>
+    <div class="sp-related" style="margin-top:14px;">
+      <a class="sp-rel-card" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="nofollow sponsored noopener"><b>【PR】主おすすめ：DMM FX</b><span>業界最狭水準スプレッド＆高機能チャート。口座開設無料で適正ロット運用に対応。</span></a>
+      <a class="sp-rel-card" href="https://rosa-life-jp.pages.dev/nisa/" target="_blank" rel="noopener"><b>【自社ツール】ROSA LIFE 新NISA積立試算</b><span>短期トレード余剰資金の長期複利シミュレーションを無料体験。</span></a>
+    </div>
   </section>
 
   <div class="sp-banner-link"><picture><source srcset="assets/luxury/banners/banner_10_fx_specialist_site.webp" type="image/webp"><img src="assets/luxury/banners/banner_10_fx_specialist_site.png" alt="FX リスクリワード＆厳選口座比較バナー" width="1600" height="500" loading="lazy"></picture></div>
@@ -239,6 +246,8 @@
       <a class="sp-rel-card" href="articles/fx-risk-reward-calculation.html"><b>FX リスクリワード実践コラム</b><span>計算式・バックテスト・資金管理を詳解</span></a>
       <a class="sp-rel-card" href="keiba-keirin.html"><b>競馬・競輪 ケリー基準計算</b><span>公営競技の期待値＆資金配分ツール</span></a>
       <a class="sp-rel-card" href="slot-setup.html"><b>トレードPC＆環境構築</b><span>マルチモニター中古PC・VPN比較</span></a>
+      <a class="sp-rel-card" href="https://rosa-life-jp.pages.dev/nisa/" target="_blank" rel="noopener"><b>ROSA LIFE 新NISA試算</b><span>非課税メリット＆長期積立グラフ</span></a>
+      <a class="sp-rel-card" href="https://luna-calc-jp.pages.dev/hourly-wage/" target="_blank" rel="noopener"><b>LUNA CALC 時給換算</b><span>トレード時間の時給・秒給価値を可視化</span></a>
       <a class="sp-rel-card" href="index.html"><b>APEX INSIGHT 総合ハブ</b><span>全8アプリ＆全専門ツール一覧へ戻る</span></a>
     </div>
     <div class="sp-note">【免責事項】本ページのツールおよび記事は情報提供・学習目的であり、将来の利益や相場動向を保証するものではありません。外国為替証拠金取引（FX）には元本割れリスクがあります。最終的な取引判断はご自身の責任で行ってください。</div>
@@ -333,6 +342,11 @@
     document.getElementById("fx-lot").textContent = fmt(units) + " 通貨";
     document.getElementById("fx-be").textContent = be.toFixed(1) + "%";
     document.getElementById("fx-ev").textContent = (ev >= 0 ? "+" : "") + fmt(ev) + "円";
+    var sh = document.getElementById("fx-xshare");
+    if (sh) {
+      var txt = "FXリスクリワード計算したら「1:" + rr.toFixed(2) + "」適正ロット「" + fmt(units) + "通貨」（期待値" + (ev >= 0 ? "+" : "") + fmt(ev) + "円）だった！ #KAIROS_FX #FX";
+      sh.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent("https://mopfyui99201-ui.github.io/saishin-info-portal/fx-tools.html");
+    }
   }
   ["fx-cap", "fx-risk", "fx-sl", "fx-tp", "fx-win"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", calc);

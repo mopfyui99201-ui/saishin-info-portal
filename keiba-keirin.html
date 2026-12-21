@@ -175,6 +175,13 @@
       <div class="calc-kpi"><span>最適購入額目安</span><b id="kb-bet">3,200円</b></div>
     </div>
     <p class="calc-note">※期待値（EV）が100%を下回る買い目は推奨購入額「0円（見送り）」と判定します。購入判断は余剰資金の範囲で行ってください。</p>
+    <div style="margin:12px 0 6px;display:flex;gap:10px;flex-wrap:wrap;">
+      <a id="kb-xshare" class="sp-btn sub" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">計算結果をXでシェア ↗</a>
+    </div>
+    <div class="sp-related" style="margin-top:14px;">
+      <a class="sp-rel-card" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" target="_blank" rel="nofollow sponsored noopener"><b>【PR】主おすすめ：松井証券 新NISA</b><span>余剰資金の長期コア資産づくりに。口座管理手数料無料で低コスト投信が豊富。</span></a>
+      <a class="sp-rel-card" href="https://oraculo-play-jp.pages.dev/001sec/" target="_blank" rel="noopener"><b>【自社ツール】ORACULO 0.01秒ストップ</b><span>大時計・タイミング感覚を鍛える無料ブラウザゲーム。</span></a>
+    </div>
   </section>
 
   <div class="sp-banner-link"><picture><source srcset="assets/luxury/banners/banner_11_keiba_keirin_site.webp" type="image/webp"><img src="assets/luxury/banners/banner_11_keiba_keirin_site.png" alt="競馬ケリー基準＆全国43競輪場AI分析バナー" width="1600" height="500" loading="lazy"></picture></div>
@@ -255,6 +262,8 @@
       <a class="sp-rel-card" href="articles/keiba-expected-value-kelly.html"><b>競馬 期待値とケリー基準コラム</b><span>確率×オッズで長期資金を守る実践論</span></a>
       <a class="sp-rel-card" href="toto-multi.html"><b>toto マルチ買い計算ツール</b><span>サッカーAI勝敗予想＆ライブ観戦比較</span></a>
       <a class="sp-rel-card" href="fx-tools.html"><b>FX リスクリワード計算</b><span>為替損益シミュレーター＆口座比較</span></a>
+      <a class="sp-rel-card" href="https://oraculo-play-jp.pages.dev/001sec/" target="_blank" rel="noopener"><b>ORACULO 0.01秒ストップ</b><span>体内時計・0.01秒精度チャレンジ</span></a>
+      <a class="sp-rel-card" href="https://rosa-life-jp.pages.dev/koteihi/" target="_blank" rel="noopener"><b>ROSA LIFE 固定費診断</b><span>毎月の予算余力を10年複利で可視化</span></a>
       <a class="sp-rel-card" href="index.html"><b>APEX INSIGHT 総合ハブ</b><span>全8アプリ＆全専門ツール一覧へ戻る</span></a>
     </div>
     <div class="sp-note">【免責事項】本ページはデータ分析・資金管理手法の解説を目的としており、馬券・車券・舟券の的中や利益を保証するものではありません。投票はご自身の判断と余剰資金の範囲で適度にお楽しみください。</div>
@@ -345,6 +354,12 @@
     document.getElementById("kb-full").textContent = (fStar * 100).toFixed(1) + "%";
     document.getElementById("kb-rec").textContent = (rec * 100).toFixed(1) + "%";
     document.getElementById("kb-bet").textContent = (ev > 100 ? bet : 0).toLocaleString("ja-JP") + "円";
+    var sh = document.getElementById("kb-xshare");
+    if (sh) {
+      var betTxt = (ev > 100 ? bet : 0).toLocaleString("ja-JP") + "円";
+      var txt = "ケリー基準で計算したら期待値「" + ev.toFixed(1) + "%」・推奨購入額「" + betTxt + "」（配分" + (rec * 100).toFixed(1) + "%）だった！ #EQUUS_AI #競馬";
+      sh.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent("https://mopfyui99201-ui.github.io/saishin-info-portal/keiba-keirin.html");
+    }
   }
   ["kb-cap", "kb-prob", "kb-odds", "kb-frac"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", calc);

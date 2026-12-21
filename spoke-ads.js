@@ -20,12 +20,20 @@
     return "tier-muted";
   }
 
+  /* BAN防止安全ガードレール: 1ページ最大4件（3〜5件制限）・アドネットワークタグ非接触・PR表記必須 */
+  var MAX_SPOKE_ADS_PER_PAGE = 4;
+  var AD_NETWORK_RE = /adsbygoogle|ca-pub-|googlesyndication|adm\.shinobi\.jp|shinobi\.jp\/(?:s|st)\/|i-mobile|ad-stir|adstir/i;
+
   function renderSpokeComparison() {
     var mount = document.getElementById("spoke-comparison");
     if (!mount) return;
     var spoke = mount.getAttribute("data-spoke") || "";
     var routed = window.AFFILIATE_ROUTED;
-    var items = (routed && routed.spokes && routed.spokes[spoke]) || [];
+    var rawItems = (routed && routed.spokes && routed.spokes[spoke]) || [];
+    var items = rawItems.filter(function (it) {
+      var blob = String((it && it.url) || "") + " " + String((it && it.tag) || "");
+      return !AD_NETWORK_RE.test(blob);
+    }).slice(0, MAX_SPOKE_ADS_PER_PAGE);
     if (!items.length) {
       mount.innerHTML = '<p class="pr-note">現在このジャンルの厳選提携サービスは準備中です。</p>';
       return;

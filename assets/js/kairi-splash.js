@@ -1,4 +1,4 @@
-/* kairi-splash.js — 3.0s Auto-Play Luxury Opening Splash (Zero External Ad Tags) */
+/* kairi-splash.js — High-Brand Luxury Editorial Intro (v2, Zero External Ad Tags) */
 (function () {
   'use strict';
 
@@ -11,8 +11,7 @@
 
   var brandKey = scriptEl.getAttribute('data-brand') || 'KAIRI';
   var tagline = scriptEl.getAttribute('data-tagline') || 'KAIRI DIGITAL STUDIO';
-  var explicitLogo = scriptEl.getAttribute('data-logo') || '';
-  var logoSrc = explicitLogo;
+  var logoSrc = scriptEl.getAttribute('data-logo') || '';
   if (!logoSrc) {
     try {
       logoSrc = new URL('../img/kairi_brand_logo.jpg', scriptEl.src).href;
@@ -21,7 +20,7 @@
     }
   }
 
-  var SESSION_KEY = 'kairi_splash_seen_v1_' + brandKey;
+  var SESSION_KEY = 'kairi_splash_seen_v2_' + brandKey;
   try {
     if (window.sessionStorage && window.sessionStorage.getItem(SESSION_KEY) === '1') {
       return;
@@ -31,23 +30,31 @@
     }
   } catch (_) {}
 
+  /* Load refined thin serif fonts (Cormorant Garamond / Playfair Display) if absent */
+  if (!document.querySelector('link[data-kairi-lux-fonts]')) {
+    var fLink = document.createElement('link');
+    fLink.rel = 'stylesheet';
+    fLink.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap';
+    fLink.setAttribute('data-kairi-lux-fonts', '1');
+    (document.head || document.documentElement).appendChild(fLink);
+  }
+
   var CSS = [
-    '#kairi-splash-overlay{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 42%,#0a0a0f 0%,#07070c 52%,#050508 100%);opacity:1;transition:opacity .48s cubic-bezier(.22,.61,.36,1);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;}',
+    '#kairi-splash-overlay{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;box-sizing:border-box;background-color:#070709;background-image:radial-gradient(ellipse 52% 44% at 50% 45%,rgba(212,175,118,.055) 0%,rgba(212,175,118,.018) 46%,rgba(7,7,9,0) 78%);opacity:1;transition:opacity .85s cubic-bezier(.22,1,.36,1);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;}',
     '#kairi-splash-overlay.is-leaving{opacity:0;pointer-events:none;}',
-    '#kairi-splash-skip{position:absolute;top:max(18px,env(safe-area-inset-top,18px));right:max(20px,env(safe-area-inset-right,20px));z-index:2;padding:6px 14px;border:1px solid rgba(212,175,106,.45);border-radius:999px;background:rgba(10,10,15,.55);color:#e8d39f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:border-color .2s,color .2s,background .2s;}',
-    '#kairi-splash-skip:hover{border-color:#f5dfb0;color:#fff;background:rgba(212,175,106,.18);}',
-    '#kairi-splash-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:760px;width:100%;}',
-    '#kairi-splash-logo-wrap{width:min(560px,86vw);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:14px;opacity:0;transform:scale(.94);animation:kairiLogoIn 1.1s cubic-bezier(.16,1,.3,1) .06s forwards,kairiGoldGlow 2.4s ease-in-out .8s infinite alternate;}',
-    '#kairi-splash-logo{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 72% 76% at 50% 48%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 76% at 50% 48%,#000 58%,transparent 100%);}',
-    '#kairi-splash-title{margin:0 0 10px;font-family:"Cinzel","Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:clamp(15px,2.8vw,25px);font-weight:600;letter-spacing:.22em;line-height:1.35;text-transform:uppercase;background:linear-gradient(120deg,#f5dfb0 0%,#d4af6a 52%,#b88e43 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(10px);animation:kairiTextIn .85s ease .35s forwards;}',
-    '#kairi-splash-tagline{margin:0 0 22px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(12px,1.9vw,15px);font-weight:500;letter-spacing:.09em;color:rgba(241,234,218,.86);line-height:1.5;opacity:0;transform:translateY(8px);animation:kairiTextIn .85s ease .55s forwards;}',
-    '#kairi-splash-bar{width:min(240px,54vw);height:1.5px;border-radius:999px;background:rgba(212,175,106,.18);overflow:hidden;opacity:0;animation:kairiTextIn .5s ease .45s forwards;}',
-    '#kairi-splash-bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,rgba(212,175,106,.4),#f5dfb0);box-shadow:0 0 8px rgba(245,223,176,.55);animation:kairiBarFill 3s linear forwards;}',
-    '@keyframes kairiLogoIn{to{opacity:1;transform:scale(1);}}',
-    '@keyframes kairiGoldGlow{from{filter:drop-shadow(0 0 14px rgba(212,175,106,.22));}to{filter:drop-shadow(0 0 28px rgba(245,223,176,.42));}}',
-    '@keyframes kairiTextIn{to{opacity:1;transform:translateY(0);}}',
-    '@keyframes kairiBarFill{from{width:0%;}to{width:100%;}}',
-    '@media (prefers-reduced-motion:reduce){#kairi-splash-logo-wrap,#kairi-splash-title,#kairi-splash-tagline,#kairi-splash-bar{animation:none;opacity:1;transform:none;}#kairi-splash-bar > i{animation:none;width:100%;}}'
+    '#kairi-splash-skip{position:absolute;top:max(22px,env(safe-area-inset-top,22px));right:max(26px,env(safe-area-inset-right,26px));z-index:2;padding:4px 2px;border:0;background:transparent;color:rgba(232,218,192,.52);font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:color .35s ease;}',
+    '#kairi-splash-skip:hover{color:rgba(244,233,210,.95);}',
+    '#kairi-splash-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:740px;width:100%;}',
+    '#kairi-splash-logo-wrap{width:min(440px,78vw);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:26px;opacity:0;transform:scale(.97);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1);}',
+    '#kairi-splash-overlay.is-entered #kairi-splash-logo-wrap{opacity:1;transform:scale(1);}',
+    '#kairi-splash-logo{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.62) 58%,transparent 74%);mask-image:radial-gradient(circle at 50% 50%,#000 44%,rgba(0,0,0,.62) 58%,transparent 74%);filter:contrast(1.03) brightness(.98);}',
+    '#kairi-splash-heading{margin:0;font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;font-size:clamp(15px,2.4vw,22px);font-weight:300;letter-spacing:.28em;line-height:1.4;text-transform:uppercase;color:#d9bf90;text-indent:.28em;opacity:0;transform:translateY(6px);transition:opacity 1.1s cubic-bezier(.22,1,.36,1) .28s,transform 1.1s cubic-bezier(.22,1,.36,1) .28s;}',
+    '#kairi-splash-overlay.is-entered #kairi-splash-heading{opacity:1;transform:translateY(0);}',
+    '#kairi-splash-rule{width:36px;height:1px;background:rgba(217,191,144,.38);margin:14px auto;opacity:0;transition:opacity 1s ease .42s;}',
+    '#kairi-splash-overlay.is-entered #kairi-splash-rule{opacity:1;}',
+    '#kairi-splash-tagline{margin:0;font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;font-size:clamp(12px,1.75vw,15px);font-weight:400;letter-spacing:.28em;line-height:1.65;color:rgba(240,234,224,.80);text-indent:.28em;opacity:0;transform:translateY(6px);transition:opacity 1.1s cubic-bezier(.22,1,.36,1) .5s,transform 1.1s cubic-bezier(.22,1,.36,1) .5s;}',
+    '#kairi-splash-overlay.is-entered #kairi-splash-tagline{opacity:1;transform:translateY(0);}',
+    '@media (prefers-reduced-motion:reduce){#kairi-splash-logo-wrap,#kairi-splash-heading,#kairi-splash-rule,#kairi-splash-tagline{transition:none;opacity:1;transform:none;}}'
   ].join('');
 
   var styleEl = document.createElement('style');
@@ -59,13 +66,13 @@
   overlay.id = 'kairi-splash-overlay';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Welcome to KAIRI Digital Studio');
+  overlay.setAttribute('aria-label', 'KAIRI Digital Studio');
 
   var skipBtn = document.createElement('button');
   skipBtn.type = 'button';
   skipBtn.id = 'kairi-splash-skip';
-  skipBtn.setAttribute('aria-label', 'Skip opening intro');
-  skipBtn.textContent = 'SKIP \u203A';
+  skipBtn.setAttribute('aria-label', 'Skip intro');
+  skipBtn.textContent = 'SKIP';
 
   var inner = document.createElement('div');
   inner.id = 'kairi-splash-inner';
@@ -75,26 +82,25 @@
   var img = document.createElement('img');
   img.id = 'kairi-splash-logo';
   img.src = logoSrc;
-  img.alt = 'KAIRI Official Brand Emblem';
+  img.alt = 'KAIRI Official Emblem';
   img.decoding = 'async';
   logoWrap.appendChild(img);
 
-  var title = document.createElement('p');
-  title.id = 'kairi-splash-title';
-  title.textContent = 'WELCOME TO KAIRI DIGITAL STUDIO';
+  var heading = document.createElement('p');
+  heading.id = 'kairi-splash-heading';
+  heading.textContent = 'KAIRI DIGITAL STUDIO';
+
+  var rule = document.createElement('div');
+  rule.id = 'kairi-splash-rule';
 
   var sub = document.createElement('p');
   sub.id = 'kairi-splash-tagline';
   sub.textContent = tagline;
 
-  var bar = document.createElement('div');
-  bar.id = 'kairi-splash-bar';
-  bar.appendChild(document.createElement('i'));
-
   inner.appendChild(logoWrap);
-  inner.appendChild(title);
+  inner.appendChild(heading);
+  inner.appendChild(rule);
   inner.appendChild(sub);
-  inner.appendChild(bar);
   overlay.appendChild(skipBtn);
   overlay.appendChild(inner);
 
@@ -109,7 +115,7 @@
     setTimeout(function () {
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       if (styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
-    }, 520);
+    }, 900);
   }
   function onKey(e) {
     if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') dismiss();
@@ -125,7 +131,12 @@
   function mount() {
     if (!document.body) return;
     document.body.appendChild(overlay);
-    closeTimer = setTimeout(dismiss, 3000);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        overlay.classList.add('is-entered');
+      });
+    });
+    closeTimer = setTimeout(dismiss, 2800);
   }
 
   if (document.body) mount();

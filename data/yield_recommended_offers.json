@@ -1,0 +1,149 @@
+{
+  "site_key": "05_APEX_INSIGHT",
+  "site_url": "https://mopfyui99201-ui.github.io/saishin-info-portal/",
+  "genre_label": "FX口座比較 ＋ 全ジャンル最高単価TOPランキング統合",
+  "allow_deploy": true,
+  "deploy_lock_reason": "総合広告サイト（GitHub Pages）のため自動更新・本番反映を許可",
+  "pr_notice": "PR（アフィリエイト広告を含みます）",
+  "max_offers_cap": 4,
+  "updated_at_jst": "2026-12-22 20:30:32 JST",
+  "http_hit_performed": false,
+  "ad_network_tags_untouched": true,
+  "matched_before_cap": 66,
+  "selected_count": 4,
+  "offers": [
+    {
+      "offer_id": "ing_a8net_399c2dd9",
+      "service_key": "ing_a8net_399c2dd9",
+      "service_name": "株式投資のプロが高騰期待銘柄を絞り込み【旬の厳選10銘柄】",
+      "asp": "A8.net",
+      "title": "株式投資のプロが高騰期待銘柄を絞り込み【旬の厳選10銘柄】",
+      "category": "金融・FX・投資",
+      "reward_yen": 50000,
+      "reward_note": "成果報酬: 新規購入50000円 / A8.net 提携プログラム",
+      "status": "active",
+      "approved": true,
+      "expires_at": "2027-12-31",
+      "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=4BIS2N+7T0MB6+ONS+TX8V6",
+      "cta": "公式詳細を見る",
+      "description": "成果報酬: 新規購入50000円 / A8.net 提携プログラム",
+      "badge": "金融・FX・投資",
+      "theme_tags": [
+        "fx",
+        "trend"
+      ],
+      "priority": 60,
+      "impression_url": "",
+      "is_sample": false,
+      "fallback_triggered": false,
+      "fallback_chain": [],
+      "compared_asps": [
+        "A8.net"
+      ],
+      "pr_label": "PR（広告）",
+      "is_pr": true,
+      "rel": "noopener noreferrer sponsored",
+      "rank": 1
+    },
+    {
+      "offer_id": "aff_dmm_fx",
+      "service_key": "dmm_fx",
+      "service_name": "DMM FX",
+      "asp": "A8.net",
+      "title": "DMM FX（為替・リスク管理口座）",
+      "category": "為替・FX",
+      "reward_yen": 30000,
+      "reward_note": "成果報酬 30,000円（参考値）",
+      "status": "active",
+      "approved": true,
+      "expires_at": "2027-12-31",
+      "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH",
+      "cta": "DMM FXを見る",
+      "description": "業界最狭水準スプレッドと取引手数料無料。KAIROS FXの資金管理・リスクワード試算と好相性の口座環境。",
+      "badge": "為替・FX",
+      "theme_tags": [
+        "asset",
+        "finance",
+        "fx"
+      ],
+      "priority": 88,
+      "impression_url": "",
+      "is_sample": false,
+      "fallback_triggered": false,
+      "fallback_chain": [],
+      "compared_asps": [
+        "A8.net"
+      ],
+      "pr_label": "PR（広告）",
+      "is_pr": true,
+      "rel": "noopener noreferrer sponsored",
+      "rank": 2
+    },
+    {
+      "offer_id": "ing_a8net_d9019b4b",
+      "service_key": "ing_a8net_d9019b4b",
+      "service_name": "東証プライム上場グループが運営する「日本最大級」の韓国語教室【株式会社 K Village】",
+      "asp": "A8.net",
+      "title": "東証プライム上場グループが運営する「日本最大級」の韓国語教室【株式会社 K Village】",
+      "category": "金融・FX・投資",
+      "reward_yen": 11000,
+      "reward_note": "成果報酬: 新規入会11000円 / A8.net 提携プログラム",
+      "status": "active",
+      "approved": true,
+      "expires_at": "2027-12-31",
+      "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=4BISV0+5YXI5U+4GDM+631SY",
+      "cta": "公式詳細を見る",
+      "description": "成果報酬: 新規入会11000円 / A8.net 提携プログラム",
+      "badge": "金融・FX・投資",
+      "theme_tags": [
+        "fx",
+        "trend"
+      ],
+      "priority": 60,
+      "impression_url": "",
+      "is_sample": false,
+      "fallback_triggered": false,
+      "fallback_chain": [],
+      "compared_asps": [
+        "A8.net"
+      ],
+      "pr_label": "PR（広告）",
+      "is_pr": true,
+      "rel": "noopener noreferrer sponsored",
+      "rank": 3
+    },
+    {
+      "offer_id": "ing_a8net_05002747",
+      "service_key": "ing_a8net_05002747",
+      "service_name": "得して走ろう！法人ＥＴＣカード",
+      "asp": "A8.net",
+      "title": "得して走ろう！法人ＥＴＣカード",
+      "category": "金融・FX・投資",
+      "reward_yen": 10000,
+      "reward_note": "成果報酬: 新規成約10000円 / A8.net 提携プログラム",
+      "status": "active",
+      "approved": true,
+      "expires_at": "2027-12-31",
+      "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=4BISV9+7OUL2Q+1WW0+BWVTE",
+      "cta": "公式詳細を見る",
+      "description": "成果報酬: 新規成約10000円 / A8.net 提携プログラム",
+      "badge": "金融・FX・投資",
+      "theme_tags": [
+        "fx",
+        "trend"
+      ],
+      "priority": 60,
+      "impression_url": "",
+      "is_sample": false,
+      "fallback_triggered": false,
+      "fallback_chain": [],
+      "compared_asps": [
+        "A8.net"
+      ],
+      "pr_label": "PR（広告）",
+      "is_pr": true,
+      "rel": "noopener noreferrer sponsored",
+      "rank": 4
+    }
+  ]
+}

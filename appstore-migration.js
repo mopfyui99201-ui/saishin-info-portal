@@ -45,7 +45,7 @@
     { id: "kairos", name: "KAIROS FX", icon: "kairos.png",
       tagline: "FX市場分析・マルチ通貨・損益シミュレーター",
       price: "基本無料 ／ VIP 月額480円・年額3,980円",
-      url: "https://apps.apple.com/jp/iphone/search?term=KAIROS%20FX",
+      url: "https://apps.apple.com/jp/app/id6846342943",
       trial: "fx", anchor: "kairos-fx", support: "" },
     { id: "equus", name: "EQUUS AI", icon: "equus.png",
       tagline: "競馬5大ファクター分析・資金配分シミュレーション",

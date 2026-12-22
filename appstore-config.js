@@ -23,8 +23,8 @@ window.KAIRI_APPS_META = {
   comedian: { appleId: "6846773171", url: "https://apps.apple.com/jp/app/id6846773171", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
   /* 2. 『LUXE AVENUE - Tokyo』（超高級セレブ街ドット絵ライフ・シミュレーション / Apple ID: 6848663995 / macOS 1.0 審査待ち） */
   luxe:   { appleId: "", url: "", pendingAppleId: "6848663995", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/luxe-avenue.html" },
-  /* 3. 『KAIROS FX』（FX分析ツール） */
-  kairos: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" },
+  /* 3. 『KAIROS FX』（FX分析ツール / Bundle ID: com.kairi.kairosfx / Apple ID: 6846342943 / iOS 1.0 公開中・macOS 1.0 審査待ち） */
+  kairos: { appleId: "6846342943", url: "https://apps.apple.com/jp/app/id6846342943", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#kairos-fx" },
   /* 4. 『EQUUS AI』（競馬データ分析） */
   equus:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#equus-ai" },
   /* 5. 『STRIKER TERMINAL』（toto・サッカー分析） */

@@ -1,0 +1,54 @@
+/* imobile-slot.js — i-mobile Ad Network slot for APEX INSIGHT portal (05_APEX_INSIGHT).
+ * PC/SP platform tags are kept strictly separated: only the matching platform's
+ * mid/asid/elementid is pushed and rendered at runtime. The other platform's tag
+ * is never loaded into the DOM. AdSense / affiliate tags are untouched. */
+(function () {
+  'use strict';
+  var CFG = {
+    src: 'https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104',
+    pc: { pid: 85992, mid: 600101, asid: 1958920, elementid: 'im-64978a19724948efa6979fca847a2282' },
+    sp: { pid: 85992, mid: 600102, asid: 1958921, elementid: 'im-6f0dcb10abdd4523a14c86af25e266b9' }
+  };
+  function ensureStyle() {
+    if (document.getElementById('imobile-slot-style')) return;
+    var st = document.createElement('style');
+    st.id = 'imobile-slot-style';
+    st.textContent = '.slot-imobile{margin:28px auto;max-width:720px;padding:12px 14px;border:1px dashed rgba(212,175,55,.35);border-radius:10px;background:rgba(12,12,16,.6);text-align:center}.slot-imobile .adsense-label{font-size:10.5px;letter-spacing:.08em;color:#8a8f9c;margin-bottom:6px}';
+    document.head.appendChild(st);
+  }
+  function mount() {
+    if (document.querySelector('.slot-imobile[data-imobile-mounted="1"]')) return;
+    ensureStyle();
+    var slot = document.createElement('div');
+    slot.className = 'slot-imobile';
+    slot.setAttribute('data-imobile-pos', 'portal_end');
+    slot.setAttribute('data-imobile-enabled', 'true');
+    slot.setAttribute('data-imobile-mounted', '1');
+    slot.innerHTML = '<div class="adsense-label">スポンサーリンク</div><div class="imobile-mount"></div>';
+    var anchor = document.querySelector('footer');
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(slot, anchor);
+    } else {
+      document.body.appendChild(slot);
+    }
+    var isSP = !!(window.matchMedia && window.matchMedia('(max-pointer:coarse),(max-width:768px)').matches);
+    var c = isSP ? CFG.sp : CFG.pc;
+    var mountEl = slot.querySelector('.imobile-mount');
+    if (!c || !mountEl) return;
+    var ad = document.createElement('div');
+    ad.id = c.elementid;
+    mountEl.appendChild(ad);
+    (window.adsbyimobile = window.adsbyimobile || []).push({
+      pid: c.pid, mid: c.mid, asid: c.asid, type: 'banner', display: 'inline', elementid: c.elementid
+    });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = CFG.src;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();

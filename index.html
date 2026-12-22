@@ -1135,6 +1135,11 @@
     box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28); transition: filter .2s, transform .2s;
   }
   .wd-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .wd-btn.wd-web {
+    background: rgba(255, 255, 255, 0.05); color: #e7cd82 !important;
+    border: 1px solid rgba(212, 175, 55, 0.5); box-shadow: none; margin-top: 8px;
+  }
+  .wd-btn.wd-web:hover { filter: brightness(1.15); }
   .wd-sub-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-top: 2px; }
   .wd-sub { font-size: .7rem; font-weight: 700; color: #e7cd82; text-decoration: none; }
   .wd-sub:hover { text-decoration: underline; }
@@ -1341,7 +1346,7 @@
         <h1>APEX INSIGHT</h1>
       </div>
       <p class="catch">データと戦略が交差する、次世代デジタル・インテリジェンス拠点</p>
-      <p class="sub">期間限定・無料Web分析ツール4選、全8公式アプリ、ジャンル別の厳選サービス比較を迷わず案内する総合ハブ</p>
+      <p class="sub">無料Web分析ツール4選、全8公式アプリ、ジャンル別の厳選サービス比較を迷わず案内する総合ハブ</p>
 
       <div id="apex-hero-visual" style="max-width:960px;margin:18px auto 0;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,0.42);box-shadow:0 20px 52px rgba(0,0,0,0.65);"><picture><source srcset="assets/luxury/ogp/ogp_00_apex_hub.webp" type="image/webp"><img src="assets/luxury/ogp/ogp_00_apex_hub.png" alt="APEX INSIGHT 次世代データ分析＆4大専門計算ツール総合ハブ" width="1200" height="630" style="display:block;width:100%;height:auto;"></picture></div>
 
@@ -1351,7 +1356,7 @@
           <a class="release-bar-cta slit-new" href="apps/suijo-no-slit.html" data-track="hero-app-slit">『水上のSLIT』専用ページ・画面プレビュー →</a>
           <a class="release-bar-cta ginrin-new" href="apps/ginrin-sprint.html" data-track="hero-app-ginrin">『銀輪のSPRINT』専用ページ・画面プレビュー →</a>
         </div>
-        <p class="release-bar-sub">全8タイトル体制｜App Store正式版への完全移行に伴い、4大Webツール（FX / 競馬 / toto / パチスロ）の無料Web版はまもなく公開終了。各専門ページで今すぐお試しください。</p>
+        <p class="release-bar-sub">全8タイトル体制｜KAIROS FX は App Store 版リリース済みで Web版と並行公開中。残る3大Webツール（競馬 / toto / パチスロ）はアプリ版リリースに伴い順次終了予定です。</p>
       </div>
 
       <!-- ファーストビュー直下：注目アプリ専用ページ導線 -->
@@ -1406,19 +1411,20 @@
       <div class="sec-head">
         <div class="orn" style="letter-spacing:.28em;font-size:.66rem;">LIMITED FREE WEB TERMINALS</div>
         <h2>期間限定・無料Web版 4大専門ツール</h2>
-        <p>App Store正式版へ完全移行するため、ブラウザ無料Web版はまもなく公開終了となります。今すぐ登録不要でお試しください。</p>
+        <p>KAIROS FX は App Store 版リリース済みで Web版と並行公開中。残り3ツールの無料Web版はアプリ版リリースに伴い順次公開終了予定です。今すぐ登録不要でお試しください。</p>
       </div>
       <div class="hub-scarcity-strip">
-        <strong>期間限定・無料Web版公開中（まもなく終了）</strong> — 公開終了後はApp Store正式アプリ版へ完全移行します。各ツールの詳細計算機・解説・厳選比較は対応する専門ページからご利用いただけます。
+        <strong>KAIROS FX：アプリ版リリース済・Web版継続公開中</strong> — 競馬・toto・パチスロの無料Web版は公開終了に向けて提供中です。各ツールの詳細計算機・解説・厳選比較は対応する専門ページからご利用いただけます。
       </div>
       <div style="max-width:1080px;margin:16px auto 18px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.36);"><picture><source srcset="assets/luxury/banners/banner_01_apex_insight.webp" type="image/webp"><img src="assets/luxury/banners/banner_01_apex_insight.png" alt="APEX INSIGHT 全8公式アプリ・4大専門Webツール" width="1600" height="500" loading="lazy" style="display:block;width:100%;height:auto;"></picture></div>
       <div class="web-direct-grid">
         <div class="web-direct-card" id="kairos-fx">
-          <span class="wd-kicker">WEB 01 // まもなく終了</span>
+          <span class="wd-kicker">WEB 01 // アプリ版リリース済</span>
           <img class="wd-ico" src="assets/series/kairos.png" alt="KAIROS FX アイコン" loading="lazy">
           <h3>KAIROS FX</h3>
-          <p class="wd-desc">FXリスクリワード＆損益シミュレーター 無料Web版（30+通貨ペア・9時間軸）</p>
-          <a class="wd-btn" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener" data-track="hub-direct-fx">今すぐ無料で試す ↗</a>
+          <p class="wd-desc">FXリスクリワード＆損益シミュレーター（30+通貨ペア・9時間軸）— App Store版リリース済み・Web版と並行公開中</p>
+          <a class="wd-btn" href="https://apps.apple.com/jp/app/id6846342943" target="_blank" rel="noopener" data-track="hub-appstore-kairos">App Storeで入手（アプリ版）↗</a>
+          <a class="wd-btn wd-web" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener" data-track="hub-direct-fx">ブラウザで今すぐ試す（Web版）↗</a>
           <div class="wd-sub-row">
             <a class="wd-sub" href="fx-tools.html">FX計算機・口座比較 →</a>
             <a class="wd-sub" href="support.html#kairos-fx">FAQ・仕様</a>
@@ -1795,13 +1801,13 @@
       <a class="footer-app-link" href="apps/suijo-no-slit.html"><span>水上のSLIT〜賞金王への航跡〜</span><span class="footer-app-tag">専用ページ →</span></a>
       <a class="footer-app-link" href="apps/ginrin-sprint.html"><span>銀輪のSPRINT〜KEIRINグランプリへの軌跡〜</span><span class="footer-app-tag">専用ページ →</span></a>
       <a class="footer-app-link" href="apps/luxe-avenue.html"><span>LUXE AVENUE - Tokyo</span><span class="footer-app-tag">Web版公開中 →</span></a>
-      <a class="footer-app-link" href="fx-tools.html"><span>KAIROS FX</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
+      <a class="footer-app-link" href="fx-tools.html"><span>KAIROS FX</span><span class="footer-app-tag">アプリ版配信中・Web版公開中</span></a>
       <a class="footer-app-link" href="keiba-keirin.html"><span>EQUUS AI</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
       <a class="footer-app-link" href="toto-multi.html"><span>STRIKER TERMINAL</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
       <a class="footer-app-link" href="slot-setup.html"><span>CROWN COUNTER</span><span class="footer-app-tag">期間限定Web版公開中</span></a>
     </div>
     <div class="footer-nav-row" aria-label="4大専門Webサイト直接アクセス">
-      <div class="footer-nav-label">期間限定・無料Web版 4大ツール（まもなく終了）</div>
+      <div class="footer-nav-label">無料Web版 4大ツール（KAIROS FXはアプリ版リリース済・Web版併用中）</div>
       <a class="footer-nav-pill" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener">KAIROS FX Web版 ↗</a>
       <a class="footer-nav-pill" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener">EQUUS AI Web版 ↗</a>
       <a class="footer-nav-pill" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener">STRIKER TERMINAL Web版 ↗</a>

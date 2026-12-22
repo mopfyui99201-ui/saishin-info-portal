@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 06:30:58",
+  "generated_at": "2026-12-23 06:30:26",
   "collector": "real_review_collector.py",
   "mode": "real_only",
   "disclaimer": "※掲載されている口コミは、App Store・みん評等の外部レビュー媒体および実際の利用者投稿から検証の上で引用・同期した実在データです。実在口コミが確認できないサービスは無理に掲載せず0件としています。",
@@ -224,6 +224,28 @@
     }
   },
   "reviews": [
+    {
+      "id": "real-mh-docomo-hikari-9d907902ee",
+      "service": "docomo_hikari",
+      "nick": "正義のみかた",
+      "rating": 1,
+      "body": "今回、マンションタイプで、申込したあと、数日たった平日午前11時頃、突然、至急電話するようメールがあり、電話すると、工事の手続きが、済んでないから、、3週間先の工事はできないと、NTTから連絡があり、大至急、マンション管理会社責任者の許可をとり、更に各階の、メーターボックスの、解錠許可も取るよう、言われたので、その旨を。NTTに、確認すると、そんな事はありえないと、言われた、要するにドコモ光サービスの、一人芝居だった。問いただすと、平謝り。全く最低、最悪の、ドコモ光サービス、契約申込は、考え直した方がいい、大失敗だった。",
+      "ts": 1797942418000,
+      "source": "minhyo_jp",
+      "source_label": "みん評 (ドコモ光)",
+      "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-as-1073815664-87e1b3609f",
+      "service": "rakuten_music",
+      "nick": "awtmpdpaあ",
+      "rating": 4,
+      "body": "【ポイントについて】未獲得分のポイントを一括で受け取れるメニューが欲しい\nいちいち１つずつ開かなければならないのはとても手間だと感じる",
+      "ts": 1797842733000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
     {
       "id": "real-as-886492891-b83f6360b6",
       "service": "expressvpn",
@@ -465,17 +487,6 @@
       "source": "appstore_jp",
       "source_label": "App Store (松井証券 日本株アプリ)",
       "source_url": "https://apps.apple.com/jp/app/id1554059905"
-    },
-    {
-      "id": "real-as-1073815664-5b16bdeb2c",
-      "service": "rakuten_music",
-      "nick": "dghhcginb",
-      "rating": 2,
-      "body": "毎回ログイン求められてめんどくさいかも。\n楽天ユーザーですがそこまで音楽聞かないので勿体ない感じはありますね。",
-      "ts": 1796283489000,
-      "source": "appstore_jp",
-      "source_label": "App Store (楽天ミュージック)",
-      "source_url": "https://apps.apple.com/jp/app/id1073815664"
     },
     {
       "id": "real-as-1059697991-e833891fc7",
@@ -1290,17 +1301,6 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (auひかり)",
       "source_url": "https://minhyo.jp/au-hikari"
-    },
-    {
-      "id": "real-mh-docomo-hikari-23daf7e555",
-      "service": "docomo_hikari",
-      "nick": "ハンドルネーム",
-      "rating": 1,
-      "body": "NTTドコモが原因の不具合が発生しました｡ その為､ 以下から問い合わせようと試みました｡ \n\nNTTドコモ社　の　サポート窓口 お問い合わせ\n\n然し､ 何処にも 問い合わせ方法が存在せず､ 電話番号も E-メール アドレスも記述されていませんでした｡ よくある質問の解答集のみ存在しました｡ チャットも存在しましたが､ 何を質問しても [コンピューターによる意味不明な返答] しか表示されず､ 何度チャットしても人間からの返答は表示されませんでした｡ もちろん､ [コンピューターによる意味不明な返答] では問題は解決されませんでした｡ 結局どうすればいい…",
-      "ts": 1670810889000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (ドコモ光)",
-      "source_url": "https://minhyo.jp/docomo-hikari"
     },
     {
       "id": "real-mh-au-hikari-87fe910709",

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mopfyui99201-ui.github.io/saishin-info-portal/sitemap.xml
+Sitemap: https://portal.kairi-solutions.com/sitemap.xml

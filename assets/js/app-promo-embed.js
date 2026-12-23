@@ -1,7 +1,7 @@
 /* app-promo-embed.js — 4サイト＋05_APEX_INSIGHT共通「公式統合アプリ」バナー差し込みスクリプト */
 (function () {
   'use strict';
-  var APP_URL = (window.KAIRI_ALL_IN_ONE_URL || 'https://kairi-tools-app.pages.dev/');
+  var APP_URL = (window.KAIRI_ALL_IN_ONE_URL || 'https://app.kairi-solutions.com/');
   function mount(targetId) {
     var host = document.getElementById(targetId || 'kairi-app-promo-slot');
     if (!host) return;

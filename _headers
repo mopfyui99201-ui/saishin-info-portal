@@ -1,0 +1,8 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), bluetooth=(), serial=(), hid=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://kairi-solutions.com https://pagead2.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://adm.shinobi.jp https://spdeliver.i-mobile.co.jp https://imp-adedge.i-mobile.co.jp https://js.ad-stir.com https://ad-stir.com https://*.ad-stir.com https://adstirservice.com https://*.adstirservice.com https://*.im-apps.net https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: http:; connect-src 'self' https://kairi-solutions.com https://portal.kairi-solutions.com https://app.kairi-solutions.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://cloudflareinsights.com https://ad-stir.com https://*.ad-stir.com https://adstirservice.com https://*.adstirservice.com https://*.im-apps.net; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://adm.shinobi.jp https://spdeliver.i-mobile.co.jp https://js.ad-stir.com https://ad-stir.com https://*.ad-stir.com https://adstirservice.com https://*.adstirservice.com https://*.im-apps.net; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self';

@@ -81,8 +81,8 @@ window.KAIRI_WEB_TRIAL = {
       "name": "水上のSLIT〜賞金王への航跡〜",
       "icon": "assets/series/suijo-no-slit.png",
       "anchor": "suijo-no-slit",
-      "status": "soon",
-      "label": "App Store 近日公開"
+      "status": "live",
+      "label": "iOS版 App Store 配信中（macOS版 審査中）"
     },
     "ginrin": {
       "name": "銀輪のSPRINT〜KEIRINグランプリへの軌跡〜",

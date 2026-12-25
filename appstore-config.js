@@ -31,8 +31,8 @@ window.KAIRI_APPS_META = {
   striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" },
   /* 6. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
   crown:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" },
-  /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Release Preview） */
-  slit:   { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/suijo-no-slit.html" },
+  /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Bundle ID: com.kairi.suijounoslit.ios / Apple ID: 6849536401 / iOS 1.0 配信中・macOS 1.0 審査中） */
+  slit:   { appleId: "6849536401", url: "https://apps.apple.com/jp/app/id6849536401", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/suijo-no-slit.html" },
   /* 8. 『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』（超本格競輪育成＆全国43競輪場AI予想RPG / Release Preview） */
   ginrin: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/ginrin-sprint.html" }
 };
@@ -137,7 +137,7 @@ window.KAIRI_LUXE_PROMO = {
  * ========================================================================= */
 window.KAIRI_SLIT_PROMO = {
   name: "水上のSLIT〜賞金王への航跡〜",
-  label: "COMING SOON // App Store 近日公開予定",
+  label: "iOS版 App Store 配信中（macOS版 審査中）",
   icon: "assets/series/suijo-no-slit.png",
   catch: "コンマ01秒のスリットに人生を賭けろ！整備・予想・リアル物理レースが融合した、超本格ボートレース育成RPG。",
   overview: "実際のボートレース（競艇）のルール・物理演算・選手生活をドット絵の世界で徹底再現した本格シミュレーション＆育成RPG。新人レーサーとして頂点の「賞金王（SGグランプリ制覇）」を目指す【レーサーモード】と、自己学習するAI予想屋「辰っちゃん」と共に展開を読み解き舟券で一攫千金を狙う【レース予想モード】の2つの楽しみ方が融合。",
@@ -147,15 +147,15 @@ window.KAIRI_SLIT_PROMO = {
   "4つの広大なエリアとリアルな選手宿舎ライフ（「選手宿舎」「整備場」「競艇場ピット・水面」「一般スタンド・舟券場」探索、体力・睡眠不足度・入浴経過日数管理＆3日未入浴でハエが湧くリアル仕様）",
   "半年ごとの級別審査＆グレード制覇ロード（B2→B1→A2→A1昇格、一般戦〜G3〜G2〜G1〜年末頂上決戦「SGグランプリ」制覇）"
   ],
-  meta: ["iOS / macOS（予定）", "基本プレイ無料（予定）", "Coming Soon", "レーサー育成 × AI舟券予想"],
+  meta: ["iOS版 App Store 配信中（Ver 1.0）", "macOS版 審査中", "基本プレイ無料", "レーサー育成 × AI舟券予想"],
   previews: [
   { src: "assets/series/suijo-slit-race.jpg", cap: "0.01秒大時計＆リアル物理レース" },
   { src: "assets/series/suijo-slit-garage.jpg", cap: "プロペラ叩き＆チルト整備場" },
   { src: "assets/series/suijo-slit-tatsu.jpg", cap: "自己学習型AI予想屋・辰っちゃん" },
   { src: "assets/series/suijo-slit-dorm.jpg", cap: "4大エリア＆リアル選手宿舎ライフ" }
   ],
-  statusLabel: "COMING SOON // App Store 近日公開予定",
-  statusNote: "App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします"
+  statusLabel: "iOS版 App Store 配信中（Ver 1.0）・macOS版 審査中",
+  statusNote: "iPhone / iPad で無料ダウンロード可能（Apple ID: 6849536401）｜macOS版は現在審査中です"
 };
 
 /* =========================================================================

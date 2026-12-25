@@ -1,15 +1,16 @@
 {
-  "generated_at": "2026-12-25 18:31:14",
+  "generated_at": "2026-12-26 06:30:49",
   "collector": "real_review_collector.py",
   "mode": "real_only",
   "disclaimer": "※掲載されている口コミは、App Store・みん評等の外部レビュー媒体および実際の利用者投稿から検証の上で引用・同期した実在データです。実在口コミが確認できないサービスは無理に掲載せず0件としています。",
   "stats": {
-    "total_services": 54,
-    "services_with_reviews": 10,
-    "zero_review_services": 44,
-    "total_reviews": 71,
+    "total_services": 53,
+    "services_with_reviews": 15,
+    "zero_review_services": 38,
+    "total_reviews": 109,
     "by_source": {
-      "minhyo_jp": 71
+      "minhyo_jp": 64,
+      "appstore_jp": 45
     }
   },
   "services": {
@@ -56,10 +57,6 @@
     "svc_4be9964e": {
       "name": "【高単価・商品続々追加中】駅メロ制作に文化財貸切─地方の特別な体験が買える！",
       "cat": "総合・その他"
-    },
-    "shun10_stocks": {
-      "name": "旬の厳選10銘柄",
-      "cat": "金融・FX・投資"
     },
     "svc_4cb87bb0": {
       "name": "【資格認定あり・顧客紹介あり・歩合報酬あり】動画教材エディター養成コース参加者募集",
@@ -254,6 +251,28 @@
       "source_url": "https://minhyo.jp/softbank-hikari"
     },
     {
+      "id": "real-as-1554059905-8cea4bc652",
+      "service": "matsui_kabu",
+      "nick": "メル&ダッフィ",
+      "rating": 5,
+      "body": "【SBIとは大違い、使いやすい。】入出金が直ぐにできるし、売り買いも顔認証で即出来る。",
+      "ts": 1798103549000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1059697991-ec3f89c74b",
+      "service": "skyperfectv",
+      "nick": "2天閣",
+      "rating": 5,
+      "body": "【ワンエンのライブ生配信をありがとう】超楽しかったです",
+      "ts": 1798020290000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
       "id": "real-mh-docomo-hikari-9d907902ee",
       "service": "docomo_hikari",
       "nick": "正義のみかた",
@@ -263,6 +282,50 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (ドコモ光)",
       "source_url": "https://minhyo.jp/docomo-hikari"
+    },
+    {
+      "id": "real-as-1073815664-87e1b3609f",
+      "service": "rakuten_music",
+      "nick": "awtmpdpaあ",
+      "rating": 4,
+      "body": "【ポイントについて】未獲得分のポイントを一括で受け取れるメニューが欲しい\nいちいち１つずつ開かなければならないのはとても手間だと感じる",
+      "ts": 1797842733000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-886492891-b83f6360b6",
+      "service": "expressvpn",
+      "nick": "かおちゃんダンス",
+      "rating": 1,
+      "body": "【ダメ】環境が変わるとクルクル回っているだけ\n二度と更新したくない",
+      "ts": 1797719987000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-886492891-4949d0df8b",
+      "service": "expressvpn",
+      "nick": "Nori78785",
+      "rating": 5,
+      "body": "【安心します】ON.OFFが簡単なので楽です。",
+      "ts": 1797580438000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-886492891-a04cfa9c6d",
+      "service": "expressvpn",
+      "nick": "rakci8",
+      "rating": 1,
+      "body": "【Latest version?】App Storeからダウンロードして使っていたら、設定で不便なことがあり、あれやこれら調べていたら、App Storeのバージョンがかなり古いことが分かり、ExpressVPNのホームページからインストールして最新にしました。結果として不便なことは解決しました。",
+      "ts": 1797579233000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
     },
     {
       "id": "real-mh-softbank-hikari-4dc2ff84d0",
@@ -298,6 +361,94 @@
       "source_url": "https://minhyo.jp/skyperfectv"
     },
     {
+      "id": "real-as-1059697991-171fdc316f",
+      "service": "skyperfectv",
+      "nick": "たゆろう",
+      "rating": 1,
+      "body": "【重いしUIも最低】ライブ配信のために入れましたが、重くてタイトル画面から動かない。配信アプリとして最低です。。",
+      "ts": 1797125787000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1073815664-0c063d28d9",
+      "service": "rakuten_music",
+      "nick": "ピグピグピグピグマン",
+      "rating": 1,
+      "body": "【バグ…】最近多すぎる…全然聞けない…",
+      "ts": 1796942481000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-c02944a389",
+      "service": "rakuten_music",
+      "nick": "なぬううん",
+      "rating": 1,
+      "body": "【朝の時間帯聴けない】通勤で使うことを目的に月額加入したが最近は朝の時間帯はほぼ使えない。電波は5Gなのでアプリ側の問題。このまま使えないままなら解約する。お金払って、不便はサービスとしてどうか。",
+      "ts": 1796941181000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-0207d63dbe",
+      "service": "rakuten_music",
+      "nick": "72々€6○28=:×",
+      "rating": 2,
+      "body": "【安いことしか取り柄がない】他のアプリでは滅多に通信エラーなんて出なかったのに、このアプリはアプリ開くたび毎回出る。なんで他責思考なん？\nあと、検索した時に上の方に表示される歌がoffvocalだったり、カバーだったり、海外のよく分からんアーティストの曲が出てくる。検索機能ゴミすぎる。安いから我慢しろってか？？",
+      "ts": 1796940755000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-886492891-95afa5116e",
+      "service": "expressvpn",
+      "nick": "saorimimona6",
+      "rating": 5,
+      "body": "【ExpressVPN】Good enjoy 安定してますね。簡単早い",
+      "ts": 1796877298000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-1073815664-b46375304a",
+      "service": "rakuten_music",
+      "nick": "4410〆9",
+      "rating": 1,
+      "body": "【通信エラー多すぎて】コスパが良い。だけどさすがに通信エラーや不具合が多すぎる。\n勝手に音楽が再生され出す時があってびっくりします。",
+      "ts": 1796684246000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-8dce0ba38b",
+      "service": "rakuten_music",
+      "nick": "レモンマン、",
+      "rating": 1,
+      "body": "【電波悪すぎる】楽天モバイルを使っています。\n携帯の電波は全て立っているのに、再生できず、オフライン再生を進められます。\nオフライン再生の設定などしていないので急なことで音楽を聴けませんでした。\n携帯を再起動しても直りません。\n月額料金払ってるのに音がかく聴けないとか意味不明です。\n元々楽天モバイル自体回線が弱いからかもしれませんが、このまま再生できなければApple Musicに戻そうと思います。",
+      "ts": 1796683487000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-1073815664-ddddb9e29a",
+      "service": "rakuten_music",
+      "nick": "しょた729",
+      "rating": 1,
+      "body": "【金払ってこれはやばい】楽天モバイルで電波は4本５Ｇと表示されている状態で本アプリを起動して操作をするとすぐに電波の良いところでやり直せと表示される。\nリトライを繰り返してもかわらない\n曲が聴けない。",
+      "ts": 1796683339000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
       "id": "real-mh-pcwrap-b8584fa153",
       "service": "pc_wrap",
       "nick": "KAT",
@@ -307,6 +458,72 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (PC WRAP)",
       "source_url": "https://minhyo.jp/pcwrap"
+    },
+    {
+      "id": "real-as-1073815664-c3c85dc7a7",
+      "service": "rakuten_music",
+      "nick": "しろぴこまめ",
+      "rating": 1,
+      "body": "ダイヤモンド、プラチナ、ゴールド、シルバーはずっと無料で聴き放題みたいなつりに騙された。一曲目はフルで聴けたけど次の曲はワンフレーズしか聴けない。780円なら安いしと思って登録したら今度は検索をしても聴きたい曲が出ない。出たかと思ったら全く知らない人がカバーして歌っているしショック！！！\nあり得ないです。2度騙された気分になりました。今すぐにでも解約したいですけど、３０日無料とかってやつのせいで来月にならなきゃ解約出来ないのかな？！とにかく残念過ぎた。一つだけ良いところは音質は良いです。",
+      "ts": 1796372198000,
+      "source": "appstore_jp",
+      "source_label": "App Store (楽天ミュージック)",
+      "source_url": "https://apps.apple.com/jp/app/id1073815664"
+    },
+    {
+      "id": "real-as-886492891-36ac259f99",
+      "service": "expressvpn",
+      "nick": "kiporuru",
+      "rating": 2,
+      "body": "【使えできなくなった】2026年8月購入した2年PROプラン。\n今中国在住です。\n学校と連絡はGmailしかないので、購入しました。\n8月から10月までは任意のＩＰが使えますが、10月末はＩＰ繋ぐさえ切れてしまい、Googleも訪問できなくなった。\nしたがない、専用ＩＰを日本で設定し、専用ＩＰはまだ使える。\nしかし、11月26日、新しいバージョン更新とともに、専用ＩＰも使えできなくなる。繋ぐとしても、Google訪問さえ、すぐに切れて、訪問もできなくなる。\nアプリ内のサポートは真っ白で、使えない。\nちょっと待ってなら、なおすと思うが、12月4日今現在も…",
+      "ts": 1796364284000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
+      "id": "real-as-1554059905-ed4cd82966",
+      "service": "matsui_kabu",
+      "nick": "seesaa",
+      "rating": 4,
+      "body": "楽天証券から移行しました。アプリはまだ慣れませんが悪くないです。ただその日の実現損益が見れないのが残念…他の方も言ってましたが、アプリで確認できるようにして欲しい。それ以外は文句ないです。",
+      "ts": 1796334576000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1059697991-e833891fc7",
+      "service": "skyperfectv",
+      "nick": "Ukurosakura",
+      "rating": 1,
+      "body": "【ログインできない時の覚書】AdGuard off、DNS自動でログイン。ログイン出来れば元に戻しても起動する。\n再起動時も同様の操作が必要。",
+      "ts": 1796074389000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1059697991-003842c6c6",
+      "service": "skyperfectv",
+      "nick": "きえいこ",
+      "rating": 5,
+      "body": "【北山宏光のTHE WORLD BEYOND】毎回興味深い内容で、最高の番組でした。\nまた続編を期待してます。",
+      "ts": 1795858607000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1554059905-04222238dc",
+      "service": "matsui_kabu",
+      "nick": "うなじう",
+      "rating": 3,
+      "body": "【過去からの資産の変化をグラフなどで見ることができない】ネットによる取引には概ね満足していますが、資産の変化をグラフなどで見る事ができないことが不満です。",
+      "ts": 1795777366000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
     },
     {
       "id": "real-mh-au-hikari-d95c400b23",
@@ -320,6 +537,17 @@
       "source_url": "https://minhyo.jp/au-hikari"
     },
     {
+      "id": "real-as-886492891-c91b25aee5",
+      "service": "expressvpn",
+      "nick": "ぬーふぃー",
+      "rating": 1,
+      "body": "【無償期間の使い方】有料登録後、1ヶ月以内に返金申請しなければ返金はない。",
+      "ts": 1795616964000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
       "id": "real-mh-matsui-8b30704bff",
       "service": "matsui_ideco",
       "nick": "Xjion",
@@ -329,6 +557,17 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (松井証券)",
       "source_url": "https://minhyo.jp/matsui"
+    },
+    {
+      "id": "real-as-886492891-509c0ad5cd",
+      "service": "expressvpn",
+      "nick": "りうちゃん1",
+      "rating": 5,
+      "body": "まじで最高なぜなら最高だから\nまじで使ってみろお金はかかるけど\n最高だぞまじで！",
+      "ts": 1794569604000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
     },
     {
       "id": "real-mh-docomo-hikari-e527aad022",
@@ -342,6 +581,17 @@
       "source_url": "https://minhyo.jp/docomo-hikari"
     },
     {
+      "id": "real-as-886492891-ea545869b4",
+      "service": "expressvpn",
+      "nick": "rika,",
+      "rating": 1,
+      "body": "【一切繋がらなくなった。】中国で使用していますが、２ヶ月くらいは使えていたがその後２ヶ月全く使えません。\nずっと再接続中です。\n一年で契約したのに詐欺にあった気分です。\n\n※追記\nモバイルデータ通信なら、遅いですがたまに使える時もあるようです。\nしかしWi-Fiは一切ダメです。\n\nもちろん最新にアップデートしてますし、サーバーやプロトコルを変えてもダメです。",
+      "ts": 1794234600000,
+      "source": "appstore_jp",
+      "source_label": "App Store (ExpressVPN公式)",
+      "source_url": "https://apps.apple.com/jp/app/id886492891"
+    },
+    {
       "id": "real-mh-docomo-hikari-d83cb3679b",
       "service": "docomo_hikari",
       "nick": "シゲタ",
@@ -353,15 +603,48 @@
       "source_url": "https://minhyo.jp/docomo-hikari"
     },
     {
-      "id": "real-mh-skyperfectv-8f4ce5edf0",
+      "id": "real-as-1059697991-370ceba28b",
       "service": "skyperfectv",
-      "nick": "aoyama",
+      "nick": "Lala33koh",
       "rating": 1,
-      "body": "日テレG＋で世界選手権を独占放送しているがライブ中継ない。無料は2週間だけだが柔道世界選手権は阿部兄弟のみライブ配信。その他は大会終了後、2週間後に20時～録画放送で録画できないため見れないし、2週間の無料期間中に見れない。\n\n体操世界選手権も独占中継だが、柔道世界選手権で申し込むと無料期間は終わってしまい見れない。\n\nNetflixでWBS独占だったが500円で見れた。ライブで中継しないなら番組ごとにpay per viewにする、アマゾンのようにポイント払いできるなど支払い方法に選択肢がなく、強制的に1か月加入で2千円かかるため高い\n\n加入したくな…",
-      "ts": 1792212044000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (スカパー！)",
-      "source_url": "https://minhyo.jp/skyperfectv"
+      "body": "契約したのに、どの番組も視聴できない。お金だけ取って見れないアプリ。最悪。",
+      "ts": 1793187006000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1059697991-6de41513f1",
+      "service": "skyperfectv",
+      "nick": "ガズト大好き",
+      "rating": 1,
+      "body": "【最悪な😣】激怒して当然だと思う\n観れない",
+      "ts": 1793155510000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1059697991-f46f5b35fc",
+      "service": "skyperfectv",
+      "nick": "8<¥580",
+      "rating": 1,
+      "body": "【番組が見られない】契約しているにもかかわらず、番組に再生ボタンやそれに類するものが表示されない。最悪。金取って視聴させないなら返金して欲しい",
+      "ts": 1792682026000,
+      "source": "appstore_jp",
+      "source_label": "App Store (スカパー！番組)",
+      "source_url": "https://apps.apple.com/jp/app/id1059697991"
+    },
+    {
+      "id": "real-as-1554059905-de9b946d59",
+      "service": "matsui_kabu",
+      "nick": "ぷりん７７７",
+      "rating": 1,
+      "body": "かぶたすの株もらえるキャンペーンで開設\nあれこれ理由つけて結局もらえず",
+      "ts": 1792393648000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
     },
     {
       "id": "real-mh-softbank-hikari-f36f2a20b5",
@@ -375,6 +658,17 @@
       "source_url": "https://minhyo.jp/softbank-hikari"
     },
     {
+      "id": "real-as-1554059905-7ef9224739",
+      "service": "matsui_kabu",
+      "nick": "STR1KEsss",
+      "rating": 5,
+      "body": "【👍】個人的に証券アプリで1番使いやすい！",
+      "ts": 1791737499000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
       "id": "real-mh-docomo-hikari-b093212503",
       "service": "docomo_hikari",
       "nick": "とくめい",
@@ -386,6 +680,39 @@
       "source_url": "https://minhyo.jp/docomo-hikari"
     },
     {
+      "id": "real-as-1554059905-3b17f48350",
+      "service": "matsui_kabu",
+      "nick": "gakuchinbeaver",
+      "rating": 5,
+      "body": "【松井証券イチバンです】真面目で面白い！",
+      "ts": 1791095125000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1554059905-8aa2a25d17",
+      "service": "matsui_kabu",
+      "nick": "キミこ",
+      "rating": 4,
+      "body": "【パスキーの認証が正確に】パスキーの顔認証、手間が取らなくて、スムーズにかんせできて、たすかります。",
+      "ts": 1790939250000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
+      "id": "real-as-1554059905-3b406175e3",
+      "service": "matsui_kabu",
+      "nick": "おおおおなかおたはな",
+      "rating": 2,
+      "body": "せっかく他の機能がいいだけにランキングを100位まで見れるようにしてくれればこのアプリだけで完結できる！",
+      "ts": 1790517234000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 日本株アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1554059905"
+    },
+    {
       "id": "real-mh-softbank-hikari-77b5b3652e",
       "service": "softbank_hikari",
       "nick": "とくめい",
@@ -395,6 +722,28 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (SoftBank光)",
       "source_url": "https://minhyo.jp/softbank-hikari"
+    },
+    {
+      "id": "real-as-1240758182-5e12314b32",
+      "service": "matsui_nisa",
+      "nick": "こういうとこだよ",
+      "rating": 1,
+      "body": "【みんなの言う通り、初回1分で動かない】インストールして、シミュレーションでお試しをしましたが、ロボアドバイザーの設定の最後で、エラーが出て、そこから抜けられません。インストール後1分足らずで動かなくなった…\nみなさんうまく動かないと言ってましたが、本当でした。\n確かに酷いわ…、再立ち上げしても直っていないし、この動かなくなったアプリ、どうすればいいの？",
+      "ts": 1789147477000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-as-1240758182-917e14e925",
+      "service": "matsui_nisa",
+      "nick": "海のカモ",
+      "rating": 1,
+      "body": "【通信エラーループ】通信エラーが無限ループして、アプリが起動しなくなりました",
+      "ts": 1788974326000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
     },
     {
       "id": "real-mh-softbank-hikari-706c69fdfc",
@@ -452,15 +801,26 @@
       "source_url": "https://minhyo.jp/softbank-air"
     },
     {
-      "id": "real-mh-skyperfectv-8bbffba88d",
-      "service": "skyperfectv",
-      "nick": "スカパー最悪",
+      "id": "real-as-1240758182-b730307acb",
+      "service": "matsui_nisa",
+      "nick": "デブグロール",
       "rating": 1,
-      "body": "テレビでは観れてる\nしかし今まで観えてたスマホが急に観えなくなり何度も何度も数え切れないほどIDやパスワードを変更しても観れずオペレーターに相談してもラチがあかない\n言われたとおり一旦IDやパスワードを無効にして（無効にする、したはスカパー側）一週間後に改めて新規登録してくださいと言われ\nその通りしても以前と全く同じ状況\nとにかくオペレーターのいい加減さと知識不足は否めない\nスカパーでプロ野球を観たいので\n出先で観れないのは金の無駄スカパー金泥棒\n不親切極まりない\n対応も変更する気なし\nいい加減にして欲しい\n何故もっとシンプルにできないのか\nそれなら書…",
-      "ts": 1785534952000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (スカパー！)",
-      "source_url": "https://minhyo.jp/skyperfectv"
+      "body": "これ投信のアプリですよね？何故ホーム画面に国内株式先進国株式新興国株式国内債券等々無関係な物がズラーッと並んでるのか意味がわからない。肝心の投信はその他という表示なのは何故？\n証券総合アプリじゃなく投信のアプリですよね？\nホーム画面は投信のポートフォリオを表示すべきでしょう？",
+      "ts": 1785548939000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
+      "id": "real-as-1240758182-2453058209",
+      "service": "matsui_nisa",
+      "nick": "わっぺ23424",
+      "rating": 1,
+      "body": "【UIデザインがゴミ】画面遷移のボタンや操作が分かりにくすぎるし、見づらすぎる、こんなクオリティで同業他社と張り合えると思ってるのか????",
+      "ts": 1784438814000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
     },
     {
       "id": "real-mh-au-hikari-065bc07e45",
@@ -474,6 +834,17 @@
       "source_url": "https://minhyo.jp/au-hikari"
     },
     {
+      "id": "real-as-1240758182-e5981044c2",
+      "service": "matsui_nisa",
+      "nick": "tjmptjt",
+      "rating": 1,
+      "body": "【なにこれ？】今どき、こんなに使いづらいUIは見たことない。星０にしたいぐらい",
+      "ts": 1783584393000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
       "id": "real-mh-softbank-air-72fb8acf1b",
       "service": "softbank_air",
       "nick": "y2",
@@ -485,15 +856,15 @@
       "source_url": "https://minhyo.jp/softbank-air"
     },
     {
-      "id": "real-mh-skyperfectv-6b526cce9e",
-      "service": "skyperfectv",
-      "nick": "Ridian",
-      "rating": 2,
-      "body": "スカパーカスタマーセンターの対応が悪過ぎます。かなり対応が酷い物があるなと感じました。カスタマーセンターの対応が悪いのでよっぽど必要な電話がない限りは自分で解決して電話しない方が良いという事でしょう。ネットとかで手続きが出来る訳ですから。",
-      "ts": 1782271398000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (スカパー！)",
-      "source_url": "https://minhyo.jp/skyperfectv"
+      "id": "real-as-1240758182-73125fb288",
+      "service": "matsui_nisa",
+      "nick": "ppstr91",
+      "rating": 1,
+      "body": "【操作性が劣悪。】投信ポイントをもらうには毎月いちいちエントリーが必要。エントリーすると意味なく30秒間広告バナーを見させられる。主要な他社ならこんな手間は不要。乗り換え推奨。",
+      "ts": 1782917705000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
     },
     {
       "id": "real-mh-au-hikari-502c3a6326",
@@ -518,6 +889,17 @@
       "source_url": "https://minhyo.jp/onamae-com"
     },
     {
+      "id": "real-as-1240758182-ce0894de4e",
+      "service": "matsui_nisa",
+      "nick": "Ha486",
+      "rating": 4,
+      "body": "【損益を気にせずに長期投資に集中できる設計】他社の投信アプリは、ホーム画面で評価損益を大きく赤色文字表示するものがほとんどの中、松井証券の投信アプリは、ホーム画面では資産総額やポートフォリオを中心に表示し、損益は1タップ奥に配置されている点が非常に興味深いです。\n\n長期投資では、本来重要なのは「今いくら儲かっているか」よりも、「現在どのような資産配分になっているか」「今後もこのポートフォリオを持ち続けたいか」だと思っています。\n\n評価損益を前面に出しすぎると、どうしても短期的な値動きに一喜一憂しやすくなりますが、このアプリは“資産管理ツール”として落ち…",
+      "ts": 1779111788000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
+    },
+    {
       "id": "real-mh-docomo-hikari-6926d1da68",
       "service": "docomo_hikari",
       "nick": "クライン",
@@ -538,6 +920,17 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (SoftBank Air)",
       "source_url": "https://minhyo.jp/softbank-air"
+    },
+    {
+      "id": "real-as-1240758182-f46fd9cee7",
+      "service": "matsui_nisa",
+      "nick": "ユーザー0013",
+      "rating": 1,
+      "body": "【カード積立がゴミ】やっとクレカ積立に対応したが、カード積立の他に毎月5万円以上使わないとポイントが付与されない。また、投資信託のポイントも毎月エントリー必須で面倒くさい。",
+      "ts": 1777605569000,
+      "source": "appstore_jp",
+      "source_label": "App Store (松井証券 投信アプリ)",
+      "source_url": "https://apps.apple.com/jp/app/id1240758182"
     },
     {
       "id": "real-mh-onamae-com-1fa77b9caf",
@@ -595,17 +988,6 @@
       "source_url": "https://minhyo.jp/docomo-hikari"
     },
     {
-      "id": "real-mh-skyperfectv-de39e1b832",
-      "service": "skyperfectv",
-      "nick": "q",
-      "rating": 1,
-      "body": "父がスカパーのログインが分からず、お昼に電話しました。\n\nしかし、何故かログインが上手くいかず、年配の女性の従業員さんに「それはこちらの問題では無い！」と怒鳴られたそうです。\n\nログインが上手くいかないからのお電話で、そういったのをサポートするためのお問い合わせの場があると思います。\n\nなのに、そのような対応はさすがに相応しくないと思いました。改善お願いしたいですね。",
-      "ts": 1770123704000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (スカパー！)",
-      "source_url": "https://minhyo.jp/skyperfectv"
-    },
-    {
       "id": "real-mh-au-hikari-d59ac789e6",
       "service": "au_hikari",
       "nick": "けいしゃ",
@@ -639,26 +1021,37 @@
       "source_url": "https://minhyo.jp/onamae-com"
     },
     {
-      "id": "real-mh-skyperfectv-acc5af4ace",
-      "service": "skyperfectv",
-      "nick": "チビちゃん",
-      "rating": 2,
-      "body": "韓流ドラマが好きで楽しみに観てるのですが何チャンネルかあるのに同じドラマが何回も放送され、(特に時代もの)又、これ？って\n何回観たらいいの？って思います。\n毎月の視聴料金に見合う番組内容にして欲しいなと思います。",
-      "ts": 1764774756000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (スカパー！)",
-      "source_url": "https://minhyo.jp/skyperfectv"
+      "id": "real-as-1574851769-b868ee38e3",
+      "service": "k_village",
+      "nick": "_____vuiddtg",
+      "rating": 1,
+      "body": "【なんで】有料会員のキャンセルは90日後からしか無理って何事😅\n大した会員特典ないくせに腹立つわーぼったくり",
+      "ts": 1756561022000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
     },
     {
-      "id": "real-mh-skyperfectv-29a6418ae8",
-      "service": "skyperfectv",
-      "nick": "burnaby",
+      "id": "real-as-1574851769-f61352cab5",
+      "service": "k_village",
+      "nick": "ゆうゆゆゆー",
+      "rating": 5,
+      "body": "【楽しそう！】韓国語を勉強したくて入れました。毎日ハングルという動画が分かりやすかったので全部見たいと思いました。",
+      "ts": 1744019357000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-as-1574851769-aa3f857e23",
+      "service": "k_village",
+      "nick": "イライラMAX1000",
       "rating": 1,
-      "body": "電話でガイダンス通りに従っていくと、自分の希望するガイダンスが何度押してみてもループしてしまい、オペレーターに電話が繋がらないので、違う番号で出てもらったサポートの人に問い合わせたところ 男性だったが端から高圧的。早口で喋ってないのに、もうちょっとゆっくり喋ってもらえますか？など 終始対応が最悪。きちんとした教育受けてるんだろうか？",
-      "ts": 1755789923000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (スカパー！)",
-      "source_url": "https://minhyo.jp/skyperfectv"
+      "body": "【使いづらい、わかりにくい。】ログインがいくつもあって、どこから入っていいかわからない。教師名タップしてもクラスに入れない。\nzoomいちいち立ち上げてパスコードまで入れないと入れない。なので、毎回遅れる。もうやめたい",
+      "ts": 1738763617000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
     },
     {
       "id": "real-mh-matsui-9693bd3e06",
@@ -692,6 +1085,28 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (auひかり)",
       "source_url": "https://minhyo.jp/au-hikari"
+    },
+    {
+      "id": "real-as-1574851769-744a22eac8",
+      "service": "k_village",
+      "nick": "ITの青木",
+      "rating": 5,
+      "body": "【楽しくて役に立ちます！】毎日興味ある記事がどんどん更新されていくので、みていて楽しいです。",
+      "ts": 1723350803000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
+    },
+    {
+      "id": "real-as-1574851769-8d4a89e32c",
+      "service": "k_village",
+      "nick": "kimimaro160",
+      "rating": 1,
+      "body": "【生徒向けページについて】オンラインで授業を受けているので予約をするのにこのアプリを使わせて頂いてます。来月の予約可能日の開始時間にログインしようとすると何度もログインエラーになります。授業数はアプリの問題ではないですが、ログインエラーの足止めのせいで予約したい時間が埋まってしまうこともありストレスです。生徒向けページの動作がおかしいことも多いので改善されたら嬉しいです。",
+      "ts": 1703067756000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
     },
     {
       "id": "real-mh-pcwrap-be3112b6ee",
@@ -758,17 +1173,6 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (松井証券)",
       "source_url": "https://minhyo.jp/matsui"
-    },
-    {
-      "id": "real-mh-skyperfectv-ba2d106738",
-      "service": "skyperfectv",
-      "nick": "とくめい",
-      "rating": 4,
-      "body": "英語の勉強のためにCNNだけ契約している。20年以上視聴していて、料金、サービスともにまあ満足。新しくポイントプログラムを作ったらしく、「2,000ポイントが期限切れになるから使え」とメールが来た。全然、チェックも期待もしてなかったので「ラッキー！」と2,000ポイントを視聴料の支払いにあてることにして申し込みをクリックしたら・・・「ありがとうございます。来月のお支払いに充当させて頂きます」・・・え？？？その後、別のページでクリックしないと読めない「ご注意」を見つけた。「ご請求金額に収まるようにご利用ください」え？普通、こういうのって、交換して余った分…",
-      "ts": 1693271874000,
-      "source": "minhyo_jp",
-      "source_label": "みん評 (スカパー！)",
-      "source_url": "https://minhyo.jp/skyperfectv"
     },
     {
       "id": "real-mh-nifty-hikari-3bf263095b",
@@ -879,6 +1283,17 @@
       "source": "minhyo_jp",
       "source_label": "みん評 (DTI光)",
       "source_url": "https://minhyo.jp/dti-hikari"
+    },
+    {
+      "id": "real-as-1574851769-747cdaf8ca",
+      "service": "k_village",
+      "nick": "ｷﾑﾁｰﾁｬﾝ",
+      "rating": 5,
+      "body": "【韓国の最新情報がチェックできて嬉しいです！】カフェやアイドルや観光地など幅広いジャンルで、韓国の最新情報がチェックできるのが嬉しいです！\nマイページは一度ログインすると、ログイン情報が1ヶ月間記憶されるようで、レッスン予約の時に毎回ログインしなくていいのが便利だと思いました。",
+      "ts": 1627375823000,
+      "source": "appstore_jp",
+      "source_label": "App Store (K Village公式)",
+      "source_url": "https://apps.apple.com/jp/app/id1574851769"
     },
     {
       "id": "real-mh-dti-hikari-8e333435a4",

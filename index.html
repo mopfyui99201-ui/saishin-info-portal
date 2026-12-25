@@ -1318,6 +1318,150 @@
     .featured-apps-grid, .hub-guide-grid, .spoke-compare-strip { grid-template-columns: 1fr; }
   }
 
+
+  /* === APEX LUXURY AD BANDS (PC/SP Responsive, Zero Collapse) === */
+  .apex-ad-band {
+    box-sizing: border-box;
+    max-width: 1080px;
+    margin: 28px auto;
+    padding: 18px 20px 20px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(16,17,22,0.96) 0%, rgba(7,8,11,0.98) 100%);
+    border: 1px solid rgba(212,175,55,0.42);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(212,175,55,0.14);
+    text-align: center;
+  }
+  .apex-ad-band-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(212,175,55,0.18);
+  }
+  .apex-ad-band-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #D4AF37;
+    border: 1px solid rgba(212,175,55,0.55);
+    background: rgba(212,175,55,0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .apex-ad-band-sub {
+    font-size: 11px;
+    color: rgba(248,250,252,0.62);
+    letter-spacing: 0.04em;
+  }
+  .apex-ad-stage {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 728px;
+    min-height: 90px;
+    max-width: 100%;
+    margin: 0 auto 14px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.025);
+    border: 1px dashed rgba(212,175,55,0.32);
+    overflow: hidden;
+  }
+  .apex-ad-stage iframe,
+  .apex-ad-stage img {
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: block;
+  }
+  .apex-asp-grid {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    text-align: left;
+  }
+  .apex-asp-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,175,55,0.28);
+    text-decoration: none;
+    color: #F8FAFC;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .apex-asp-card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212,175,55,0.16);
+  }
+  .apex-asp-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .apex-asp-cat {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(248,250,252,0.7);
+  }
+  .apex-asp-pr {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #D4AF37;
+    border: 1px solid rgba(212,175,55,0.45);
+    padding: 1px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .apex-asp-card b {
+    font-size: 14.5px;
+    color: #F5E6B8;
+    line-height: 1.4;
+    display: block;
+  }
+  .apex-asp-card p {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(248,250,252,0.76);
+    line-height: 1.5;
+  }
+  .apex-asp-cta {
+    align-self: flex-start;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #07080B;
+    background: linear-gradient(135deg, #F0D68A 0%, #D4AF37 100%);
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 768px) {
+    .apex-ad-band {
+      margin: 22px 10px;
+      padding: 14px 12px 16px;
+    }
+    .apex-ad-stage {
+      min-width: 300px;
+      min-height: 250px;
+      width: 100%;
+    }
+    .apex-asp-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6650322193061090"
      crossorigin="anonymous"></script>
@@ -1474,6 +1618,40 @@
       <p class="wdl-sub-note">※ 各新作タイトルのスクリーンショット・詳細仕様は専用ページ（apps/*.html）に集約しています。</p>
     </section>
 
+    <!-- ad-zone-1: 忍者AdMax + 高単価ASP（金融・FX） -->
+    <aside class="apex-ad-band" id="ad-zone-1" aria-label="スポンサー広告・おすすめ金融サービス">
+      <div class="apex-ad-band-head">
+        <span class="apex-ad-band-label">AD / PR</span>
+        <span class="apex-ad-band-sub">スポンサー広告・厳選ピックアップ（金融・資産運用）</span>
+      </div>
+      <!-- admax-responsive-slot -->
+      <div class="admax-slot apex-ad-stage">
+        <script>
+        (function(){
+          var isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+          var src = isMobile
+            ? 'https://adm.shinobi.jp/s/f372901f553d38d8212c3e27ff80e1d1'
+            : 'https://adm.shinobi.jp/s/cc4519e1453fddf903639f79904c78f9';
+          document.write('<scr' + 'ipt src="' + src + '"></scr' + 'ipt>');
+        })();
+        </script>
+      </div>
+      <!-- /admax-responsive-slot -->
+      <div class="apex-asp-grid">
+        <a class="apex-asp-card" href="https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1" target="_blank" rel="nofollow sponsored noopener">
+          <div class="apex-asp-meta"><span class="apex-asp-cat">NISA / 資産形成</span><span class="apex-asp-pr">PR（広告）</span></div>
+          <div><b>松井証券 新NISA（口座開設・投資信託）</b><p>長期の資産形成を低コストでスタート。投資信託・米国株も幅広く対応。</p></div>
+          <span class="apex-asp-cta">公式詳細を見る →</span>
+        </a>
+        <a class="apex-asp-card" href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+23M2LU+1WP2+6D4GH" target="_blank" rel="nofollow sponsored noopener">
+          <div class="apex-asp-meta"><span class="apex-asp-cat">FX / トレード</span><span class="apex-asp-pr">PR（広告）</span></div>
+          <div><b>DMM FX（為替・リスク管理口座）</b><p>業界最狭水準スプレッドと高機能チャート。口座開設キャンペーン実施中。</p></div>
+          <span class="apex-asp-cta">口座開設（無料） →</span>
+        </a>
+      </div>
+    </aside>
+    <!-- /ad-zone-1 -->
+
     <!-- 目的別の入口（6ジャンル）— 詳細ランキング・比較表は各専門ページへ集約 -->
     <section class="block" id="hub-intents" aria-label="目的別の入口（6ジャンル）">
       <div class="sec-head">
@@ -1520,6 +1698,35 @@
         </a>
       </div>
     </section>
+
+    <!-- ad-zone-2: adstir SSP + 高単価ASP（生活固定費・通信） -->
+    <aside class="apex-ad-band" id="ad-zone-2" aria-label="スポンサー広告・固定費見直しサービス">
+      <div class="apex-ad-band-head">
+        <span class="apex-ad-band-label">AD / PR</span>
+        <span class="apex-ad-band-sub">スポンサー広告・厳選ピックアップ（車査定・格安SIM）</span>
+      </div>
+      <!-- adstir-responsive-slot -->
+      <div class="adstir-slot apex-ad-stage">
+        <script type="text/javascript">
+        var adstir_vars = { ver: "4.0", app_id: (window.matchMedia && window.matchMedia('(max-pointer:coarse),(max-width:768px)').matches ? "MEDIA-a7d28e5a" : "MEDIA-706d1e66"), ad_spot: 1, center: true };
+        </script>
+        <script type="text/javascript" src="https://js.ad-stir.com/js/adstir.js"></script>
+      </div>
+      <!-- /adstir-responsive-slot -->
+      <div class="apex-asp-grid">
+        <a class="apex-asp-card" href="https://px.a8.net/svt/ejp?a8mat=4BIYCZ+3VWVXU+32YG+HV7V6" target="_blank" rel="nofollow sponsored noopener">
+          <div class="apex-asp-meta"><span class="apex-asp-cat">車買取 / 固定費削減</span><span class="apex-asp-pr">PR（広告）</span></div>
+          <div><b>中古車買取カーネクスト（無料査定）</b><p>電話1本で無料査定・高価買取。どんな車でも0円以上買取保証。</p></div>
+          <span class="apex-asp-cta">無料査定を試す →</span>
+        </a>
+        <a class="apex-asp-card" href="https://px.a8.net/svt/ejp?a8mat=4BITNK+Z4LGY+5XO8+5ZEMQ" target="_blank" rel="nofollow sponsored noopener">
+          <div class="apex-asp-meta"><span class="apex-asp-cat">通信 / 格安SIM</span><span class="apex-asp-pr">PR（広告）</span></div>
+          <div><b>クレカ不要・コンビニ払いOK【即モバ】</b><p>クレジットカード不要で申込OK。スマホ通信費のシンプル見直しに。</p></div>
+          <span class="apex-asp-cta">プラン詳細を見る →</span>
+        </a>
+      </div>
+    </aside>
+    <!-- /ad-zone-2 -->
 
     <!-- 4ジャンル専門ガイド要約（全文は専門4ページへ移動済み） -->
     <section class="block" id="hub-guides" aria-label="4ジャンル専門ガイド要約">
@@ -1613,7 +1820,7 @@
         </a>
         <a class="sns-btn" href="https://www.youtube.com/channel/UC8zqux7sKgoGkNl5eN3fllA" target="_blank" rel="noopener">
           <span class="sns-ico">YT</span>
-          <span class="sns-txt"><b>APEX INSIGHT 公式YouTube</b><span>公式チャンネル — 動画・分析解説</span></span>
+          <span class="sns-txt"><b>APEX INSIGHT 公式YouTube</b><span>@apexinsight厳選ai攻略アプリ — 動画・分析解説</span></span>
         </a>
       </div>
 
@@ -1623,9 +1830,9 @@
           <span class="sns-ico">𝕏</span>
           <span class="sns-txt"><b>KAIROS FX 公式X</b><span>@kairos_fx_lab — 為替・資産運用</span></span>
         </a>
-        <a class="sns-btn sub" href="https://www.instagram.com/kairos_fx_data/" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://www.instagram.com/yubeixingye/" data-planned-handle="@kairos_fx_data" target="_blank" rel="noopener">
           <span class="sns-ico">IG</span>
-          <span class="sns-txt"><b>KAIROS FX 公式Instagram</b><span>@kairos_fx_data — 為替・資産運用</span></span>
+          <span class="sns-txt"><b>KAIROS FX 公式Instagram</b><span>@yubeixingye（総合公式・@kairos_fx_data 調整中）</span></span>
         </a>
         <a class="sns-btn sub" href="https://www.tiktok.com/@kairos_fx_lab" target="_blank" rel="noopener">
           <span class="sns-ico">TT</span>
@@ -1699,13 +1906,13 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ LUNA CALC（時短計算ラボ） — <a href="https://luna-calc-jp.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">公式サイト</a> ◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/luna_calc_jp" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/toppoki_pick" data-planned-handle="@luna_calc_jp" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
-          <span class="sns-txt"><b>LUNA CALC 公式X</b><span>@luna_calc_jp — 時短計算・便利ツール</span></span>
+          <span class="sns-txt"><b>LUNA CALC 公式X</b><span>@toppoki_pick（総合公式X・専用X調整中）</span></span>
         </a>
-        <a class="sns-btn sub" href="https://www.instagram.com/luna_calc_jp/" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://www.instagram.com/luna_calc_lab/" target="_blank" rel="noopener">
           <span class="sns-ico">IG</span>
-          <span class="sns-txt"><b>LUNA CALC 公式Instagram</b><span>@luna_calc_jp — 時短計算・便利ツール</span></span>
+          <span class="sns-txt"><b>LUNA CALC 公式Instagram</b><span>@luna_calc_lab — 時短計算・便利ツール</span></span>
         </a>
         <a class="sns-btn sub" href="https://www.tiktok.com/@luna_calc_jp" target="_blank" rel="noopener">
           <span class="sns-ico">TT</span>
@@ -1719,9 +1926,9 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ ROSA LIFE（固定費と資産診断） — <a href="https://rosa-life-jp.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">公式サイト</a> ◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/rosa_life_money" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/toppoki_pick" data-planned-handle="@rosa_life_money" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
-          <span class="sns-txt"><b>ROSA LIFE 公式X</b><span>@rosa_life_money — 固定費・資産形成</span></span>
+          <span class="sns-txt"><b>ROSA LIFE 公式X</b><span>@toppoki_pick（総合公式X・専用X調整中）</span></span>
         </a>
         <a class="sns-btn sub" href="https://www.instagram.com/rosa_life_money/" target="_blank" rel="noopener">
           <span class="sns-ico">IG</span>
@@ -1739,9 +1946,9 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ ORACULO（ブラウザゲームと診断） — <a href="https://oraculo-play-jp.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">公式サイト</a> ◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/oraculo_play_jp" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/toppoki_pick" data-planned-handle="@oraculo_play_jp" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
-          <span class="sns-txt"><b>ORACULO 公式X</b><span>@oraculo_play_jp — ゲーム・診断テスト</span></span>
+          <span class="sns-txt"><b>ORACULO 公式X</b><span>@toppoki_pick（総合公式X・専用X調整中）</span></span>
         </a>
         <a class="sns-btn sub" href="https://www.instagram.com/oraculo_play_jp/" target="_blank" rel="noopener">
           <span class="sns-ico">IG</span>
@@ -1759,9 +1966,9 @@
 
       <div class="sns-note" style="margin-top:26px;">◆ AEGIS NET（スマホ快適化ラボ） — <a href="https://aegis-net-jp.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">公式サイト</a> ◆</div>
       <div class="sns-grid">
-        <a class="sns-btn sub" href="https://x.com/aegis_net_jp" target="_blank" rel="noopener">
+        <a class="sns-btn sub" href="https://x.com/toppoki_pick" data-planned-handle="@aegis_net_jp" target="_blank" rel="noopener">
           <span class="sns-ico">𝕏</span>
-          <span class="sns-txt"><b>AEGIS NET 公式X</b><span>@aegis_net_jp — 通信・セキュリティ診断</span></span>
+          <span class="sns-txt"><b>AEGIS NET 公式X</b><span>@toppoki_pick（総合公式X・専用X調整中）</span></span>
         </a>
         <a class="sns-btn sub" href="https://www.instagram.com/aegis_net_jp/" target="_blank" rel="noopener">
           <span class="sns-ico">IG</span>
@@ -1780,29 +1987,7 @@
   </section>
 
   
-<!-- admax-responsive-slot -->
-<div class="admax-slot" style="margin:24px auto;text-align:center;max-width:100%;overflow:hidden;">
-  <div style="font-size:10px;letter-spacing:0.1em;color:rgba(255,255,255,0.45);margin-bottom:6px;">AD / PR</div>
-  <script>
-  (function(){
-    var isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-    var src = isMobile
-      ? 'https://adm.shinobi.jp/s/f372901f553d38d8212c3e27ff80e1d1'
-      : 'https://adm.shinobi.jp/s/cc4519e1453fddf903639f79904c78f9';
-    document.write('<scr' + 'ipt src="' + src + '"></scr' + 'ipt>');
-  })();
-  </script>
-</div>
-<!-- /admax-responsive-slot -->
-<!-- adstir-responsive-slot -->
-<div class="adstir-slot" style="margin:24px auto;text-align:center;max-width:100%;overflow:hidden;">
-  <div style="font-size:10px;letter-spacing:0.1em;color:rgba(255,255,255,0.45);margin-bottom:6px;">AD / PR</div>
-  <script type="text/javascript">
-  var adstir_vars = { ver: "4.0", app_id: (window.matchMedia && window.matchMedia('(max-pointer:coarse),(max-width:768px)').matches ? "MEDIA-a7d28e5a" : "MEDIA-706d1e66"), ad_spot: 1, center: false };
-  </script>
-  <script type="text/javascript" src="https://js.ad-stir.com/js/adstir.js"></script>
-</div>
-<!-- /adstir-responsive-slot -->
+
 
 <nav class="footer-apps" aria-label="APEX INSIGHT アプリ一覧">
     <p class="footer-apps-title">APEX INSIGHT シリーズ 全8タイトル一覧</p>

@@ -13,7 +13,7 @@
     if (document.getElementById('imobile-slot-style')) return;
     var st = document.createElement('style');
     st.id = 'imobile-slot-style';
-    st.textContent = '.slot-imobile{margin:28px auto;max-width:720px;padding:12px 14px;border:1px dashed rgba(212,175,55,.35);border-radius:10px;background:rgba(12,12,16,.6);text-align:center}.slot-imobile .adsense-label{font-size:10.5px;letter-spacing:.08em;color:#8a8f9c;margin-bottom:6px}';
+    st.textContent = '.slot-imobile{box-sizing:border-box;margin:28px auto;max-width:1080px;padding:16px 18px 18px;border:1px solid rgba(212,175,55,.42);border-radius:14px;background:linear-gradient(180deg,rgba(16,17,22,.96) 0%,rgba(7,8,11,.98) 100%);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}.slot-imobile .adsense-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.16em;color:#D4AF37;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.08);padding:2px 8px;border-radius:4px;margin-bottom:10px}.slot-imobile .imobile-mount{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:728px;min-height:90px;max-width:100%;margin:0 auto;padding:8px;border:1px dashed rgba(212,175,55,.32);border-radius:10px;background:rgba(255,255,255,.025);overflow:hidden}@media (max-width:768px){.slot-imobile{margin:22px 10px;padding:14px 12px 16px}.slot-imobile .imobile-mount{min-width:300px;min-height:250px;width:100%}}';
     document.head.appendChild(st);
   }
   function mount() {
@@ -24,7 +24,7 @@
     slot.setAttribute('data-imobile-pos', 'portal_end');
     slot.setAttribute('data-imobile-enabled', 'true');
     slot.setAttribute('data-imobile-mounted', '1');
-    slot.innerHTML = '<div class="adsense-label">スポンサーリンク</div><div class="imobile-mount"></div>';
+    slot.innerHTML = '<div class="adsense-label">AD / PR</div><div class="imobile-mount"></div>';
     var anchor = document.querySelector('footer');
     if (anchor && anchor.parentNode) {
       anchor.parentNode.insertBefore(slot, anchor);

@@ -111,15 +111,15 @@ window.AFFILIATE_INGESTED = [
   },
   {
     "category": "金融・FX・投資",
-    "title": "株式投資のプロが高騰期待銘柄を絞り込み【旬の厳選10銘柄】",
+    "title": "松井証券 新NISA（口座開設・投資信託）",
     "service": "",
     "spokes": [
       "fx",
       "keiba_keirin"
     ],
     "catch": "成果報酬: 新規購入50000円 / A8.net 提携プログラム",
-    "tag": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIS2N+7T0MB6+ONS+TX8V6\" rel=\"sponsored nofollow\" target=\"_blank\"><img src=\"https://pub.a8.net/data/s00000003196/banner/202304071857137120.jpg\" alt=\"株式投資のプロが高騰期待銘柄を絞り込み【旬の厳選10銘柄】\" border=\"0\"></a>",
-    "url": "https://px.a8.net/svt/ejp?a8mat=4BIS2N+7T0MB6+ONS+TX8V6",
+    "tag": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1\" rel=\"sponsored nofollow\" target=\"_blank\"><img src=\"https://pub.a8.net/data/s00000003196/banner/202304071857137120.jpg\" alt=\"松井証券 新NISA（口座開設・投資信託）\" border=\"0\"></a>",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIPQ1+5SDRA2+3XCC+6L9O1",
     "badge": "",
     "price": "",
     "feature": "",

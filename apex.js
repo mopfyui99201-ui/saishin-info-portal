@@ -141,7 +141,7 @@
     '</span>' +
     '</div>' +
     '<div class="wt-spoke-quick">' +
-    '<a class="wt-sq" href="https://heaven-declined-roses-applies.trycloudflare.com" data-web-trial-key="fx" target="_blank" rel="noopener">KAIROS FX Web版 ↗</a>' +
+    '<a class="wt-sq" href="https://apps.apple.com/jp/app/id6846342943" data-web-trial-key="fx" target="_blank" rel="noopener">KAIROS FX App Store ↗</a>' +
     '<a class="wt-sq" href="https://mopfyui99201-ui.github.io/keiba-ai-system/" data-web-trial-key="keiba" target="_blank" rel="noopener">EQUUS AI Web版 ↗</a>' +
     '<a class="wt-sq" href="https://mopfyui99201-ui.github.io/toto-ai-system/" data-web-trial-key="toto" target="_blank" rel="noopener">STRIKER Web版 ↗</a>' +
     '<a class="wt-sq" href="https://mopfyui99201-ui.github.io/newking-hanahana-v30/" data-web-trial-key="hanahana" target="_blank" rel="noopener">CROWN Web版 ↗</a>' +

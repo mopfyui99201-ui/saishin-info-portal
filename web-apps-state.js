@@ -5,7 +5,7 @@
 window.KAIRI_WEB_TRIAL = {
   "mode": "countdown",
   "closeTargetDate": "2027-01-14T23:59:00+09:00",
-  "updatedAt": "2026-12-30T12:12:51.910Z",
+  "updatedAt": "2026-12-30T12:25:34.216Z",
   "order": [
     "keiba",
     "toto",
@@ -57,7 +57,7 @@ window.KAIRI_WEB_TRIAL = {
       "webTitle": "FX MONITOR",
       "icon": "assets/series/kairos.png",
       "tagline": "30+通貨ペア分析・チャート監視・損益シミュレーターをブラウザで即体験",
-      "url": "https://organisation-adapter-cir-heat.trycloudflare.com",
+      "url": "https://heaven-declined-roses-applies.trycloudflare.com",
       "mode": "countdown",
       "closeTargetDate": "2027-01-14T23:59:00+09:00"
     }
@@ -69,6 +69,13 @@ window.KAIRI_WEB_TRIAL = {
       "anchor": "comedian-promo",
       "status": "live",
       "label": "iOS / macOS 両対応（App Store 配信中）"
+    },
+    "comedianVegas": {
+      "name": "舞台裏のフルレバ芸人 〜ラスベガス編〜",
+      "icon": "assets/series/comedian-vegas.png",
+      "anchor": "comedian-vegas",
+      "status": "soon",
+      "label": "iOS / macOS 近日公開・審査中"
     },
     "luxe": {
       "name": "LUXE AVENUE - Tokyo",
@@ -90,13 +97,6 @@ window.KAIRI_WEB_TRIAL = {
       "anchor": "ginrin-sprint",
       "status": "soon",
       "label": "App Store 近日公開"
-    },
-    "comedianVegas": {
-      "name": "舞台裏のフルレバ芸人 〜ラスベガス編〜",
-      "icon": "assets/series/comedian-vegas.png",
-      "anchor": "comedian-vegas",
-      "status": "soon",
-      "label": "iOS / macOS 近日公開・審査中"
     }
   }
 };

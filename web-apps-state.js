@@ -96,7 +96,7 @@ window.KAIRI_WEB_TRIAL = {
       "icon": "assets/series/comedian-vegas.png",
       "anchor": "comedian-vegas",
       "status": "soon",
-      "label": "COMING SOON（iOS / macOS 近日公開予定）"
+      "label": "iOS / macOS 近日公開・審査中"
     }
   }
 };

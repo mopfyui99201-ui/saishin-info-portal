@@ -1,5 +1,5 @@
 /* =========================================================================
- * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全8アプリ）
+ * KAIRI APPS — App Store 直リンク「一元管理」ファイル（全9アプリ）
  * =========================================================================
  *  [IMPORTANT] 審査通過後にやることは、たった1つ [IMPORTANT]
  *  ─────────────────────────────────────────────
@@ -17,7 +17,7 @@
  *  そちらが優先して使用されます（AETHER COMMAND の一括反映が自動で入稿）。
  * ========================================================================= */
 
-/* ここ1箇所を書き換えるだけで全8アプリの App Store リンクが一括反映されます */
+/* ここ1箇所を書き換えるだけで全9アプリの App Store リンクが一括反映されます */
 window.KAIRI_APPS_META = {
   /* 1. 『舞台裏のフルレバ芸人』（広告塔ゲームアプリ / Bundle ID: com.kairi.comedianprobability / iOS / macOS 両対応・App Store / Mac App Store 配信中 / Apple ID: 6846773171） */
   comedian: { appleId: "6846773171", url: "https://apps.apple.com/jp/app/id6846773171", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#comedian-promo" },
@@ -106,7 +106,7 @@ window.KAIRI_COMEDIAN_PROMO = {
   ],
   meta: ["iOS / iPadOS / macOS 両対応", "無料", "App Store / Mac App Store 配信中", "全11話"],
   statusLabel: "iOS / macOS 両対応（App Store / Mac App Store 配信中・Ver 1.0）",
-  statusNote: "iPhone / iPad に加え Mac App Store からも無料ダウンロード可能（Apple ID: 6846773171）｜全8タイトル体制で順次公開中",
+  statusNote: "iPhone / iPad に加え Mac App Store からも無料ダウンロード可能（Apple ID: 6846773171）｜全9タイトル体制で順次公開中",
   previewStats: ["全11話・1話3分", "放置収益システム", "4大シミュレーター内蔵"]
 };
 
@@ -192,7 +192,7 @@ window.KAIRI_GINRIN_PROMO = {
  * ========================================================================= */
 window.KAIRI_COMEDIAN_VEGAS_PROMO = {
   name: "舞台裏のフルレバ芸人 〜ラスベガス編〜",
-  label: "COMING SOON // iOS・macOS 近日公開予定",
+  label: "iOS / macOS 近日公開・審査中（iOS 1.0 審査待ち / macOS 提出準備中）",
   icon: "assets/series/comedian-vegas.png",
   iconWebp: "assets/series/comedian-vegas.webp",
   videoUrl: "assets/media/vegas_sns_promo_60s.mp4",
@@ -205,7 +205,7 @@ window.KAIRI_COMEDIAN_VEGAS_PROMO = {
   "本場カジノ（スロット・ダービー・スポーツブック）＆海外ハイレバFX最大1000倍シミュレーション",
   "ハッピーエンドから衝撃のバッドエンドまで全10種以上のマルチエンディング＆エンディング図鑑"
   ],
-  meta: ["iOS / macOS 対応", "COMING SOON（近日公開予定）", "全10種以上のマルチエンディング", "コメディ × サバイバル × カジノ＆FX"],
+  meta: ["iOS / macOS 対応", "iOS / macOS 近日公開・審査中", "全10種以上のマルチエンディング", "コメディ × サバイバル × カジノ＆FX"],
   previews: [
   { src: "assets/series/comedian-vegas-01.jpg", cap: "ネオン輝くラスベガスのメインビジュアル" },
   { src: "assets/series/comedian-vegas-02.jpg", cap: "ボケ×ツッコミの海外オーディション漫才バトル" },
@@ -213,8 +213,8 @@ window.KAIRI_COMEDIAN_VEGAS_PROMO = {
   { src: "assets/series/comedian-vegas-04.jpg", cap: "本場カジノ＆最大1000倍・海外ハイレバFX" },
   { src: "assets/series/comedian-vegas-05.jpg", cap: "全10種以上のマルチエンディング＆図鑑" }
   ],
-  statusLabel: "COMING SOON // iOS・macOS 近日公開予定",
-  statusNote: "App Store / Mac App Store 近日公開に向けて最終調整中｜1分プロモ動画公開中"
+  statusLabel: "iOS / macOS 近日公開・審査中（iOS 1.0 審査待ち / macOS 提出準備中）",
+  statusNote: "iOS 1.0 審査待ち / macOS 提出準備中｜1分プロモ動画公開中"
 };
 
 /* ブランドロゴ（Hg kairi 星図エンブレム） */

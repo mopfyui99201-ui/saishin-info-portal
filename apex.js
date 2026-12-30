@@ -463,6 +463,33 @@
   '</div>';
   }
 
+  /* ---- 特設プロモーション（新作アプリ『舞台裏のフルレバ芸人 〜ラスベガス編〜』） ---- */
+  function renderComedianVegasPromo() {
+  if (document.body && document.body.getAttribute("data-hub-mode") === "slim") return;
+  var mount = document.getElementById("comedian-vegas");
+  var p = window.KAIRI_COMEDIAN_VEGAS_PROMO;
+  if (!mount || !p) return;
+  var feats = (p.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
+  var meta = (p.meta || []).map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
+  var videoHtml = p.videoUrl
+    ? '<div class="cp-video-wrap"><video controls playsinline preload="metadata" poster="' + esc(p.poster || "") + '"><source src="' + esc(p.videoUrl) + '" type="video/mp4"></video></div>'
+    : "";
+  mount.innerHTML =
+  '<div class="cp-card">' +
+    '<div class="cp-shine"></div>' +
+    '<div class="cp-badge">' + esc(p.label || "COMING SOON // iOS・macOS 近日公開予定") + '</div>' +
+    '<picture><source srcset="' + esc(p.iconWebp || p.icon) + '" type="image/webp"><img class="cp-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' 公式アイコン" loading="lazy"></picture>' +
+    '<div class="cp-body">' +
+    '<h3 class="cp-name">' + esc(p.name) + '</h3>' +
+    '<p class="cp-catch">' + esc(p.catch) + '</p>' +
+    '<ul class="cp-feat">' + feats + '</ul>' +
+    videoHtml +
+    '<div class="cp-meta">' + meta + '</div>' +
+    '<div class="cp-actions"><a class="cp-web-btn" href="apps/comedian-vegas.html">専用ページ・スクリーンショットを見る →</a></div>' +
+    '</div>' +
+  '</div>';
+  }
+
   /* ---- コラム等の静的アプリリンク（[data-app]）も一元管理に連動 ---- */
   function syncAppLinks() {
   if (!window.resolveAppStore) return;
@@ -497,6 +524,7 @@
   renderWebTrial();
   renderShowcase();
   renderComedianPromo();
+  renderComedianVegasPromo();
   renderSlitPromo();
   renderGinrinPromo();
   renderLuxePromo();

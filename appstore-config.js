@@ -34,7 +34,9 @@ window.KAIRI_APPS_META = {
   /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Bundle ID: com.kairi.suijounoslit.ios / Apple ID: 6849536401 / iOS 1.0 配信中・macOS 1.0 審査中） */
   slit:   { appleId: "6849536401", url: "https://apps.apple.com/jp/app/id6849536401", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/suijo-no-slit.html" },
   /* 8. 『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』（超本格競輪育成＆全国43競輪場AI予想RPG / Release Preview） */
-  ginrin: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/ginrin-sprint.html" }
+  ginrin: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/ginrin-sprint.html" },
+  /* 9. 『舞台裏のフルレバ芸人 〜ラスベガス編〜』（コメディ×サバイバル×本場カジノ＆海外ハイレバFX / iOS・macOS 近日公開予定） */
+  comedianVegas: { appleId: "", url: "", fallbackUrl: "https://portal.kairi-solutions.com/apps/comedian-vegas.html" }
 };
 
 /* =========================================================================
@@ -183,6 +185,36 @@ window.KAIRI_GINRIN_PROMO = {
   ],
   statusLabel: "COMING SOON // App Store 近日公開予定",
   statusNote: "App Store 近日リリースに向けて最終調整中｜公開速報は公式X（@toppoki_pick）でお届けします"
+};
+
+/* =========================================================================
+ * 新作アプリ『舞台裏のフルレバ芸人 〜ラスベガス編〜』特設プロモーション設定
+ * ========================================================================= */
+window.KAIRI_COMEDIAN_VEGAS_PROMO = {
+  name: "舞台裏のフルレバ芸人 〜ラスベガス編〜",
+  label: "COMING SOON // iOS・macOS 近日公開予定",
+  icon: "assets/series/comedian-vegas.png",
+  iconWebp: "assets/series/comedian-vegas.webp",
+  videoUrl: "assets/media/vegas_sns_promo_60s.mp4",
+  poster: "assets/series/vegas-promo-poster.jpg",
+  catch: "一文無しから海外オーディション頂点へ——コメディ×サバイバル×本場カジノ＆海外ハイレバFXが融合した人生逆転シミュレーション（全10種以上のマルチエンディング搭載）！",
+  overview: "舞台は日本から夢と狂気のラスベガスへ。昼は路上・海外オーディション『STAR CROWN STAGE』の漫才バトルで会場を沸かせ、夜は本場カジノ＆最大1000倍の海外ハイレバFXで勝負。家賃・空腹・睡眠・衣装まで管理しながら全10種以上の結末を掴み取れ！",
+  features: [
+  "海外オーディション『STAR CROWN STAGE』頂点を目指す本格漫才バトル＆空気読みコンボ",
+  "家賃・空腹・睡眠・健康・衣装までリアルに管理する一文無しサバイバル生活",
+  "本場カジノ（スロット・ダービー・スポーツブック）＆海外ハイレバFX最大1000倍シミュレーション",
+  "ハッピーエンドから衝撃のバッドエンドまで全10種以上のマルチエンディング＆エンディング図鑑"
+  ],
+  meta: ["iOS / macOS 対応", "COMING SOON（近日公開予定）", "全10種以上のマルチエンディング", "コメディ × サバイバル × カジノ＆FX"],
+  previews: [
+  { src: "assets/series/comedian-vegas-01.jpg", cap: "ネオン輝くラスベガスのメインビジュアル" },
+  { src: "assets/series/comedian-vegas-02.jpg", cap: "ボケ×ツッコミの海外オーディション漫才バトル" },
+  { src: "assets/series/comedian-vegas-03.jpg", cap: "一文無しからの生活・サバイバル＆衣装管理" },
+  { src: "assets/series/comedian-vegas-04.jpg", cap: "本場カジノ＆最大1000倍・海外ハイレバFX" },
+  { src: "assets/series/comedian-vegas-05.jpg", cap: "全10種以上のマルチエンディング＆図鑑" }
+  ],
+  statusLabel: "COMING SOON // iOS・macOS 近日公開予定",
+  statusNote: "App Store / Mac App Store 近日公開に向けて最終調整中｜1分プロモ動画公開中"
 };
 
 /* ブランドロゴ（Hg kairi 星図エンブレム） */

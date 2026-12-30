@@ -100,7 +100,7 @@
           "name": "App StoreやMac App Storeで配信中の公式アプリはどれですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "『舞台裏のフルレバ芸人』（iOS / macOS）、『KAIROS FX』（iOS）、および『水上のSLIT〜賞金王への航跡〜』（iOS版 配信中 / macOS版 審査中）がApp Storeにて無料配信中です。その他の専用アプリ（LUXE AVENUE、銀輪のSPRINT等）も各専用LPおよびポータルから最新の配信・体験状況を確認できます。"
+            "text": "『舞台裏のフルレバ芸人』（iOS / macOS）、『KAIROS FX』（iOS）、および『水上のSLIT〜賞金王への航跡〜』（iOS版 配信中 / macOS版 審査中）がApp Storeにて無料配信中です。また新作『舞台裏のフルレバ芸人 〜ラスベガス編〜』（iOS / macOS）を近日公開予定（COMING SOON）として特設紹介しています。"
           }
         },
         {
@@ -1261,6 +1261,66 @@
   .fa-top b { display: block; font-size: .88rem; color: #f3e5ab; line-height: 1.3; }
   .featured-app-card p { margin: 0; font-size: .77rem; color: #cbd5e1; line-height: 1.5; }
   .fa-go { margin-top: auto; font-size: .76rem; font-weight: 800; color: #f3e5ab; }
+  .vegas-flagship {
+    position: relative; max-width: 1120px; margin: 18px auto 18px; padding: 24px;
+    border-radius: 18px; text-align: left; overflow: hidden;
+    border: 1.5px solid rgba(243,229,171,.62);
+    background: radial-gradient(circle at 85% 20%, rgba(225,29,72,.16), transparent 45%),
+                radial-gradient(circle at 12% 15%, rgba(212,175,55,.18), transparent 50%),
+                linear-gradient(155deg, rgba(16,20,34,.96), rgba(6,8,14,.98));
+    box-shadow: 0 18px 46px rgba(0,0,0,.55), inset 0 1px 0 rgba(243,229,171,.28);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+    gap: 24px; align-items: center;
+  }
+  .vf-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .vf-badge-soon {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 13px; border-radius: 999px; font-size: .7rem; font-weight: 800;
+    letter-spacing: .12em; color: #161005;
+    background: linear-gradient(90deg, #f3e5ab, #d4af37);
+    box-shadow: 0 0 16px rgba(212,175,55,.45);
+  }
+  .vf-badge-soon::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #e11d48; box-shadow: 0 0 8px #e11d48;
+  }
+  .vf-chip {
+    padding: 4px 11px; border-radius: 999px; font-size: .68rem; font-weight: 700;
+    color: #f3e5ab; border: 1px solid rgba(212,175,55,.45); background: rgba(212,175,55,.1);
+  }
+  .vf-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .vf-head img {
+    width: 68px; height: 68px; border-radius: 16px; object-fit: cover; flex: 0 0 68px;
+    border: 1.5px solid rgba(243,229,171,.65); box-shadow: 0 8px 22px rgba(0,0,0,.5);
+  }
+  .vf-genre { display: block; font-size: .68rem; letter-spacing: .1em; color: #d4af37; font-weight: 700; margin-bottom: 2px; }
+  .vf-head h3 { margin: 0; font-size: 1.32rem; color: #fff6dc; line-height: 1.3; }
+  .vf-lead { margin: 0 0 12px; font-size: .88rem; color: #dbe2ee; line-height: 1.68; }
+  .vf-feats {
+    margin: 0 0 14px; padding-left: 18px; display: grid; gap: 4px;
+    font-size: .82rem; color: #f3e5ab; line-height: 1.55;
+  }
+  .vf-shots {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px;
+  }
+  .vf-shots img {
+    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+    border-radius: 8px; border: 1px solid rgba(212,175,55,.35);
+  }
+  .vf-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .vf-video-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .vf-video-frame {
+    width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden;
+    border: 2px solid rgba(243,229,171,.58); background: #000;
+    box-shadow: 0 14px 36px rgba(0,0,0,.62), 0 0 22px rgba(212,175,55,.18);
+  }
+  .vf-video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .vf-video-cap { font-size: .7rem; color: #cbd5e1; letter-spacing: .04em; text-align: center; }
+  @media (max-width: 820px) {
+    .vegas-flagship { grid-template-columns: 1fr; padding: 18px; }
+    .vf-video-frame { max-width: 320px; }
+    .vf-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .hub-compact-card {
     display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
     max-width: 1080px; margin: 0 auto 12px; padding: 16px 18px; border-radius: 14px;
@@ -1524,8 +1584,55 @@
 
     <section class="block" id="featured-apps-section" aria-label="注目公式アプリ＆リリース速報">
       <div class="hub-scarcity-strip" id="release-announcement" style="margin:0 auto 16px;">
-        <strong>最新リリース：</strong>『舞台裏のフルレバ芸人』（iOS / macOS）・『水上のSLIT』（iOS版）・『KAIROS FX』（iOS版）が App Store で無料配信中。
+        <strong>🔥 新作 COMING SOON：</strong>『舞台裏のフルレバ芸人 〜ラスベガス編〜』（iOS・macOS対応）近日公開予定！1分プロモーション動画を先行公開中。 ／ <strong>配信中：</strong>『舞台裏のフルレバ芸人』『水上のSLIT（iOS）』『KAIROS FX（iOS）』
       </div>
+
+      <article class="vegas-flagship" id="comedian-vegas" aria-label="新作アプリ 舞台裏のフルレバ芸人 ラスベガス編 近日公開予定">
+        <div class="vf-info">
+          <div class="vf-badges">
+            <span class="vf-badge-soon">COMING SOON // 近日公開予定</span>
+            <span class="vf-chip">iOS / macOS 対応</span>
+            <span class="vf-chip">全10種以上のマルチエンディング</span>
+          </div>
+          <div class="vf-head">
+            <picture>
+              <source srcset="assets/series/comedian-vegas.webp" type="image/webp">
+              <img src="assets/series/comedian-vegas.png" alt="舞台裏のフルレバ芸人 〜ラスベガス編〜 最新公式アイコン" width="68" height="68" loading="lazy">
+            </picture>
+            <div>
+              <span class="vf-genre">COMEDY × SURVIVAL × CASINO &amp; FX SIMULATION</span>
+              <h3>舞台裏のフルレバ芸人 〜ラスベガス編〜</h3>
+            </div>
+          </div>
+          <p class="vf-lead">一文無しから海外オーディション『STAR CROWN STAGE』の頂点を目指せ！コメディ×サバイバル×本場カジノ＆海外ハイレバFXが融合した人生逆転シミュレーションが登場。</p>
+          <ul class="vf-feats">
+            <li>昼は海外オーディション漫才バトル（相性コンボ＆観客ウケ度勝負）</li>
+            <li>家賃・空腹・睡眠・衣装まで管理する一文無しサバイバル生活</li>
+            <li>夜は本場カジノ＆最大1000倍の海外ハイレバFXシミュレーション</li>
+            <li>優勝・伝説の投資家王・SNS世界制覇など全10種以上のマルチエンディング＆図鑑</li>
+          </ul>
+          <div class="vf-shots">
+            <img src="assets/series/comedian-vegas-01.jpg" alt="ラスベガス編 メインビジュアル" loading="lazy">
+            <img src="assets/series/comedian-vegas-02.jpg" alt="海外オーディション漫才バトル" loading="lazy">
+            <img src="assets/series/comedian-vegas-03.jpg" alt="一文無しサバイバル生活" loading="lazy">
+            <img src="assets/series/comedian-vegas-04.jpg" alt="本場カジノ＆海外ハイレバFX" loading="lazy">
+          </div>
+          <div class="vf-actions">
+            <a class="release-bar-cta" href="apps/comedian-vegas.html" data-track="feat-comedian-vegas" style="padding:11px 22px;font-size:.84rem;">特設ページ・詳細＆全スクショを見る →</a>
+            <a class="cp-web-btn" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener">前作を無料でプレイ ↗</a>
+          </div>
+        </div>
+        <div class="vf-video-wrap">
+          <div class="vf-video-frame">
+            <video controls playsinline preload="metadata" poster="assets/series/vegas-promo-poster.jpg">
+              <source src="assets/media/vegas_sns_promo_60s.mp4" type="video/mp4">
+              お使いのブラウザは動画再生に対応していません。
+            </video>
+          </div>
+          <span class="vf-video-cap">▶ 公式1分プロモーション動画（タップで再生・音声付き）</span>
+        </div>
+      </article>
+
       <div class="featured-apps-grid" id="featured-apps" aria-label="注目タイトル専用ランディングページ">
         <a class="featured-app-card" id="suijo-no-slit" href="apps/suijo-no-slit.html" data-track="feat-slit">
           <div class="fa-top">
@@ -1619,8 +1726,9 @@
           </div>
         </div>
       </div>
-      <div class="web-direct-luxe" aria-label="その他4公式タイトル直接リンク">
+      <div class="web-direct-luxe" aria-label="その他5公式タイトル直接リンク">
         <span class="wdl-label">ゲーム・新作タイトル専用ページ：</span>
+        <a class="wdl-pill primary" href="apps/comedian-vegas.html">舞台裏のフルレバ芸人 〜ラスベガス編〜（COMING SOON）→</a>
         <a class="wdl-pill primary" href="apps/luxe-avenue.html">LUXE AVENUE 詳細＆Web版 →</a>
         <a class="wdl-pill primary" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener">舞台裏のフルレバ芸人（iOS / macOS 配信中） ↗</a>
         <a class="wdl-pill primary" href="https://apps.apple.com/jp/app/id6849536401" target="_blank" rel="noopener">水上のSLIT（iOS版 配信中 / macOS審査中） ↗</a>
@@ -1886,8 +1994,9 @@
 
 
 <nav class="footer-apps" aria-label="APEX INSIGHT アプリ一覧">
-    <p class="footer-apps-title">APEX INSIGHT シリーズ 全8タイトル一覧</p>
+    <p class="footer-apps-title">APEX INSIGHT シリーズ 全9タイトル一覧</p>
     <div class="footer-apps-grid">
+      <a class="footer-app-link" href="apps/comedian-vegas.html" data-track="footer-app-comedian-vegas"><span>舞台裏のフルレバ芸人 〜ラスベガス編〜</span><span class="footer-app-tag">COMING SOON →</span></a>
       <a class="footer-app-link live" href="https://apps.apple.com/jp/app/id6846773171" target="_blank" rel="noopener" data-track="footer-app-comedian"><span>舞台裏のフルレバ芸人</span><span class="footer-app-tag">iOS / macOS 配信中 ↗</span></a>
       <a class="footer-app-link live" href="https://apps.apple.com/jp/app/id6849536401" target="_blank" rel="noopener" data-track="footer-app-slit"><span>水上のSLIT〜賞金王への航跡〜</span><span class="footer-app-tag">iOS版 配信中 / macOS審査中 ↗</span></a>
       <a class="footer-app-link" href="apps/ginrin-sprint.html"><span>銀輪のSPRINT〜KEIRINグランプリへの軌跡〜</span><span class="footer-app-tag">専用ページ →</span></a>
@@ -1966,6 +2075,7 @@
     "#striker-terminal": "striker-terminal",
     "#crown-counter": "crown-counter",
     "#comedian-promo": "comedian-promo",
+    "#comedian-vegas": "comedian-vegas",
     "#suijo-no-slit": "suijo-no-slit",
     "#ginrin-sprint": "ginrin-sprint",
     "#luxe-avenue": "luxe-avenue"

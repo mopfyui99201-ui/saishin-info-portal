@@ -76,7 +76,13 @@
       price: "基本プレイ無料（予定）／ App Store 近日公開",
       url: "https://mopfyui99201-ui.github.io/saishin-info-portal/#ginrin-sprint",
       ctaLabel: "公式ポータルで詳細を見る",
-      status: "soon", anchor: "ginrin-sprint", support: "" }
+      status: "soon", anchor: "ginrin-sprint", support: "" },
+    { id: "comedianVegas", name: "舞台裏のフルレバ芸人 〜ラスベガス編〜", icon: "comedian-vegas.png",
+      tagline: "一文無しから海外オーディション頂点を目指すコメディ×サバイバル×本場カジノ＆海外ハイレバFX（全10種以上のマルチエンディング）",
+      price: "iOS / macOS 対応 ／ COMING SOON（近日公開予定）",
+      url: "https://portal.kairi-solutions.com/apps/comedian-vegas.html",
+      ctaLabel: "公式ページ・1分動画を見る",
+      status: "soon", anchor: "comedian-vegas", support: "" }
   ];
 
   var LS_MODE = "kt_migration_mode", LS_TARGET = "kt_close_target", SS_PROMO = "kt_promo_dismissed",

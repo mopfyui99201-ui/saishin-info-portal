@@ -90,6 +90,13 @@ window.KAIRI_WEB_TRIAL = {
       "anchor": "ginrin-sprint",
       "status": "soon",
       "label": "App Store 近日公開"
+    },
+    "comedianVegas": {
+      "name": "舞台裏のフルレバ芸人 〜ラスベガス編〜",
+      "icon": "assets/series/comedian-vegas.png",
+      "anchor": "comedian-vegas",
+      "status": "soon",
+      "label": "COMING SOON（iOS / macOS 近日公開予定）"
     }
   }
 };

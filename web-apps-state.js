@@ -4,8 +4,8 @@
  * ========================================================================= */
 window.KAIRI_WEB_TRIAL = {
   "mode": "countdown",
-  "closeTargetDate": "2026-12-31T23:59:00+09:00",
-  "updatedAt": "2026-12-18T07:58:21.201Z",
+  "closeTargetDate": "2027-01-14T23:59:00+09:00",
+  "updatedAt": "2026-12-30T12:12:51.910Z",
   "order": [
     "keiba",
     "toto",
@@ -23,7 +23,7 @@ window.KAIRI_WEB_TRIAL = {
       "tagline": "5大ファクターAI分析＆最適資金配分シミュレーションをブラウザで即体験",
       "url": "https://mopfyui99201-ui.github.io/keiba-ai-system/",
       "mode": "countdown",
-      "closeTargetDate": "2026-12-31T23:59:00+09:00"
+      "closeTargetDate": "2027-01-14T23:59:00+09:00"
     },
     "toto": {
       "id": "striker",
@@ -35,7 +35,7 @@ window.KAIRI_WEB_TRIAL = {
       "tagline": "toto / mini toto のAI勝敗確率＆マルチ買い最適化をブラウザで即体験",
       "url": "https://mopfyui99201-ui.github.io/toto-ai-system/",
       "mode": "countdown",
-      "closeTargetDate": "2026-12-31T23:59:00+09:00"
+      "closeTargetDate": "2027-01-14T23:59:00+09:00"
     },
     "hanahana": {
       "id": "crown",
@@ -47,7 +47,7 @@ window.KAIRI_WEB_TRIAL = {
       "tagline": "30φ沖スロ高精度設定判別＆小役カウンターをブラウザで即体験",
       "url": "https://mopfyui99201-ui.github.io/newking-hanahana-v30/",
       "mode": "countdown",
-      "closeTargetDate": "2026-12-31T23:59:00+09:00"
+      "closeTargetDate": "2027-01-14T23:59:00+09:00"
     },
     "fx": {
       "id": "kairos",
@@ -57,9 +57,9 @@ window.KAIRI_WEB_TRIAL = {
       "webTitle": "FX MONITOR",
       "icon": "assets/series/kairos.png",
       "tagline": "30+通貨ペア分析・チャート監視・損益シミュレーターをブラウザで即体験",
-      "url": "https://apps.apple.com/jp/app/id6846342943",
+      "url": "https://organisation-adapter-cir-heat.trycloudflare.com",
       "mode": "countdown",
-      "closeTargetDate": "2026-12-31T23:59:00+09:00"
+      "closeTargetDate": "2027-01-14T23:59:00+09:00"
     }
   },
   "series": {

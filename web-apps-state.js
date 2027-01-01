@@ -5,7 +5,7 @@
 window.KAIRI_WEB_TRIAL = {
   "mode": "countdown",
   "closeTargetDate": "2027-01-14T23:59:00+09:00",
-  "updatedAt": "2027-01-01T18:13:47.960Z",
+  "updatedAt": "2027-01-01T21:03:52.286Z",
   "order": [
     "keiba",
     "toto",
@@ -57,7 +57,7 @@ window.KAIRI_WEB_TRIAL = {
       "webTitle": "FX MONITOR",
       "icon": "assets/series/kairos.png",
       "tagline": "30+通貨ペア分析・チャート監視・損益シミュレーターをブラウザで即体験",
-      "url": "https://water-true-amend-strips.trycloudflare.com",
+      "url": "https://blink-eating-compliance-jerusalem.trycloudflare.com",
       "mode": "countdown",
       "closeTargetDate": "2027-01-14T23:59:00+09:00"
     }

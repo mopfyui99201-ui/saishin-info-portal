@@ -13,8 +13,41 @@
     if (document.getElementById('imobile-slot-style')) return;
     var st = document.createElement('style');
     st.id = 'imobile-slot-style';
-    st.textContent = '.slot-imobile{box-sizing:border-box;margin:28px auto;max-width:1080px;padding:16px 18px 18px;border:1px solid rgba(212,175,55,.42);border-radius:14px;background:linear-gradient(180deg,rgba(16,17,22,.96) 0%,rgba(7,8,11,.98) 100%);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}.slot-imobile .adsense-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.16em;color:#D4AF37;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.08);padding:2px 8px;border-radius:4px;margin-bottom:10px}.slot-imobile .imobile-mount{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:728px;min-height:90px;max-width:100%;margin:0 auto;padding:8px;border:1px dashed rgba(212,175,55,.32);border-radius:10px;background:rgba(255,255,255,.025);overflow:hidden}@media (max-width:768px){.slot-imobile{margin:22px 10px;padding:14px 12px 16px}.slot-imobile .imobile-mount{min-width:300px;min-height:250px;width:100%}}';
+    st.textContent = '.slot-imobile{box-sizing:border-box;margin:28px auto;max-width:1080px;padding:16px 18px 18px;border:1px solid rgba(212,175,55,.42);border-radius:14px;background:linear-gradient(180deg,rgba(16,17,22,.96) 0%,rgba(7,8,11,.98) 100%);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}.slot-imobile .adsense-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.16em;color:#D4AF37;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.08);padding:2px 8px;border-radius:4px;margin-bottom:10px}.slot-imobile .imobile-mount{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:90px;max-width:100%;margin:0 auto;padding:8px;border:1px dashed rgba(212,175,55,.32);border-radius:10px;background:rgba(255,255,255,.025);overflow:hidden}.slot-imobile iframe,.slot-imobile img{max-width:100%;margin:0 auto}@media (max-width:768px){.slot-imobile{margin:22px 10px;padding:14px 12px 16px}.slot-imobile .imobile-mount{width:100%;min-width:0;min-height:90px}}';
     document.head.appendChild(st);
+  }
+  function hasRenderedAd(container) {
+    if (!container) return false;
+    var iframes = container.querySelectorAll('iframe');
+    for (var i = 0; i < iframes.length; i++) {
+      var fr = iframes[i].getBoundingClientRect();
+      if (fr.width >= 50 && fr.height >= 40) return true;
+    }
+    var imgs = container.querySelectorAll('img');
+    for (var j = 0; j < imgs.length; j++) {
+      var im = imgs[j];
+      var ir = im.getBoundingClientRect();
+      if (im.complete && im.naturalWidth >= 50 && im.naturalHeight >= 40 && ir.width >= 50 && ir.height >= 40) return true;
+    }
+    var cvs = container.querySelectorAll('canvas,object');
+    for (var k = 0; k < cvs.length; k++) {
+      var cr = cvs[k].getBoundingClientRect();
+      if (cr.width >= 50 && cr.height >= 40) return true;
+    }
+    return false;
+  }
+  function scheduleGuard(slot, mountEl) {
+    function check(finalPass) {
+      if (hasRenderedAd(mountEl)) {
+        slot.style.display = '';
+        slot.setAttribute('data-ad-filled', '1');
+      } else if (finalPass) {
+        slot.style.display = 'none';
+        slot.setAttribute('data-ad-filled', '0');
+      }
+    }
+    setTimeout(function () { check(false); }, 5000);
+    setTimeout(function () { check(true); }, 8500);
   }
   function mount() {
     if (document.querySelector('.slot-imobile[data-imobile-mounted="1"]')) return;
@@ -31,7 +64,7 @@
     } else {
       document.body.appendChild(slot);
     }
-    var isSP = !!(window.matchMedia && window.matchMedia('(max-pointer:coarse),(max-width:768px)').matches);
+    var isSP = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
     var c = isSP ? CFG.sp : CFG.pc;
     var mountEl = slot.querySelector('.imobile-mount');
     if (!c || !mountEl) return;
@@ -45,6 +78,7 @@
     s.async = true;
     s.src = CFG.src;
     document.head.appendChild(s);
+    scheduleGuard(slot, mountEl);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mount);

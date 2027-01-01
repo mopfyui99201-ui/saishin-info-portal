@@ -1436,7 +1436,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 728px;
+    width: 100%;
+    min-width: 0;
     min-height: 90px;
     max-width: 100%;
     margin: 0 auto 14px;
@@ -1527,8 +1528,8 @@
       padding: 14px 12px 16px;
     }
     .apex-ad-stage {
-      min-width: 300px;
-      min-height: 250px;
+      min-width: 0;
+      min-height: 90px;
       width: 100%;
     }
     .apex-asp-grid {
@@ -1827,7 +1828,7 @@
       <!-- adstir-responsive-slot -->
       <div class="adstir-slot apex-ad-stage">
         <script type="text/javascript">
-        var adstir_vars = { ver: "4.0", app_id: (window.matchMedia && window.matchMedia('(max-pointer:coarse),(max-width:768px)').matches ? "MEDIA-a7d28e5a" : "MEDIA-706d1e66"), ad_spot: 1, center: true };
+        var adstir_vars = { ver: "4.0", app_id: (window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? "MEDIA-a7d28e5a" : "MEDIA-706d1e66"), ad_spot: 1, center: true };
         </script>
         <script type="text/javascript" src="https://js.ad-stir.com/js/adstir.js"></script>
       </div>
@@ -2126,5 +2127,6 @@
 <script type="text/javascript" language="javascript">
 var vc_pid = "892785762";
 </script><script type="text/javascript" src="https://aml.valuecommerce.com/vcdal.js" async></script>
+<script src="assets/js/ad-stage-guard.js" defer></script>
 </body>
 </html>

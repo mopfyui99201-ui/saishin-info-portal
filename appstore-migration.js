@@ -68,10 +68,11 @@
       support: "https://mopfyui99201-ui.github.io/hibiscus-analyzer-legal/support.html" },
     { id: "slit", name: "水上のSLIT〜賞金王への航跡〜", icon: "suijo-no-slit.png",
       tagline: "コンマ01秒のスリットに人生を賭ける、超本格ボートレース育成RPG",
-      price: "基本プレイ無料（予定）／ App Store 近日公開",
-      url: "https://mopfyui99201-ui.github.io/saishin-info-portal/#suijo-no-slit",
-      ctaLabel: "公式ポータルで詳細を見る",
-      status: "soon", anchor: "suijo-no-slit", support: "" },
+      price: "基本プレイ無料 ／ iOS / macOS App Store 配信中",
+      url: "https://apps.apple.com/jp/app/id6849536401",
+      detailUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/suijo-no-slit.html",
+      ctaLabel: "App Storeで無料ダウンロード（iOS / macOS）",
+      status: "live", anchor: "suijo-no-slit", support: "" },
     { id: "ginrin", name: "銀輪のSPRINT〜KEIRINグランプリへの軌跡〜", icon: "ginrin-sprint.png",
       tagline: "NJS整備・9車立てライン戦術・全国43競輪場AI予想搭載の超本格競輪育成RPG",
       price: "基本プレイ無料（予定）／ App Store 近日公開",
@@ -80,12 +81,11 @@
       status: "soon", anchor: "ginrin-sprint", support: "" },
     { id: "comedianVegas", name: "舞台裏のフルレバ芸人 〜ラスベガス編〜", icon: "comedian-vegas.png",
       tagline: "一文無しから海外オーディション頂点を目指すコメディ×サバイバル×本場カジノ＆海外ハイレバFX（全10種以上のマルチエンディング）",
-      price: "iOS / macOS 近日公開・審査中（iOS 1.0 審査待ち / macOS 提出準備中）",
-      url: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/comedian-vegas.html",
+      price: "基本プレイ無料 ／ iOS版 App Store 配信中",
+      url: "https://apps.apple.com/jp/app/id6854121208",
       detailUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/comedian-vegas.html",
-      ctaLabel: "公式ページ・1分動画を見る",
-      soonLabel: "iOS / macOS 近日公開・審査中",
-      status: "soon", anchor: "comedian-vegas", support: "" }
+      ctaLabel: "App Storeで無料ダウンロード",
+      status: "live", anchor: "comedian-vegas", support: "" }
   ];
 
   var LS_MODE = "kt_migration_mode", LS_TARGET = "kt_close_target", LS_OVERRIDE_AT = "kt_admin_override_at",

@@ -386,7 +386,7 @@
   mount.innerHTML =
   '<div class="cp-card slit-card">' +
     '<div class="cp-shine"></div>' +
-    '<div class="cp-badge slit-badge-pill">' + esc(p.label || "COMING SOON // App Store 近日公開予定") + '</div>' +
+    '<div class="cp-badge slit-badge-pill">' + esc(p.label || "iOS / macOS 配信中（App Store）") + '</div>' +
     '<img class="cp-icon slit-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' 公式アイコン" loading="lazy">' +
     '<div class="cp-body">' +
     '<h3 class="cp-name">' + esc(p.name) + '</h3>' +
@@ -477,7 +477,7 @@
   mount.innerHTML =
   '<div class="cp-card">' +
     '<div class="cp-shine"></div>' +
-    '<div class="cp-badge">' + esc(p.label || "COMING SOON // iOS・macOS 近日公開予定") + '</div>' +
+    '<div class="cp-badge">' + esc(p.label || "配信中（App Store）") + '</div>' +
     '<picture><source srcset="' + esc(p.iconWebp || p.icon) + '" type="image/webp"><img class="cp-icon" src="' + esc(p.icon) + '" alt="' + esc(p.name) + ' 公式アイコン" loading="lazy"></picture>' +
     '<div class="cp-body">' +
     '<h3 class="cp-name">' + esc(p.name) + '</h3>' +
@@ -485,7 +485,7 @@
     '<ul class="cp-feat">' + feats + '</ul>' +
     videoHtml +
     '<div class="cp-meta">' + meta + '</div>' +
-    '<div class="cp-actions"><a class="cp-web-btn" href="apps/comedian-vegas.html">専用ページ・スクリーンショットを見る →</a></div>' +
+    '<div class="cp-actions"><a class="cp-cta" href="https://apps.apple.com/jp/app/id6854121208" target="_blank" rel="noopener">App Storeで無料ダウンロード ↗</a><a class="cp-web-btn" href="apps/comedian-vegas.html">専用ページ・スクリーンショットを見る →</a></div>' +
     '</div>' +
   '</div>';
   }

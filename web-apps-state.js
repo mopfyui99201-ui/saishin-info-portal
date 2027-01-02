@@ -74,8 +74,8 @@ window.KAIRI_WEB_TRIAL = {
       "name": "舞台裏のフルレバ芸人 〜ラスベガス編〜",
       "icon": "assets/series/comedian-vegas.png",
       "anchor": "comedian-vegas",
-      "status": "soon",
-      "label": "iOS / macOS 近日公開・審査中"
+      "status": "live",
+      "label": "iOS版 App Store 配信中（無料）"
     },
     "luxe": {
       "name": "LUXE AVENUE - Tokyo",
@@ -89,7 +89,7 @@ window.KAIRI_WEB_TRIAL = {
       "icon": "assets/series/suijo-no-slit.png",
       "anchor": "suijo-no-slit",
       "status": "live",
-      "label": "iOS版 App Store 配信中（macOS版 審査中）"
+      "label": "iOS / macOS 両対応（App Store 配信中）"
     },
     "ginrin": {
       "name": "銀輪のSPRINT〜KEIRINグランプリへの軌跡〜",

@@ -31,12 +31,12 @@ window.KAIRI_APPS_META = {
   striker:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#striker-terminal" },
   /* 6. 『CROWN COUNTER』（スロット設定判別＆小役カウンター） */
   crown:  { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/#crown-counter" },
-  /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Bundle ID: com.kairi.suijounoslit.ios / Apple ID: 6849536401 / iOS 1.0 配信中・macOS 1.0 審査中） */
+  /* 7. 『水上のSLIT〜賞金王への航跡〜』（超本格ボートレース育成RPG / Bundle ID: com.kairi.suijounoslit.ios / Apple ID: 6849536401 / iOS / macOS 配信中） */
   slit:   { appleId: "6849536401", url: "https://apps.apple.com/jp/app/id6849536401", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/suijo-no-slit.html" },
   /* 8. 『銀輪のSPRINT〜KEIRINグランプリへの軌跡〜』（超本格競輪育成＆全国43競輪場AI予想RPG / Release Preview） */
   ginrin: { appleId: "", url: "", fallbackUrl: "https://mopfyui99201-ui.github.io/saishin-info-portal/apps/ginrin-sprint.html" },
-  /* 9. 『舞台裏のフルレバ芸人 〜ラスベガス編〜』（コメディ×サバイバル×本場カジノ＆海外ハイレバFX / iOS・macOS 近日公開予定） */
-  comedianVegas: { appleId: "", url: "", fallbackUrl: "https://portal.kairi-solutions.com/apps/comedian-vegas.html" }
+  /* 9. 『舞台裏のフルレバ芸人 〜ラスベガス編〜』（コメディ×サバイバル×本場カジノ＆海外ハイレバFX / iOS版 App Store 配信中 / Apple ID: 6854121208） */
+  comedianVegas: { appleId: "6854121208", url: "https://apps.apple.com/jp/app/id6854121208", fallbackUrl: "https://portal.kairi-solutions.com/apps/comedian-vegas.html" }
 };
 
 /* =========================================================================
@@ -139,7 +139,7 @@ window.KAIRI_LUXE_PROMO = {
  * ========================================================================= */
 window.KAIRI_SLIT_PROMO = {
   name: "水上のSLIT〜賞金王への航跡〜",
-  label: "iOS版 App Store 配信中（macOS版 審査中）",
+  label: "iOS / macOS 両対応（App Store / Mac App Store 配信中）",
   icon: "assets/series/suijo-no-slit.png",
   catch: "コンマ01秒のスリットに人生を賭けろ！整備・予想・リアル物理レースが融合した、超本格ボートレース育成RPG。",
   overview: "実際のボートレース（競艇）のルール・物理演算・選手生活をドット絵の世界で徹底再現した本格シミュレーション＆育成RPG。新人レーサーとして頂点の「賞金王（SGグランプリ制覇）」を目指す【レーサーモード】と、自己学習するAI予想屋「辰っちゃん」と共に展開を読み解き舟券で一攫千金を狙う【レース予想モード】の2つの楽しみ方が融合。",
@@ -149,15 +149,15 @@ window.KAIRI_SLIT_PROMO = {
   "4つの広大なエリアとリアルな選手宿舎ライフ（「選手宿舎」「整備場」「競艇場ピット・水面」「一般スタンド・舟券場」探索、体力・睡眠不足度・入浴経過日数管理＆3日未入浴でハエが湧くリアル仕様）",
   "半年ごとの級別審査＆グレード制覇ロード（B2→B1→A2→A1昇格、一般戦〜G3〜G2〜G1〜年末頂上決戦「SGグランプリ」制覇）"
   ],
-  meta: ["iOS版 App Store 配信中（Ver 1.0）", "macOS版 審査中", "基本プレイ無料", "レーサー育成 × AI舟券予想"],
+  meta: ["iOS / macOS 両対応（配信中・Ver 1.0）", "App Store / Mac App Store", "基本プレイ無料", "レーサー育成 × AI舟券予想"],
   previews: [
   { src: "assets/series/suijo-slit-race.jpg", cap: "0.01秒大時計＆リアル物理レース" },
   { src: "assets/series/suijo-slit-garage.jpg", cap: "プロペラ叩き＆チルト整備場" },
   { src: "assets/series/suijo-slit-tatsu.jpg", cap: "自己学習型AI予想屋・辰っちゃん" },
   { src: "assets/series/suijo-slit-dorm.jpg", cap: "4大エリア＆リアル選手宿舎ライフ" }
   ],
-  statusLabel: "iOS版 App Store 配信中（Ver 1.0）・macOS版 審査中",
-  statusNote: "iPhone / iPad で無料ダウンロード可能（Apple ID: 6849536401）｜macOS版は現在審査中です"
+  statusLabel: "iOS / macOS 両対応（App Store / Mac App Store 無料配信中・Ver 1.0）",
+  statusNote: "iPhone / iPad に加え Mac App Store からも無料ダウンロード可能（Apple ID: 6849536401）"
 };
 
 /* =========================================================================
@@ -192,7 +192,7 @@ window.KAIRI_GINRIN_PROMO = {
  * ========================================================================= */
 window.KAIRI_COMEDIAN_VEGAS_PROMO = {
   name: "舞台裏のフルレバ芸人 〜ラスベガス編〜",
-  label: "iOS / macOS 近日公開・審査中（iOS 1.0 審査待ち / macOS 提出準備中）",
+  label: "配信中（App Store）// iOS版 無料配信開始",
   icon: "assets/series/comedian-vegas.png",
   iconWebp: "assets/series/comedian-vegas.webp",
   videoUrl: "assets/media/vegas_sns_promo_60s.mp4",
@@ -205,7 +205,7 @@ window.KAIRI_COMEDIAN_VEGAS_PROMO = {
   "本場カジノ（スロット・ダービー・スポーツブック）＆海外ハイレバFX最大1000倍シミュレーション",
   "ハッピーエンドから衝撃のバッドエンドまで全10種以上のマルチエンディング＆エンディング図鑑"
   ],
-  meta: ["iOS / macOS 対応", "iOS / macOS 近日公開・審査中", "全10種以上のマルチエンディング", "コメディ × サバイバル × カジノ＆FX"],
+  meta: ["iOS版 App Store 配信中", "無料ダウンロード", "全10種以上のマルチエンディング", "コメディ × サバイバル × カジノ＆FX"],
   previews: [
   { src: "assets/series/comedian-vegas-01.jpg", cap: "ネオン輝くラスベガスのメインビジュアル" },
   { src: "assets/series/comedian-vegas-02.jpg", cap: "ボケ×ツッコミの海外オーディション漫才バトル" },
@@ -213,8 +213,8 @@ window.KAIRI_COMEDIAN_VEGAS_PROMO = {
   { src: "assets/series/comedian-vegas-04.jpg", cap: "本場カジノ＆最大1000倍・海外ハイレバFX" },
   { src: "assets/series/comedian-vegas-05.jpg", cap: "全10種以上のマルチエンディング＆図鑑" }
   ],
-  statusLabel: "iOS / macOS 近日公開・審査中（iOS 1.0 審査待ち / macOS 提出準備中）",
-  statusNote: "iOS 1.0 審査待ち / macOS 提出準備中｜1分プロモ動画公開中"
+  statusLabel: "配信中（App Store） / iOS版 App Store 無料配信中（Apple ID: 6854121208）",
+  statusNote: "App Storeにて無料ダウンロード可能（Apple ID: 6854121208）｜1分プロモ動画公開中"
 };
 
 /* ブランドロゴ（Hg kairi 星図エンブレム） */
